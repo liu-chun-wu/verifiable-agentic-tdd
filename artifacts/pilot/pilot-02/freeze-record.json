@@ -1,0 +1,28 @@
+{
+  "attempt_id": "pilot-02",
+  "agent_records_copy_verified_files": 1282,
+  "packed_snapshot_files": 1240,
+  "untracked_candidate_files": [
+    "backend/app01/tests/agent/pilot_02/__init__.py",
+    "backend/app01/tests/agent/pilot_02/test_duplicate_tags.py"
+  ],
+  "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+  "post_run_config_check": {
+    "files_checked": [
+      ".agent-input/COMMANDS.md",
+      ".agent-input/specification.md",
+      ".claude/ECC-LICENSE",
+      ".claude/settings.json",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/verification-loop/SKILL.md",
+      "tools/record_command.py"
+    ],
+    "matches_installed": true
+  },
+  "frozen_hashes": {
+    "candidate-backend.tar": "a7559607255e85c9128f6cc7c95ef2b7b9366fef89137adcc45ca7f9deb2cf1b",
+    "candidate-tracked.diff": "a8dd431290bb6632cdc1b1ed85fcc80647f4a8aac3a71479faa178cef47cdb6c",
+    "transcript.jsonl": "fd13eea433ee660785ba6528a4c49f1fa55c692be613e53e0790f2c4709875ee",
+    "agent-records-snapshots.tar.gz": "a23d20d25ca535787d55122bc292981a0ee045b9bdad43ca7adbe989d7232dbc"
+  }
+}

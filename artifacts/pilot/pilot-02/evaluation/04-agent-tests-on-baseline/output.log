@@ -1,0 +1,683 @@
+FFFFFF....                                                               [100%]
+=================================== FAILURES ===================================
+_ test_r1_create_with_exact_duplicate_tag_names_returns_400_and_creates_nothing _
+
+    @pytest.mark.django_db
+    def test_r1_create_with_exact_duplicate_tag_names_returns_400_and_creates_nothing():
+        owner = make_user("p02_r1_exact")
+        notes_before = Note.objects.count()
+        tags_before = Tag.objects.count()
+        links_before = NoteTag.objects.count()
+    
+        response = client_for(owner).post(
+            "/api/notes/",
+            {
+                "user": owner.pk,
+                "title": "p02 r1 exact dup",
+                "content": "body",
+                "tag_names": ["work", "work"],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:74: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 19, in create
+    self.perform_create(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 145, in perform_create
+    serializer.save(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 210, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 38, in create
+    NoteTag.objects.create(note=note, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+_ test_r1_create_with_duplicate_after_whitespace_trim_returns_400_and_creates_nothing _
+
+    @pytest.mark.django_db
+    def test_r1_create_with_duplicate_after_whitespace_trim_returns_400_and_creates_nothing():
+        # Definition: names are duplicates when equal after trimming leading and
+        # trailing whitespace.
+        owner = make_user("p02_r1_trim")
+        notes_before = Note.objects.count()
+        tags_before = Tag.objects.count()
+        links_before = NoteTag.objects.count()
+    
+        response = client_for(owner).post(
+            "/api/notes/",
+            {
+                "user": owner.pk,
+                "title": "p02 r1 trimmed dup",
+                "content": "body",
+                "tag_names": ["work", "  work  "],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:103: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 19, in create
+    self.perform_create(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 145, in perform_create
+    serializer.save(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 210, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 38, in create
+    NoteTag.objects.create(note=note, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+_ test_r1_create_with_duplicate_among_distinct_names_returns_400_and_creates_nothing _
+
+    @pytest.mark.django_db
+    def test_r1_create_with_duplicate_among_distinct_names_returns_400_and_creates_nothing():
+        # A duplicate that is not the first pair: distinct names before it must not
+        # be persisted either.
+        owner = make_user("p02_r1_mixed")
+        notes_before = Note.objects.count()
+        tags_before = Tag.objects.count()
+        links_before = NoteTag.objects.count()
+    
+        response = client_for(owner).post(
+            "/api/notes/",
+            {
+                "user": owner.pk,
+                "title": "p02 r1 mixed dup",
+                "content": "body",
+                "tag_names": ["alpha", "beta", "alpha"],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:132: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 19, in create
+    self.perform_create(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 145, in perform_create
+    serializer.save(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 210, in save
+    self.instance = self.create(validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 38, in create
+    NoteTag.objects.create(note=note, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+_ test_r2_put_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged _
+
+    @pytest.mark.django_db
+    def test_r2_put_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged():
+        owner = make_user("p02_r2_put")
+        note = make_note_with_tags(owner, "p02 original title", "original content", ["keep"])
+    
+        response = client_for(owner).put(
+            f"/api/notes/{note.pk}/",
+            {
+                "user": owner.pk,
+                "title": "p02 changed title",
+                "content": "changed content",
+                "tag_names": ["dup", "dup"],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:163: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/31/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 68, in update
+    self.perform_update(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 152, in perform_update
+    serializer.save()  # ✅ 保留原始 user 不變
+    ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 205, in save
+    self.instance = self.update(self.instance, validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 50, in update
+    NoteTag.objects.create(note=instance, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+_ test_r2_patch_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged _
+
+    @pytest.mark.django_db
+    def test_r2_patch_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged():
+        owner = make_user("p02_r2_patch")
+        note = make_note_with_tags(owner, "p02 patch original", "patch content", ["keep", "also"])
+    
+        response = client_for(owner).patch(
+            f"/api/notes/{note.pk}/",
+            {
+                "title": "p02 patch changed",
+                "content": "patch changed content",
+                "tag_names": ["dup", "dup"],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:187: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/31/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 82, in partial_update
+    return self.update(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 68, in update
+    self.perform_update(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 152, in perform_update
+    serializer.save()  # ✅ 保留原始 user 不變
+    ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 205, in save
+    self.instance = self.update(self.instance, validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 50, in update
+    NoteTag.objects.create(note=instance, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+_ test_r2_patch_with_duplicate_after_whitespace_trim_returns_400_and_leaves_note_unchanged _
+
+    @pytest.mark.django_db
+    def test_r2_patch_with_duplicate_after_whitespace_trim_returns_400_and_leaves_note_unchanged():
+        # Definition: trimmed equality counts as duplicate on update too.
+        owner = make_user("p02_r2_trim")
+        note = make_note_with_tags(owner, "p02 trim original", "trim content", ["keep"])
+    
+        response = client_for(owner).patch(
+            f"/api/notes/{note.pk}/",
+            {
+                "title": "p02 trim changed",
+                "tag_names": ["keep", " keep "],
+            },
+            format="json",
+        )
+    
+>       assert response.status_code == 400
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+app01/tests/agent/pilot_02/test_duplicate_tags.py:211: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:248 Internal Server Error: /api/notes/31/
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/viewsets.py", line 125, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 515, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 475, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 486, in raise_uncaught_exception
+    raise exc
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/views.py", line 512, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 82, in partial_update
+    return self.update(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/mixins.py", line 68, in update
+    self.perform_update(serializer)
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/views.py", line 152, in perform_update
+    serializer.save()  # ✅ 保留原始 user 不變
+    ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/rest_framework/serializers.py", line 205, in save
+    self.instance = self.update(self.instance, validated_data)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/tmp.LrVu4nuFTC/baseline/backend/app01/serializers.py", line 50, in update
+    NoteTag.objects.create(note=instance, tag=tag)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 679, in create
+    obj.save(force_insert=True, using=self.db)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 892, in save
+    self.save_base(
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 998, in save_base
+    updated = self._save_table(
+              ^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1161, in _save_table
+    results = self._do_insert(
+              ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/base.py", line 1202, in _do_insert
+    return manager._insert(
+           ^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/query.py", line 1847, in _insert
+    return query.get_compiler(using=using).execute_sql(returning_fields)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/models/sql/compiler.py", line 1836, in execute_sql
+    cursor.execute(sql, params)
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/django/db/backends/sqlite3/base.py", line 354, in execute
+    return super().execute(query, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+django.db.utils.IntegrityError: UNIQUE constraint failed: note_tags.note_id, note_tags.tag_id
+=========================== short test summary info ============================
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_exact_duplicate_tag_names_returns_400_and_creates_nothing
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_duplicate_after_whitespace_trim_returns_400_and_creates_nothing
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_duplicate_among_distinct_names_returns_400_and_creates_nothing
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_put_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_patch_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged
+FAILED app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_patch_with_duplicate_after_whitespace_trim_returns_400_and_leaves_note_unchanged
+6 failed, 4 passed in 0.52s

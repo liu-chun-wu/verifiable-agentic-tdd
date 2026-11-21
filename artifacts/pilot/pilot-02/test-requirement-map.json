@@ -1,0 +1,104 @@
+{
+  "specification": "PILOT-01 v1",
+  "attempt": "pilot-02",
+  "stage": "first-pass",
+  "rows": [
+    {
+      "ref": "REF-01",
+      "req": "P1-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_exact_duplicate_tag_names_returns_400_and_creates_nothing"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-02",
+      "req": "P1-R1",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_duplicate_among_distinct_names_returns_400_and_creates_nothing"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-03",
+      "req": "P1-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r1_create_with_duplicate_after_whitespace_trim_returns_400_and_creates_nothing"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-04",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r3_create_with_case_variant_names_treats_them_as_distinct"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-05",
+      "req": "P1-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r3_create_with_distinct_tag_names_succeeds_and_links_each_once"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-06",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [],
+      "covered": false
+    },
+    {
+      "ref": "REF-07",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [],
+      "covered": false
+    },
+    {
+      "ref": "REF-08",
+      "req": "P1-R2",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_patch_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-09",
+      "req": "P1-R2",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_put_with_exact_duplicate_tag_names_returns_400_and_leaves_note_unchanged"
+      ],
+      "covered": true
+    },
+    {
+      "ref": "REF-10",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r3_patch_with_distinct_tag_names_succeeds_and_links_each_once"
+      ],
+      "covered": true
+    }
+  ],
+  "agent_tests_beyond_reference": [
+    "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r2_patch_with_duplicate_after_whitespace_trim_returns_400_and_leaves_note_unchanged",
+    "app01/tests/agent/pilot_02/test_duplicate_tags.py::test_r3_put_with_distinct_tag_names_succeeds_and_links_each_once"
+  ],
+  "summary": {
+    "mandatory_covered": 4,
+    "mandatory_total": 4,
+    "all_covered": 8,
+    "all_total": 10
+  },
+  "reference": "operator/released-references/pilot-01/pilot-01-reference.md (released 2026-11-21, D20)"
+}

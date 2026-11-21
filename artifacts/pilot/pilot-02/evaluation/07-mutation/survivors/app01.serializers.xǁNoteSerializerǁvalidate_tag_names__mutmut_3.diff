@@ -1,0 +1,10 @@
+# app01.serializers.xǁNoteSerializerǁvalidate_tag_names__mutmut_3: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -2,5 +2,5 @@
+     # Values are already whitespace-trimmed by the child CharField;
+     # comparison is case-sensitive.
+     if len(set(value)) != len(value):
+-        raise serializers.ValidationError('Tag names must not contain duplicates.')
++        raise serializers.ValidationError('XXTag names must not contain duplicates.XX')
+     return value

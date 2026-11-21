@@ -1,0 +1,16 @@
+--- a/backend/app01/serializers.py
++++ b/backend/app01/serializers.py
+@@ -29,6 +29,13 @@
+         ]
+         read_only_fields = ['id', 'created_at']
+ 
++    def validate_tag_names(self, value):
++        # Values are already whitespace-trimmed by the child CharField;
++        # comparison is case-sensitive.
++        if len(set(value)) != len(value):
++            raise serializers.ValidationError('Tag names must not contain duplicates.')
++        return value
++
+     def create(self, validated_data):
+         tag_names = validated_data.pop('tag_names', [])
+         user = validated_data['user']

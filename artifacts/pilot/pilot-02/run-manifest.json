@@ -1,0 +1,125 @@
+{
+  "slice_id": "pilot-02",
+  "attempt_id": "attempt-01",
+  "stage": "first-pass",
+  "status": "frozen-for-evaluation",
+  "specification_version": "PILOT-01 v1",
+  "specification_sha256": "05b86032a7ad9a20d6850bb62705243cf29feee10f0ccc78355f69dea8df0653",
+  "reference_sha256": "14952e83b2ef2a2cdc70312408119e4880c6ee3ea5f6252afaf1d84cecc5376e",
+  "starting_revision": "baseline commit e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92 (branch ngtdd-baseline)",
+  "candidate_revision_or_snapshot": "candidate-backend.tar sha256 a7559607255e85c9128f6cc7c95ef2b7b9366fef89137adcc45ca7f9deb2cf1b",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "runtime": "Claude Code 2.1.326",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "prompt": "operator/prompts/pilot-02.txt (drafted by the operator assistant, approved by the student before launch, D18)",
+  "authorization_record": "operator/decisions.md D18",
+  "reference_exposure": "not exposed",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "started_at": "2026-11-20T14:21:43Z",
+  "finished_at": "2026-11-20T14:27:20Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.3738105999999999,
+  "num_turns": 59,
+  "freeze": {
+    "attempt_id": "pilot-02",
+    "agent_records_copy_verified_files": 1282,
+    "packed_snapshot_files": 1240,
+    "untracked_candidate_files": [
+      "backend/app01/tests/agent/pilot_02/__init__.py",
+      "backend/app01/tests/agent/pilot_02/test_duplicate_tags.py"
+    ],
+    "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+    "post_run_config_check": {
+      "files_checked": [
+        ".agent-input/COMMANDS.md",
+        ".agent-input/specification.md",
+        ".claude/ECC-LICENSE",
+        ".claude/settings.json",
+        ".claude/skills/tdd-workflow/SKILL.md",
+        ".claude/skills/verification-loop/SKILL.md",
+        "tools/record_command.py"
+      ],
+      "matches_installed": true
+    },
+    "frozen_hashes": {
+      "candidate-backend.tar": "a7559607255e85c9128f6cc7c95ef2b7b9366fef89137adcc45ca7f9deb2cf1b",
+      "candidate-tracked.diff": "a8dd431290bb6632cdc1b1ed85fcc80647f4a8aac3a71479faa178cef47cdb6c",
+      "transcript.jsonl": "fd13eea433ee660785ba6528a4c49f1fa55c692be613e53e0790f2c4709875ee",
+      "agent-records-snapshots.tar.gz (removed 2026-11-21; see snapshot_storage)": "a23d20d25ca535787d55122bc292981a0ee045b9bdad43ca7adbe989d7232dbc"
+    }
+  },
+  "red_gate_check": {
+    "red_records": 10,
+    "all_red_with_baseline_implementation": true,
+    "last_red_before_first_modified_snapshot": true,
+    "implementation_files_changed": [
+      "app01/serializers.py"
+    ],
+    "test_file_changed_across_records": false
+  },
+  "artifact_index": [
+    "launch-command.sh",
+    "transcript.jsonl",
+    "agent-records/",
+    "candidate-backend.tar",
+    "candidate-tracked.diff",
+    "freeze-record.json",
+    "evaluation/",
+    "test-requirement-map.json",
+    "review-code-reviewer.jsonl",
+    "review-code-reviewer.md",
+    "review-pr-test-analyzer.jsonl",
+    "review-pr-test-analyzer.md",
+    "evaluation/07-mutation/",
+    "agent-records/CHANGES.md",
+    "agent-records/EDITS.md",
+    "agent-records/changes/",
+    "agent-records/file-versions/",
+    "evaluation/file-versions/"
+  ],
+  "replay": "operator/demo-replay.sh artifacts/pilot/pilot-02 app01/tests/agent/pilot_02",
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_02",
+    "generated": 47,
+    "killed": 40,
+    "equivalent": 6,
+    "real_survivors": 1,
+    "score": "40/41",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "snapshot_storage": {
+    "rule": "recorder before/after snapshots stored as changes against the baseline commit; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+    "verified_files": 1240,
+    "tool": "operator/index-snapshots.py",
+    "manifest_sha256": "02c8e1ed4e888eedd7caea902df1aba88ebe26a3982d9dcdf4fe43a5f02f1ba8",
+    "date": "2026-11-21"
+  },
+  "evaluation_snapshot_storage": {
+    "rule": "operator evaluation snapshots stored as changes against the frozen candidate archive; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "base": "candidate-backend.tar",
+    "verified_files": 330,
+    "stored_versions": 3,
+    "tool": "operator/index-snapshots.py --records evaluation --no-index --slim",
+    "manifest_sha256": "a562d499edc9ed0a01bdb3d807a0d29cc3fe1a6bcdc0cb71f837d8351d8dedc1",
+    "date": "2026-11-21"
+  },
+  "reference_release": "PILOT-01 reference released 2026-11-21 (D20): operator/released-references/pilot-01/",
+  "review_packet": "deleted 2026-11-21 after verification: 56 of 57 files byte-identical to this folder's evidence; kept here: review-packet-manifest.md (hash list)"
+}
