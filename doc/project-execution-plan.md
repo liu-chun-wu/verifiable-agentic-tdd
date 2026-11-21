@@ -158,7 +158,7 @@ Operator tooling supports monitoring and demonstration only (D24): the workflow 
 
 Store hidden references separately during execution and release them with final evidence after relevant implementation runs finish. The run manifest should identify code/specification revisions, ECC revision, model/runtime, commands, timestamps, scope, and artifact locations. Capture raw outputs in addition to agent-authored summaries.
 
-Maintain one Issue per slice with linked PR and evidence. Record actual contributions and decisions; confirm team membership and ownership during setup. Commit coherent green states and keep failed TDD observations in evidence artifacts. This plan creates no commits, remote Issues, PRs, or review comments.
+Maintain one Issue per slice with linked PR and evidence. The student is the only contributor (D01); during development, setup work and frozen evidence are committed directly to `main` of this repository, and each formal slice still goes through its Issue and pull request (D27). Record actual contributions and decisions. Commit coherent green states and keep failed TDD observations in evidence artifacts. This plan creates no commits, remote Issues, PRs, or review comments.
 
 ## 8. Risk responses and checkpoints
 

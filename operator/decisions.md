@@ -2,7 +2,7 @@
 
 | ID | Decision | Owner | Date | Evidence |
 | --- | --- | --- | --- | --- |
-| D01 | Pending: team membership not yet recorded | Student | | |
+| D01 | Single-member team: the student (GitHub `liu-chun-wu`) is the only contributor and owns every role in the plan | Student | 2026-11-22 | Chat decision |
 | D02 | Pending: proposal submission status not yet checked | Student | | |
 | D03 | Progress-report date unknown; plan for demo readiness by 2026-12-01; eight-minute version provisionally. Date superseded by D19 (2026-11-24); the eight-minute provision stays open | Student | 2026-11-19 | Chat decision |
 | D04 | Pending: relationship between progress demo and final presentation | Instructor | | |
@@ -28,3 +28,4 @@
 | D24 | Operator tooling and tool-verification pilots are part of the plan: the workflow dashboard (`operator/dashboard/`) and the HTML document view (`operator/build-docs.py`) support monitoring and demonstration only and never change a run; a pilot may verify a change to the procedure or its tools (pilot-02: RED gate; pilot-03: dashboard), so both are within protocol. Amended: plan Sections 5 and 7; guide C4 and M | Student | 2026-11-21 | Chat decision (Q3 a) |
 | D25 | Human gates only before the run (specification, reference, implementation prompt and command sheet per D15, launch) and after it (dispositions, decision), as in plan Section 5. After the launch, freeze, evaluation with requirement mapping, mutation, and both reviews run without approval gates and stop only on a failure. D15 covers implementation prompts; the reviewer prompt is fixed in guide Procedure I (`operator/prompts/review.txt` aligned with it on 2026-11-21). The pause before the pilot-03 reviews was an operator error. Amended: plan Section 5; guide F1 and I | Student | 2026-11-21 | Chat decision ("the process should run unintervened until the human decides") |
 | D26 | PILOT-03 hidden reference released: moved unchanged to `operator/released-references/pilot-03/` (tracked) with `RELEASE.md`; the private reference-run records moved to `artifacts/pilot/pilot-03/evaluation/`. pilot-03 is finished (D23) and no further attempt on PILOT-03 is planned. Future references stay git-ignored in `operator/references/` until released the same way | Student | 2026-11-21 | Chat decision; `operator/released-references/pilot-03/RELEASE.md` |
+| D27 | Commits to this repository: during development, setup work and frozen evidence are committed directly to `main` (sole contributor, D01); each formal slice (S1–S3) still gets a GitHub Issue and a pull request, as plan Sections 2 and 7 and the course require. Applies to this repository; the NoteGenius branch and PR destination stays open under D07. Amended: plan Section 7 | Student | 2026-11-22 | Chat decision |
