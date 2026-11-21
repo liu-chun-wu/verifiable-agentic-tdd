@@ -2,6 +2,69 @@
 
 This file describes every folder in the repository and the agent workspaces outside it. For the project goal and workflow, see [README.md](README.md). The file retention rules are in [CLAUDE.md](CLAUDE.md).
 
+## Overview
+
+Each column is one top-level folder of the repository, except the last, `~/ngtdd-workspace/`, which sits outside it. White boxes are tracked by git; grey dashed boxes are git-ignored; orange boxes are outside the repository.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 18, "rankSpacing": 14, "padding": 6, "subGraphTitleMargin": {"top": 4, "bottom": 10}}}}%%
+flowchart TB
+    subgraph WS["~/ngtdd-workspace/"]
+        direction TB
+        WS1["NoteGenius/<br/>implementation"]
+        WS2["review-pilot-NN/<br/>reviews"]
+    end
+    subgraph OTHER["ecc-adapted/, vendor/"]
+        direction TB
+        ECC["ecc-adapted/<br/>ECC skills, agents"]
+        VEN["vendor/ECC/<br/>pinned clone"]
+    end
+    subgraph ART["artifacts/"]
+        direction TB
+        ART1["baseline/"]
+        ART2["pilot/canary,<br/>permission-check"]
+        ART3["pilot/pilot-01 to 03<br/>one per attempt"]
+    end
+    subgraph OP["operator/"]
+        direction TB
+        OP1["decisions.md"]
+        OP2["specifications/,<br/>prompts/, agent-input/"]
+        OP3["references/<br/>hidden, unreleased"]
+        OP4["released-references/"]
+        OP5["evidence tools"]
+        OP6["dashboard/,<br/>build-docs.py"]
+    end
+    subgraph DOC["doc/"]
+        direction TB
+        DOC0["design, plan,<br/>guide, analyses"]
+        DOC1["final-project-<br/>requirements/"]
+        DOC2["progress-report/"]
+        DOC3["reference/<br/>notegenius/"]
+        DOC4["html/<br/>generated view"]
+    end
+
+    DOC0 ~~~ DOC1
+    DOC1 ~~~ DOC2
+    DOC2 ~~~ DOC3
+    DOC3 ~~~ DOC4
+    OP1 ~~~ OP2
+    OP2 ~~~ OP3
+    OP3 ~~~ OP4
+    OP4 ~~~ OP5
+    OP5 ~~~ OP6
+    ART1 ~~~ ART2
+    ART2 ~~~ ART3
+    ECC ~~~ VEN
+    WS1 ~~~ WS2
+
+    classDef tracked fill:#FFFFFF,stroke:#3D4A5C,color:#14213D
+    classDef ignored fill:#F1F1F1,stroke:#9A9A9A,stroke-dasharray:4 3,color:#5A6472
+    classDef outside fill:#F3EADF,stroke:#B35F00,color:#14213D
+    class DOC0,DOC1,DOC2,DOC3,OP1,OP2,OP4,OP5,OP6,ART1,ART2,ART3,ECC tracked
+    class DOC4,OP3,VEN ignored
+    class WS1,WS2 outside
+```
+
 ## Top level
 
 | Path | Meaning |
