@@ -1,0 +1,5 @@
+app01/tests/characterization/test_note_endpoints.py::test_owner_lists_only_own_notes
+app01/tests/characterization/test_note_endpoints.py::test_create_note_persists_note_and_tags_for_session_user
+app01/tests/characterization/test_note_endpoints.py::test_anonymous_note_list_is_empty
+
+3 tests collected in 0.06s

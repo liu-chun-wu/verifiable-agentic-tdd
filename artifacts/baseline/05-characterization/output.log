@@ -1,0 +1,31 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_create_note_persists_note_and_tags_for_session_user ___________
+
+    @pytest.mark.django_db
+    def test_create_note_persists_note_and_tags_for_session_user():
+        owner = make_user("char_creator")
+        before = Note.objects.count()
+    
+        response = client_for(owner).post(
+            "/api/notes/",
+            {"title": "created", "content": "body", "tag_names": ["work", "todo"]},
+            format="json",
+        )
+    
+>       assert response.status_code == 201
+E       assert 400 == 201
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/characterization/test_note_endpoints.py:51: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+=============================== warnings summary ===============================
+app01/tests/characterization/test_note_endpoints.py::test_owner_lists_only_own_notes
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/characterization/test_note_endpoints.py::test_create_note_persists_note_and_tags_for_session_user
+1 failed, 2 passed, 1 warning in 0.55s
