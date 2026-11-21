@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workflow Dashboard</title>
+<style>
+:root {
+  --bg: #F6F5F1; --panel: #FFFFFF; --ink: #14213D; --soft: #55606F; --faint: #8A93A0;
+  --line: #E1DED5; --chip: #F1EFE9; --accent: #1F5FBF; --accent-bg: #E7EEFA;
+  --red: #C0392B; --red-bg: #FBE9E7; --green: #2E7D32; --green-bg: #E6F2E7;
+  --amber: #A15C00; --amber-bg: #FCF1DF; --human: #B35F00;
+  --mono: ui-monospace, "SF Mono", Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10151E; --panel: #171E2A; --ink: #E6EAF2; --soft: #AEB8C8; --faint: #7D889A;
+    --line: #2C3546; --chip: #1F2735; --accent: #8DB4F5; --accent-bg: #1C2A44;
+    --red: #F0806F; --red-bg: #3A1E1C; --green: #7CCB82; --green-bg: #1C3221;
+    --amber: #F2B860; --amber-bg: #3A2C15; --human: #F2B860;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10151E; --panel: #171E2A; --ink: #E6EAF2; --soft: #AEB8C8; --faint: #7D889A;
+  --line: #2C3546; --chip: #1F2735; --accent: #8DB4F5; --accent-bg: #1C2A44;
+  --red: #F0806F; --red-bg: #3A1E1C; --green: #7CCB82; --green-bg: #1C3221;
+  --amber: #F2B860; --amber-bg: #3A2C15; --human: #F2B860;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+.wrap { max-width: 1320px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-bottom: 12px; }
+header h1 { font-size: 18px; margin: 0; }
+.back { font-size: 13px; color: var(--accent); text-decoration: none; }
+.back:hover { text-decoration: underline; }
+.pill { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: var(--chip); color: var(--soft); }
+.mode { font-weight: 700; letter-spacing: .04em; }
+.mode.live { background: var(--green-bg); color: var(--green); }
+.mode.live::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px;
+  border-radius: 50%; background: var(--green); animation: pulse 1.4s infinite; vertical-align: 1px; }
+.mode.replay { background: var(--accent-bg); color: var(--accent); }
+@keyframes pulse { 50% { opacity: .25; } }
+.clock { margin-left: auto; font-family: var(--mono); font-size: 13px; color: var(--soft); }
+.clock b { color: var(--ink); font-size: 16px; }
+
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.card h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin: 0 0 10px; }
+
+/* Replay controls */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.controls button, .controls select {
+  font: inherit; color: var(--ink); background: var(--chip); border: 1px solid var(--line);
+  border-radius: 6px; padding: 4px 10px; cursor: pointer; min-width: 36px;
+}
+.controls button:hover { border-color: var(--accent); }
+.controls button.primary { background: var(--accent); color: var(--panel); border-color: var(--accent); min-width: 72px; }
+.controls input[type=range] { flex: 1; min-width: 180px; accent-color: var(--accent); }
+.controls .hint { font-size: 12px; color: var(--faint); }
+
+/* Stage bar */
+.stages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-bottom: 12px; }
+.stage { position: relative; text-align: center; padding: 4px 4px 0; }
+.stage::before { content: ""; position: absolute; top: 17px; left: -50%; width: 100%; height: 2px; background: var(--line); z-index: 0; }
+.stage:first-child::before { display: none; }
+.stage.done::before, .stage.active::before { background: var(--green); }
+.dot { position: relative; z-index: 1; width: 28px; height: 28px; margin: 0 auto 6px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--panel); border: 2px solid var(--line); color: var(--faint); }
+.stage.done .dot { background: var(--green); border-color: var(--green); color: var(--panel); }
+.stage.active .dot { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg); }
+.stage.wait .dot { border-color: var(--human); color: var(--human); box-shadow: 0 0 0 4px var(--amber-bg); }
+.stage .name { font-weight: 600; font-size: 13px; }
+.stage .who { font-size: 11px; color: var(--faint); }
+
+/* Agent lanes */
+.lanes { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.lane .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lane .title { font-weight: 700; font-size: 15px; }
+.lane .role { font-size: 12px; color: var(--faint); }
+.badge { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.b-waiting { background: var(--chip); color: var(--faint); }
+.b-running { background: var(--accent-bg); color: var(--accent); }
+.b-done { background: var(--green-bg); color: var(--green); }
+.b-failed { background: var(--red-bg); color: var(--red); }
+.phase { font-size: 17px; font-weight: 600; margin: 10px 0 2px; }
+.sub { font-size: 12.5px; color: var(--soft); min-height: 18px; }
+.meter { height: 6px; border-radius: 3px; background: var(--chip); margin: 10px 0 6px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--accent); }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--soft); margin-top: 6px; }
+.facts b { color: var(--ink); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { font-size: 11.5px; font-family: var(--mono); padding: 1px 8px; border-radius: 5px;
+  background: var(--chip); color: var(--faint); border: 1px solid transparent; }
+.chip.on { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+
+/* Main two columns */
+.main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; margin-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11.5px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+td.req { white-space: nowrap; }
+td .test { display: block; font-family: var(--mono); font-size: 11px; color: var(--faint); word-break: break-all; }
+.rc { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 5px; margin: 0 4px 2px 0; white-space: nowrap; }
+.rc.red { background: var(--red-bg); color: var(--red); }
+.rc.green { background: var(--green-bg); color: var(--green); }
+.rc.amber { background: var(--amber-bg); color: var(--amber); }
+.rc.run { background: var(--accent-bg); color: var(--accent); }
+.rc.grey { background: var(--chip); color: var(--soft); }
+.empty { color: var(--faint); font-size: 13px; padding: 8px 0; }
+.gate { border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 13px; }
+.gate.ok { background: var(--green-bg); color: var(--green); }
+.gate.bad { background: var(--red-bg); color: var(--red); }
+.gate.idle { background: var(--chip); color: var(--soft); }
+.gate b { display: block; margin-bottom: 2px; }
+.gate ul { margin: 4px 0 0; padding-left: 18px; }
+.edits { font-size: 12.5px; color: var(--soft); margin-top: 10px; }
+.edits code { font-family: var(--mono); font-size: 12px; }
+
+.feed { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow-y: auto; }
+.feed li { display: grid; grid-template-columns: 68px 10px 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.feed time { font-family: var(--mono); font-size: 12px; color: var(--faint); }
+.feed .mark { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; background: var(--faint); }
+.feed .m-red { background: var(--red); } .feed .m-green { background: var(--green); }
+.feed .m-amber { background: var(--amber); } .feed .m-accent { background: var(--accent); }
+.feed .m-human { background: var(--human); }
+.feed .who { color: var(--faint); font-size: 11.5px; }
+.feed li.gap { display: block; text-align: center; color: var(--faint); font-size: 12px; font-style: italic; }
+.feed li.fresh { animation: flash 1.2s ease-out; }
+@keyframes flash { from { background: var(--accent-bg); } to { background: transparent; } }
+
+/* Results */
+.results { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.result { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.result .label { font-size: 12px; color: var(--soft); }
+.result .value { font-size: 20px; font-weight: 700; margin: 2px 0; }
+.result .note { font-size: 12px; color: var(--faint); }
+.result.pending { opacity: .45; }
+.v-green { color: var(--green); } .v-red { color: var(--red); } .v-amber { color: var(--amber); }
+.bottom { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.decision .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
+footer { margin-top: 14px; font-size: 12px; color: var(--faint); }
+.error { background: var(--red-bg); color: var(--red); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+
+@media (max-width: 980px) {
+  .lanes, .main, .bottom { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 12px 16px; }
+  .stages { grid-template-columns: repeat(3, 1fr); row-gap: 10px; }
+  .stage:nth-child(4)::before { display: none; }
+  .clock { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/">← All attempts</a>
+    <h1>Workflow Dashboard</h1>
+    <span class="pill" id="attempt">loading…</span>
+    <span class="pill mode" id="mode"></span>
+    <span class="clock" id="clock"></span>
+  </header>
+
+  <div id="error"></div>
+
+  <div class="card controls" id="controls" hidden>
+    <button id="b-start" title="Go to start (Home)">⏮</button>
+    <button id="b-prev" title="Previous event (←)">◀</button>
+    <button id="b-play" class="primary" title="Play or pause (Space)">▶ Play</button>
+    <button id="b-next" title="Next event (→)">▶|</button>
+    <button id="b-end" title="Go to end (End)">⏭</button>
+    <select id="speed" title="Playback speed">
+      <option value="1">1×</option><option value="5" selected>5×</option>
+      <option value="20">20×</option><option value="60">60×</option>
+    </select>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Replay position">
+    <span class="hint" id="progress"></span>
+  </div>
+
+  <div class="card stages" id="stages"></div>
+  <div class="lanes" id="lanes"></div>
+
+  <div class="main">
+    <div class="card">
+      <h2>TDD evidence (decision D16)</h2>
+      <div id="gate"></div>
+      <div id="grid"></div>
+      <div class="edits" id="edits"></div>
+    </div>
+    <div class="card">
+      <h2>Workflow activity</h2>
+      <ul class="feed" id="feed"></ul>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="card">
+      <h2>Evaluation (project checks)</h2>
+      <div class="results" id="results"></div>
+    </div>
+    <div class="card decision">
+      <h2>Human decision</h2>
+      <div id="decision"></div>
+    </div>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script src="/common.js"></script>
+<script>
+"use strict";
+const MAX_GAP = 20;          // replay seconds: longer idle gaps are shortened to this
+const POLL_MS = 2000;        // live refresh interval
+const $ = (id) => document.getElementById(id);
+const { esc, clock, day, dur, ago, money, at: atC, STAGES, REVIEWERS } = NG;
+const KEY = decodeURIComponent(location.pathname.replace(/^\/a\//, "").replace(/\/+$/, ""));
+const PARAMS = new URLSearchParams(location.search);
+
+let data = null, events = [], times = [], virt = [];
+let v = 0, total = 0, playing = false, lastFrame = 0, fetchedAt = 0, seenKeys = new Set(), firstRender = true, timer = null;
+
+/* ---------- time model ---------- */
+function cursor() {
+  if (!data) return -Infinity;
+  if (data.live) return NG.liveNow(data, fetchedAt);
+  if (!times.length) return Infinity;
+  if (v <= 0) return times[0] + v;
+  for (let i = 1; i < times.length; i++) {
+    if (v < virt[i]) {
+      const f = (v - virt[i - 1]) / (virt[i] - virt[i - 1] || 1);
+      return times[i - 1] + f * (times[i] - times[i - 1]);
+    }
+  }
+  return times[times.length - 1] + (v - virt[virt.length - 1]);
+}
+const at = (t) => atC(t, cursor());
+function gapText(s) { return s >= 3600 ? NG.ago(s) : Math.round(s / 60) + " min"; }
+
+/* ---------- events derived from the evidence ---------- */
+function recordText(r) {
+  const c = r.counts || {};
+  if (r.running) return [r.name + " running…", "accent"];
+  if (r.kind === "red") return r.exit !== 0
+    ? [r.name + ": test failed before implementation (RED)", "red"]
+    : [r.name + ": test passed before implementation (already green)", "amber"];
+  if (r.kind === "green") return r.exit === 0
+    ? [r.name + ": test passes after implementation (GREEN)", "green"]
+    : [r.name + ": test still failing (exit " + r.exit + ")", "red"];
+  if (r.kind === "regression") return r.exit === 0
+    ? [r.name + ": regression passed" + (c.passed ? " (" + c.passed + " tests)" : ""), "green"]
+    : [r.name + ": regression failed (exit " + r.exit + ")", "red"];
+  return [r.name + ": exit " + r.exit, r.exit === 0 ? "green" : "red"];
+}
+const LANES = { implementation: "Implementation agent", "code-reviewer": "code-reviewer", "pr-test-analyzer": "pr-test-analyzer", operator: "Operator", checks: "Project checks", human: "Human" };
+
+function buildEvents() {
+  const ev = [], add = (t, lane, text, tone, key) => { if (t != null) ev.push({ t, lane, text, tone, key: key || lane + text }); };
+  const s = data.sessions, impl = s.implementation;
+  if (impl) {
+    add(impl.start, "implementation", "Session started" + (impl.model ? " (" + impl.model + ")" : ""), "accent");
+    impl.skills.forEach((k) => add(k.t, "implementation", "ECC skill invoked: " + k.name, "accent", "skill" + k.name + k.t));
+    impl.denials.forEach((d) => add(d.t, "implementation", "Permission denied: " + (d.tool || "tool"), "amber", "deny" + d.t));
+    if (impl.end) add(impl.end, "implementation", impl.result && impl.result.ok
+      ? "Session finished: " + impl.result.turns + " turns, " + money(impl.result.cost_usd) + ", " + dur(impl.result.duration_s)
+      : "Session ended with an error (" + (impl.result && impl.result.subtype) + ")", impl.result && impl.result.ok ? "green" : "red");
+  }
+  data.records.forEach((r) => {
+    r.edits_before.filter((e) => e.role !== "configuration").forEach((e) =>
+      add(r.started - 0.001, "implementation", "Edited " + e.path + " (" + e.role + ")", e.role === "implementation" ? "accent" : "grey", "edit" + r.name + e.path));
+    const [text, tone] = recordText(r);
+    add(r.running ? r.started : (r.finished || r.started), "implementation", text, tone, "rec" + r.name + (r.running ? "run" : ""));
+  });
+  if (data.tdd.length) add(data.tdd[0].t, "implementation", "TDD log written: " + data.tdd.length + " entries with RED classifications", "grey", "tddlog");
+  if (data.freeze) add(data.freeze.t, "operator", "Attempt frozen: candidate, records and transcript hashed", "human", "freeze");
+  data.evaluation.forEach((c) => {
+    const n = c.counts, tot = n.passed + n.failed;
+    add(c.finished || c.started, "checks", NG.evalName(c.name) + ": " + (tot ? n.passed + " passed, " + n.failed + " failed" : "exit " + c.exit),
+      n.failed ? "amber" : "green", "eval" + c.name);
+  });
+  if (data.mutation && data.mutation.t) add(data.mutation.t, "checks", "Mutation analysis: " + data.mutation.score + " non-equivalent mutants killed", "green", "mutation");
+  REVIEWERS.forEach((name) => {
+    const r = s[name];
+    if (!r) return;
+    add(r.start, name, "Review started on the frozen packet", "accent");
+    if (r.end) add(r.end, name, (r.result && !r.result.ok ? "Review " + r.result.subtype : "Review finished") + (r.report && r.report.verdict ? ": " + r.report.verdict : "") +
+      (r.result && r.result.turns != null ? " (" + r.result.turns + " turns, " + money(r.result.cost_usd) + ")" : ""), r.result && r.result.ok ? "green" : "red");
+  });
+  if (data.decision && data.decision.t) add(data.decision.t, "human", (data.decision.pending ? "Human review proposed: " : "Human decision recorded: ") + data.decision.status, "human", "decision");
+  ev.sort((a, b) => a.t - b.t);
+  events = ev;
+  times = [...new Set(ev.map((e) => e.t))].sort((a, b) => a - b);
+  virt = [0];
+  for (let i = 1; i < times.length; i++) virt.push(virt[i - 1] + Math.min(times[i] - times[i - 1], MAX_GAP));
+  total = (virt[virt.length - 1] || 0) + 2;
+}
+
+/* ---------- rendering ---------- */
+function render() {
+  if (!data) return;
+  const c = cursor();
+  const recs = NG.visibleRecords(data, c);
+  const a = data.attempt;
+  document.title = NG.attemptTitle(data) + " · Workflow Dashboard";
+
+  $("attempt").textContent = [NG.attemptTitle(data), a.specification && "spec " + a.specification].filter(Boolean).join(" · ");
+  $("mode").className = "pill mode " + (data.live ? "live" : "replay");
+  $("mode").textContent = data.live ? "LIVE" : "REPLAY";
+  const shown = isFinite(c) ? c : (times[times.length - 1] || data.now);
+  $("clock").innerHTML = (times.length ? day(times[0]) + " · " : "") + "<b>" + clock(shown) + "</b> UTC" +
+    (times.length && shown >= times[0] ? " · T+" + dur(shown - times[0]) : "");
+
+  const st = NG.stageStates(data, c);
+  $("stages").innerHTML = STAGES.map(([name, who], i) =>
+    '<div class="stage ' + st[i] + '"><div class="dot">' + (st[i] === "done" ? "✓" : i + 1) + '</div>' +
+    '<div class="name">' + name + '</div><div class="who">' + (st[i] === "wait" ? "awaiting human" : who) + "</div></div>").join("");
+
+  // lanes
+  const s = data.sessions, impl = s.implementation, implSt = NG.sessionState(impl, c);
+  const [phase, sub] = NG.implPhase(data, c);
+  const nowT = isFinite(c) ? c : (impl && impl.end);
+  const elapsed = impl && impl.start != null && implSt !== "waiting" ? ((implSt === "running" ? nowT : impl.end) - impl.start) : null;
+  const limit = (a.time_limit_minutes || 0) * 60;
+  const skillsOn = impl ? impl.skills.filter((k) => at(k.t)).map((k) => k.name) : [];
+  const doneRecs = recs.filter((r) => !r.running);
+  let html = laneCard("Implementation agent", "Claude Code with ECC skills", implSt, phase, sub,
+    (limit && elapsed != null ? '<div class="meter" title="Time used of the ' + a.time_limit_minutes + '-minute limit"><i style="width:' + Math.min(100, 100 * elapsed / limit).toFixed(1) + '%"></i></div>' : "") +
+    '<div class="facts"><span>Elapsed <b>' + dur(elapsed) + "</b>" + (limit ? " / " + a.time_limit_minutes + "m" : "") + "</span>" +
+    "<span>RED <b>" + doneRecs.filter((r) => r.kind === "red").length + "</b></span>" +
+    "<span>GREEN <b>" + doneRecs.filter((r) => r.kind === "green").length + "</b></span>" +
+    ((implSt === "done" || implSt === "failed") && impl.result ? (impl.result.turns != null ? "<span>Turns <b>" + impl.result.turns + "</b></span>" : "") + "<span>Cost <b>" + money(impl.result.cost_usd) + "</b></span>" : "") +
+    (data.live && implSt === "running" && impl.last ? "<span>Last activity <b>" + ago(c - impl.last) + " ago</b></span>" : "") +
+    '</div><div class="chips">' + ["tdd-workflow", "verification-loop"].map((k) => '<span class="chip' + (skillsOn.includes(k) ? " on" : "") + '">' + k + "</span>").join("") + "</div>");
+  REVIEWERS.forEach((name) => {
+    const r = s[name], rs = NG.sessionState(r, c), report = r && r.report;
+    const [ph, sb] = NG.reviewerPhase(data, name, c);
+    html += laneCard(name, "ECC review agent", rs, ph, sb,
+      '<div class="facts"><span>Elapsed <b>' + dur(r && rs !== "waiting" ? (rs === "running" ? nowT : r.end) - r.start : null) + "</b></span>" +
+      ((rs === "done" || rs === "failed") && r.result ? (r.result.turns != null ? "<span>Turns <b>" + r.result.turns + "</b></span>" : "") + "<span>Cost <b>" + money(r.result.cost_usd) + "</b></span>" : "") +
+      (data.live && rs === "running" && r.last ? "<span>Last activity <b>" + ago(c - r.last) + " ago</b></span>" : "") +
+      (rs === "done" && report ? "<span><b>" + esc(report.file) + "</b></span>" : "") + "</div>");
+  });
+  $("lanes").innerHTML = html;
+
+  // gate + grid
+  const g = NG.gateCheck(data, c);
+  let gate;
+  if (!g.reds.length) gate = '<div class="gate idle"><b>No RED records yet</b>The first recorded test runs will appear here.</div>';
+  else if (g.issues.length) gate = '<div class="gate bad"><b>Check the D16 order</b><ul>' + g.issues.map((i) => "<li>" + esc(i) + "</li>").join("") + "</ul></div>";
+  else gate = '<div class="gate ok"><b>RED gate holds</b>' + g.reds.length + " RED records ran against the original implementation" +
+    (g.firstImpl ? "; the first implementation change (" + esc(g.firstImpl.impl_changed_from_baseline.join(", ")) + ") came after the last RED." : "; no implementation change yet.") +
+    (g.passedRed.length ? " " + g.passedRed.length + " test" + (g.passedRed.length > 1 ? "s" : "") + " passed before implementation, which stops their cycle (D16)." : "") + "</div>";
+  $("gate").innerHTML = gate;
+  $("grid").innerHTML = gridHtml(recs);
+  const implEdits = [];
+  recs.forEach((r) => r.edits_before.filter((e) => e.role === "implementation").forEach((e) => implEdits.push("<code>" + esc(e.path) + "</code> before " + esc(r.name) + " (" + clock(r.started) + ")")));
+  $("edits").innerHTML = implEdits.length ? "Implementation edits: " + implEdits.join("; ") : "";
+
+  renderFeed(c);
+  $("results").innerHTML = resultsHtml();
+
+  const dec = data.decision, revDone = st[4] === "done";
+  $("decision").innerHTML = dec && dec.t != null && at(dec.t)
+    ? '<div class="value"' + (dec.pending ? ' style="color:var(--human)"' : "") + ">" + esc(dec.status) + '</div><div class="sub">From human-review.md' +
+      (dec.pending ? ". Not final until the student confirms it and records the decision in operator/decisions.md." : ".") + "</div>"
+    : revDone ? '<div class="value" style="color:var(--human)">Awaiting the student\'s decision</div><div class="sub">Accept the result, or authorize a new attempt. Record it in operator/decisions.md.</div>'
+    : '<div class="sub">The human decides after the reviews finish.</div>';
+
+  if (!data.live) {
+    $("scrub").value = Math.round(1000 * Math.max(0, v) / (total || 1));
+    $("progress").textContent = "event " + times.filter((t) => t <= c).length + " / " + times.length;
+    $("b-play").textContent = playing ? "⏸ Pause" : "▶ Play";
+  }
+  $("footer").textContent = "Source: " + a.dir + (data.records_dir ? " · records: " + data.records_dir : "") +
+    (data.live ? " · refreshed " + dur((Date.now() - fetchedAt) / 1000) + " ago" : " · idle gaps over " + MAX_GAP + " s are shortened in replay") +
+    " · read-only view; the raw records are the evidence.";
+}
+
+function laneCard(title, role, state, phase, sub, extra) {
+  return '<div class="card lane"><div class="top"><div><div class="title">' + esc(title) + '</div><div class="role">' + esc(role) + '</div></div>' +
+    '<span class="badge b-' + state + '">' + state + '</span></div><div class="phase">' + esc(phase) + '</div><div class="sub">' + esc(sub || "") + "</div>" + extra + "</div>";
+}
+
+function gridHtml(recs) {
+  const groups = new Map();
+  recs.filter((r) => ["red", "green", "regression"].includes(r.kind) && r.group !== r.name).forEach((r) => {
+    if (!groups.has(r.group)) groups.set(r.group, []);
+    groups.get(r.group).push(r);
+  });
+  if (!groups.size) return '<div class="empty">No test records yet.</div>';
+  const tdd = data.tdd.filter((e) => at(e.t));
+  let rows = "";
+  groups.forEach((list, group) => {
+    const red = list.find((r) => r.kind === "red");
+    const later = list.filter((r) => r.kind !== "red");
+    const entry = tdd.find((e) => list.some((r) => r.name === e.red_record || r.name === e.green_record));
+    const test = (red || list[0]).test;
+    rows += "<tr><td><b>" + esc(group) + "</b>" + (test ? '<span class="test">' + esc(test) + "</span>" : "") + "</td>" +
+      '<td class="req">' + esc(entry && entry.requirements.length ? entry.requirements.join(", ") : "–") + "</td>" +
+      "<td>" + (red ? chip(red) : '<span class="rc grey">none</span>') + "</td>" +
+      "<td>" + (later.map(chip).join("") || "") + "</td>" +
+      "<td>" + (entry ? '<span title="' + esc(entry.reason || "") + '">' + esc((entry.classification || entry.kind || "").replace(/-/g, " ")) + "</span>" : '<span class="test">–</span>') + "</td></tr>";
+  });
+  return "<table><thead><tr><th>Test</th><th>Req.</th><th>RED run</th><th>After change</th><th>Agent's classification</th></tr></thead><tbody>" + rows + "</tbody></table>";
+}
+function chip(r) {
+  if (r.running) return '<span class="rc run">running…</span>';
+  if (r.kind === "red") return r.exit !== 0 ? '<span class="rc red">✗ failed</span>' : '<span class="rc amber">✓ already passing</span>';
+  const label = r.kind === "regression" ? "regression" : "GREEN";
+  return r.exit === 0 ? '<span class="rc green">✓ ' + label + "</span>" : '<span class="rc red">✗ ' + label + "</span>";
+}
+
+function resultsHtml() {
+  const card = (label, value, note, tone, shown) =>
+    '<div class="result' + (shown ? "" : " pending") + '"><div class="label">' + esc(label) + '</div><div class="value ' + (shown ? tone : "") + '">' +
+    (shown ? esc(value) : "–") + '</div><div class="note">' + esc(shown ? note : "not run yet") + "</div></div>";
+  const out = [], freeze = data.freeze;
+  out.push(card("Attempt frozen", "Frozen", "Candidate, records and transcript hashed", "v-green", freeze && at(freeze.t)));
+  const refC = NG.findEval(data, /reference-on-candidate/), refB = NG.findEval(data, /reference-on-(baseline|upstream)/), agB = NG.findEval(data, /agent-tests-on-(baseline|upstream)/);
+  const frac = (e) => e.counts.passed + " / " + (e.counts.passed + e.counts.failed);
+  if (refC) out.push(card("Hidden reference on candidate", frac(refC) + " pass", "Unseen tests written by the human", refC.counts.failed ? "v-red" : "v-green", at(refC.finished || refC.started)));
+  if (refB) out.push(card("Hidden reference on original code", refB.counts.failed + " fail", "Failures show the reference detects the bug", refB.counts.failed ? "v-green" : "v-amber", at(refB.finished || refB.started)));
+  if (agB) out.push(card("Agent tests on original code", agB.counts.failed + " fail", "Failures show the agent's tests detect the bug", agB.counts.failed ? "v-green" : "v-amber", at(agB.finished || agB.started)));
+  const cov = NG.findEval(data, /coverage-run/);
+  if (data.coverage != null) out.push(card("Coverage (agent tests only)", data.coverage.toFixed(1) + "%", "Statement coverage of the scoped modules", "", cov ? at(cov.finished || cov.started) : true));
+  const m = data.mutation;
+  if (m) out.push(card("Mutation score", m.score, m.generated + " mutants, " + m.equivalent + " equivalent, " + m.real_survivors + " real survivor" + (m.real_survivors === 1 ? "" : "s"), "v-green", at(m.t)));
+  if (out.length === 1 && !(freeze && at(freeze.t))) return '<div class="empty">Evaluation starts after the operator freezes the attempt.</div>';
+  return out.join("");
+}
+
+function renderFeed(c) {
+  const shown = events.filter((e) => e.t <= c);
+  const items = [];
+  for (let i = shown.length - 1; i >= 0; i--) {
+    const e = shown[i];
+    const fresh = !firstRender && !seenKeys.has(e.key);
+    items.push('<li class="' + (fresh ? "fresh" : "") + '"><time>' + clock(e.t) + '</time><span class="mark m-' + e.tone + '"></span><span>' +
+      esc(e.text) + ' <span class="who">· ' + esc(LANES[e.lane] || e.lane) + "</span></span></li>");
+    if (i > 0 && e.t - shown[i - 1].t > MAX_GAP * 3) items.push('<li class="gap">… ' + gapText(e.t - shown[i - 1].t) + " later …</li>");
+  }
+  seenKeys = new Set(shown.map((e) => e.key));
+  firstRender = false;
+  $("feed").innerHTML = items.join("") || '<li class="gap">No activity yet.</li>';
+}
+
+/* ---------- replay controls ---------- */
+function setV(nv) { v = Math.max(-2, Math.min(total, nv)); render(); }
+function step(dir) {
+  const c = cursor();
+  if (dir > 0) { const i = times.findIndex((t) => t > c + 1e-6); setV(i < 0 ? total : virt[i]); }
+  else { let i = -1; times.forEach((t, k) => { if (t < c - 1e-6) i = k; }); setV(i < 0 ? -2 : virt[i]); }
+}
+function frame(ts) {
+  if (!playing) return;
+  const dt = lastFrame ? (ts - lastFrame) / 1000 : 0;
+  lastFrame = ts;
+  v += dt * Number($("speed").value);
+  if (v >= total) { v = total; playing = false; }
+  render();
+  if (playing) requestAnimationFrame(frame);
+}
+function togglePlay() {
+  if (!data || data.live) return;
+  if (!playing && v >= total) v = -2;
+  playing = !playing; lastFrame = 0;
+  render();
+  if (playing) requestAnimationFrame(frame);
+}
+$("b-play").onclick = togglePlay;
+$("b-start").onclick = () => { playing = false; setV(-2); };
+$("b-end").onclick = () => { playing = false; setV(total); };
+$("b-prev").onclick = () => { playing = false; step(-1); };
+$("b-next").onclick = () => { playing = false; step(1); };
+$("scrub").oninput = (e) => { playing = false; setV(total * e.target.value / 1000); };
+document.addEventListener("keydown", (e) => {
+  if (!data || data.live || (/INPUT|SELECT/.test(e.target.tagName) && e.key !== " ")) return;
+  if (e.key === " ") { e.preventDefault(); togglePlay(); }
+  else if (e.key === "ArrowRight") { playing = false; step(1); }
+  else if (e.key === "ArrowLeft") { playing = false; step(-1); }
+  else if (e.key === "Home") { playing = false; setV(-2); }
+  else if (e.key === "End") { playing = false; setV(total); }
+});
+
+/* ---------- loading ---------- */
+async function load() {
+  try {
+    const res = await fetch("/api/state?attempt=" + encodeURIComponent(KEY), { cache: "no-store" });
+    if (res.status === 404) throw new Error("no attempt named " + KEY);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const first = !data, wasLive = data && data.live;
+    data = await res.json();
+    fetchedAt = Date.now();
+    buildEvents();
+    $("error").innerHTML = "";
+    if (first) {
+      v = -2;
+      const pos = PARAMS.get("pos");                     // ?pos=end or ?pos=0.4
+      if (!data.live && pos) v = pos === "end" ? total : Math.max(-2, Math.min(total, total * Number(pos) || -2));
+      else if (!data.live && !PARAMS.has("autoplay")) v = total;   // a finished attempt opens at its end
+    } else if (wasLive && !data.live) {
+      v = total;                                         // the attempt just finished: switch to replay at its end
+    }
+    $("controls").hidden = !!data.live;
+    if (data.live && !timer) timer = setInterval(render, 1000);
+    render();
+    if (first && !data.live && PARAMS.has("autoplay")) togglePlay();
+  } catch (err) {
+    $("error").innerHTML = '<div class="error">Cannot load the attempt: ' + esc(err.message) + ' · <a href="/">all attempts</a></div>';
+  }
+}
+load();
+setInterval(() => { if (data && (data.live || !playing)) load(); }, POLL_MS);
+</script>
+</body>
+</html>
