@@ -1,0 +1,8 @@
+mutmut 3.8.1; target app01/serializers.py; tests app01/tests/agent/pilot_01
+target sha256 73166fbeec018850df90560f5784b2ea6b1c375d32e7dbce01282a39c9d17e2e
+== unmutated run
+7 passed in 0.50s
+elapsed_seconds 3
+== status counts
+killed: 40
+survived: 7

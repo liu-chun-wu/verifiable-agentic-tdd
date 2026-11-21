@@ -1,0 +1,31 @@
+--- a/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
++++ b/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
+@@ -124,3 +124,28 @@
+         "links": 2,
+     }
+     assert Tag.objects.filter(user=owner).count() == tags_before
++
++
++@pytest.mark.django_db
++def test_patch_with_repeated_tag_name_returns_400_and_leaves_note_unchanged():
++    owner = make_user("p1_patch_dup")
++    note = owned_note_with_tags(owner, "orig patch", "orig body", ["alpha"])
++    before = note_state(note)
++    tags_before = Tag.objects.filter(user=owner).count()
++
++    response = client_for(owner).patch(
++        f"/api/notes/{note.pk}/",
++        {"title": "changed patch", "tag_names": ["alpha", "delta", "alpha"]},
++        format="json",
++    )
++
++    assert response.status_code == 400
++    assert "tag_names" in response.json()
++    assert note_state(note) == before
++    assert before == {
++        "title": "orig patch",
++        "content": "orig body",
++        "tags": ["alpha"],
++        "links": 1,
++    }
++    assert Tag.objects.filter(user=owner).count() == tags_before

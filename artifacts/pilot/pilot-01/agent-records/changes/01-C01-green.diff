@@ -1,0 +1,14 @@
+--- a/backend/app01/serializers.py
++++ b/backend/app01/serializers.py
+@@ -29,6 +29,11 @@
+         ]
+         read_only_fields = ['id', 'created_at']
+ 
++    def validate_tag_names(self, value):
++        if len(set(value)) != len(value):
++            raise serializers.ValidationError("Tag names must not repeat.")
++        return value
++
+     def create(self, validated_data):
+         tag_names = validated_data.pop('tag_names', [])
+         user = validated_data['user']

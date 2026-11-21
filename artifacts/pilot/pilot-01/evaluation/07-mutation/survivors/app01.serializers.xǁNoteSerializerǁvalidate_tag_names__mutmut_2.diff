@@ -1,0 +1,9 @@
+# app01.serializers.xǁNoteSerializerǁvalidate_tag_names__mutmut_2: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -1,4 +1,4 @@
+ def validate_tag_names(self, value):
+     if len(set(value)) != len(value):
+-        raise serializers.ValidationError("Tag names must not repeat.")
++        raise serializers.ValidationError(None)
+     return value

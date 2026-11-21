@@ -1,0 +1,16 @@
+{
+  "base": "candidate-backend.tar",
+  "base_kind": "candidate archive",
+  "base_prefix": "backend/",
+  "versions": {
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+      "reference_tests/__init__.py"
+    ],
+    "9a2296fe9c6de65396727561acd508862985fe819fc015d9a1a9412489aff5fa": [
+      "reference_tests/test_reference_pilot_01.py"
+    ],
+    "a307f60356d939faffd1d8926e83626826a014c079517be7e7dbe080848748c9": [
+      "app01/serializers.py"
+    ]
+  }
+}

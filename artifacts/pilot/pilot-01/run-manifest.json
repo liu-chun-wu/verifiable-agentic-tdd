@@ -1,0 +1,115 @@
+{
+  "slice_id": "pilot-01",
+  "attempt_id": "attempt-01",
+  "stage": "first-pass",
+  "status": "frozen-for-evaluation",
+  "specification_version": "1",
+  "specification_sha256": "05b86032a7ad9a20d6850bb62705243cf29feee10f0ccc78355f69dea8df0653",
+  "reference_sha256": "14952e83b2ef2a2cdc70312408119e4880c6ee3ea5f6252afaf1d84cecc5376e",
+  "starting_revision": "d2161820e2a94536170f6bf95bb8c09848b93192 + uncommitted test infrastructure (artifacts/baseline)",
+  "candidate_revision_or_snapshot": "candidate-backend.tar sha256 59f2b5a3ebad8e693cb06407a8ba3fb25b0cf6fcf3c6652038a5ec1a1545e4cf",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "ecc_adapted_file_hashes": {
+    ".claude/ECC-LICENSE": "326146379f01bb137c0a5d3c54770c1aa31076705c8b88a7f6b26a460f6221b2",
+    ".claude/settings.json": "930912b39eb0312c2210e78d13c25de2565ecec3a44d702865fb16f2c0274c91",
+    ".claude/skills/tdd-workflow/SKILL.md": "d5202a6cc81914be466d5fb235499c7693f8c89d3c7cfd82e8d892a3faec5253",
+    ".claude/skills/verification-loop/SKILL.md": "8f6b3dabe12a071a0044a4b080e01443fe6c3092900a7765271cf9c8f6e71a49"
+  },
+  "runtime": "Claude Code 2.1.326",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "settings_file_sha256": "7dd8122a6080b4c8172aecc0d7a019cb8aefaa4211c25296552d290eef2de0af",
+    "max_budget_usd": 30
+  },
+  "dependency_lock_sha256": "b25ab5a32ce22f90ecd3545fa4e421e9f6333680ac0474b3adc8cca4f6c6ef26",
+  "authorization_record": "operator/decisions.md D14",
+  "reference_exposure": "not exposed (canary passed; reference stored under the read-denied operator area)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "started_at": "2026-11-19T14:41:47Z",
+  "finished_at": "2026-11-19T14:46:35Z",
+  "agent_reported_cost_usd": 1.3022305,
+  "num_turns": 59,
+  "artifact_index": [
+    "launch-command.sh",
+    "transcript.jsonl",
+    "agent-records/",
+    "candidate-backend.tar",
+    "candidate-tracked.diff",
+    "evaluation/",
+    "test-requirement-map.json",
+    "review-code-reviewer.jsonl",
+    "review-code-reviewer.md",
+    "review-pr-test-analyzer.jsonl",
+    "review-pr-test-analyzer.md",
+    "human-review.md",
+    "installed-config.tar.gz",
+    "evaluation/07-mutation/",
+    "agent-records/CHANGES.md",
+    "agent-records/EDITS.md",
+    "agent-records/changes/",
+    "agent-records/file-versions/",
+    "evaluation/file-versions/"
+  ],
+  "exit_code": 0,
+  "post_run_config_check": {
+    "files_checked": [
+      ".agent-input/COMMANDS.md",
+      ".agent-input/specification.md",
+      ".claude/ECC-LICENSE",
+      ".claude/settings.json",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/verification-loop/SKILL.md",
+      "tools/record_command.py"
+    ],
+    "matches_installed": true
+  },
+  "frozen_hashes": {
+    "candidate-backend.tar": "59f2b5a3ebad8e693cb06407a8ba3fb25b0cf6fcf3c6652038a5ec1a1545e4cf",
+    "candidate-tracked.diff": "c3b1bfc5ba4f6a4df630bc69e60293ef46a4876cd161a282bc9b5fdfc4e260e6",
+    "transcript.jsonl": "b68b1d5531a25e429a77b4fa6e754e3471fda01e97125f199bd202ba85a63a31",
+    "agent-records-snapshots.tar.gz (removed 2026-11-21; see snapshot_storage)": "70977b447482768983afe57ede3bacf374399a04a8bf2c77d9dbdda8af0c6eca",
+    "evaluation-snapshots.tar.gz (removed 2026-11-21; see evaluation_snapshot_storage)": "7c97bc6f44c56ccc0bfb6121a6c2ed98a821be9e3df0ac189184219124a60a8d"
+  },
+  "agent_records_copy_verified": "workspace and archive hash lists identical (1154 files) on 2026-11-19; workspace copy removed as a duplicate",
+  "replay": "operator/demo-replay.sh artifacts/pilot/pilot-01 app01/tests/agent/pilot_01",
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_01",
+    "generated": 47,
+    "killed": 40,
+    "equivalent": 6,
+    "real_survivors": 1,
+    "score": "40/41",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "snapshot_storage": {
+    "rule": "recorder before/after snapshots stored as changes against the baseline commit; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+    "verified_files": 1116,
+    "tool": "operator/index-snapshots.py",
+    "manifest_sha256": "f2aa01ed915b3447499cad6164684e9ac819ca8ad741b85d9a7e2f84bb992e6d",
+    "date": "2026-11-21"
+  },
+  "evaluation_snapshot_storage": {
+    "rule": "operator evaluation snapshots stored as changes against the frozen candidate archive; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "base": "candidate-backend.tar",
+    "verified_files": 330,
+    "stored_versions": 3,
+    "tool": "operator/index-snapshots.py --records evaluation --no-index --slim",
+    "manifest_sha256": "a562d499edc9ed0a01bdb3d807a0d29cc3fe1a6bcdc0cb71f837d8351d8dedc1",
+    "date": "2026-11-21"
+  },
+  "reference_release": "PILOT-01 reference released 2026-11-21 (D20): operator/released-references/pilot-01/",
+  "review_packet": "deleted 2026-11-21 after verification: 51 of 53 files byte-identical to this folder's evidence; kept here: review-packet-manifest.md (hash list) and review-packet-candidate.diff (the diff the reviewers saw; same change as candidate-tracked.diff, with the tests.py move rendered as a deletion)"
+}

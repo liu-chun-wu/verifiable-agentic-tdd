@@ -1,0 +1,20 @@
+diff --git a/backend/app01/serializers.py b/backend/app01/serializers.py
+index 21c2a2f..f62b19f 100644
+--- a/backend/app01/serializers.py
++++ b/backend/app01/serializers.py
+@@ -29,6 +29,11 @@ class NoteSerializer(serializers.ModelSerializer):
+         ]
+         read_only_fields = ['id', 'created_at']
+ 
++    def validate_tag_names(self, value):
++        if len(set(value)) != len(value):
++            raise serializers.ValidationError("Tag names must not repeat.")
++        return value
++
+     def create(self, validated_data):
+         tag_names = validated_data.pop('tag_names', [])
+         user = validated_data['user']
+diff --git a/backend/app01/tests.py b/backend/app01/tests/test_legacy_placeholder.py
+similarity index 100%
+rename from backend/app01/tests.py
+rename to backend/app01/tests/test_legacy_placeholder.py

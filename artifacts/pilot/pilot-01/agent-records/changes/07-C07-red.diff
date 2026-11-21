@@ -1,0 +1,28 @@
+--- a/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
++++ b/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
+@@ -201,3 +201,25 @@
+     }
+     for name in ["beta", "Gamma", "gamma"]:
+         assert NoteTag.objects.filter(note=note, tag__name=name, tag__user=owner).count() == 1
++
++
++@pytest.mark.django_db
++def test_patch_with_distinct_names_replaces_tags_linking_each_once():
++    owner = make_user("p1_patch_distinct")
++    note = owned_note_with_tags(owner, "orig patch ok", "orig body", ["alpha"])
++
++    response = client_for(owner).patch(
++        f"/api/notes/{note.pk}/",
++        {"tag_names": ["alpha", " delta "]},
++        format="json",
++    )
++
++    assert response.status_code == 200
++    assert note_state(note) == {
++        "title": "orig patch ok",
++        "content": "orig body",
++        "tags": ["alpha", "delta"],
++        "links": 2,
++    }
++    for name in ["alpha", "delta"]:
++        assert NoteTag.objects.filter(note=note, tag__name=name, tag__user=owner).count() == 1

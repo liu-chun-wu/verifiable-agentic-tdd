@@ -1,0 +1,30 @@
+--- a/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
++++ b/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
+@@ -149,3 +149,27 @@
+         "links": 1,
+     }
+     assert Tag.objects.filter(user=owner).count() == tags_before
++
++
++@pytest.mark.django_db
++def test_create_with_case_differing_distinct_names_links_each_tag_once():
++    owner = make_user("p1_create_distinct")
++
++    response = client_for(owner).post(
++        "/api/notes/",
++        {
++            "user": owner.pk,
++            "title": "p1 distinct create",
++            "content": "body",
++            "tag_names": ["Work", "work", "todo"],
++        },
++        format="json",
++    )
++
++    assert response.status_code == 201
++    note = Note.objects.get(pk=response.json()["id"])
++    assert note.user_id == owner.pk
++    assert sorted(note.tags.values_list("name", flat=True)) == ["Work", "todo", "work"]
++    for name in ["Work", "work", "todo"]:
++        assert NoteTag.objects.filter(note=note, tag__name=name, tag__user=owner).count() == 1
++    assert NoteTag.objects.filter(note=note).count() == 3

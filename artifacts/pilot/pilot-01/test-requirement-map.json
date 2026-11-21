@@ -1,0 +1,111 @@
+{
+  "specification": "PILOT-01 v1",
+  "reference": "operator/released-references/pilot-01/pilot-01-reference.md (released 2026-11-21, D20)",
+  "stage": "first-pass",
+  "counting_rule": "Covered only when a test exercises the behavior and asserts its observable outcome",
+  "rows": [
+    {
+      "ref": "REF-01",
+      "req": "P1-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_create_with_repeated_tag_name_returns_400_and_persists_nothing"
+      ],
+      "covered": true,
+      "note": "['work','todo','work']; asserts 400, tag_names key, counts unchanged"
+    },
+    {
+      "ref": "REF-02",
+      "req": "P1-R1",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_create_with_repeated_tag_name_returns_400_and_persists_nothing"
+      ],
+      "covered": true,
+      "note": "Duplicate among distinct; owner's Tag count unchanged rules out partial tag creation"
+    },
+    {
+      "ref": "REF-03",
+      "req": "P1-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_create_with_names_equal_after_trimming_returns_400_and_persists_nothing"
+      ],
+      "covered": true,
+      "note": "['work','  work ']"
+    },
+    {
+      "ref": "REF-04",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_create_with_case_differing_distinct_names_links_each_tag_once"
+      ],
+      "covered": true,
+      "note": "Work/work accepted, each linked once"
+    },
+    {
+      "ref": "REF-05",
+      "req": "P1-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_create_with_case_differing_distinct_names_links_each_tag_once",
+        "app01/tests/characterization/test_note_endpoints.py::test_create_note_persists_note_and_tags_for_session_user"
+      ],
+      "covered": true,
+      "note": "Agent test includes distinct work/todo; operator characterization test also covers it"
+    },
+    {
+      "ref": "REF-06",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [],
+      "covered": false,
+      "note": "Empty list not tested by the agent (it named this as a limitation)"
+    },
+    {
+      "ref": "REF-07",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [],
+      "covered": false,
+      "note": "Single-item boundary not tested"
+    },
+    {
+      "ref": "REF-08",
+      "req": "P1-R2",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_patch_with_repeated_tag_name_returns_400_and_leaves_note_unchanged"
+      ],
+      "covered": true,
+      "note": "Also asserts the accompanying title change is not applied"
+    },
+    {
+      "ref": "REF-09",
+      "req": "P1-R2",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_put_with_repeated_tag_name_returns_400_and_leaves_note_unchanged"
+      ],
+      "covered": true,
+      "note": "Title, content, tags unchanged"
+    },
+    {
+      "ref": "REF-10",
+      "req": "P1-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_01/test_duplicate_tags.py::test_patch_with_distinct_names_replaces_tags_linking_each_once"
+      ],
+      "covered": true,
+      "note": "PATCH with distinct names replaces the tag set"
+    }
+  ],
+  "summary": {
+    "mandatory_covered": 4,
+    "mandatory_total": 4,
+    "all_covered": 8,
+    "all_total": 10
+  }
+}

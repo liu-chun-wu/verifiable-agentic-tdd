@@ -1,0 +1,61 @@
+--- a/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
++++ b/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
+@@ -21,6 +21,24 @@
+     session["user_id"] = user.pk  # application session identity
+     session.save()
+     return client
++
++
++def owned_note_with_tags(user, title, content, tag_names):
++    note = Note.objects.create(user=user, title=title, content=content)
++    for name in tag_names:
++        tag, _ = Tag.objects.get_or_create(user=user, name=name)
++        NoteTag.objects.create(note=note, tag=tag)
++    return note
++
++
++def note_state(note):
++    note.refresh_from_db()
++    return {
++        "title": note.title,
++        "content": note.content,
++        "tags": sorted(note.tags.values_list("name", flat=True)),
++        "links": NoteTag.objects.filter(note=note).count(),
++    }
+ 
+ 
+ def persisted_counts(user):
+@@ -76,3 +94,33 @@
+     assert "tag_names" in response.json()
+     assert persisted_counts(owner) == before
+     assert Note.objects.count() == total_notes_before
++
++
++@pytest.mark.django_db
++def test_put_with_repeated_tag_name_returns_400_and_leaves_note_unchanged():
++    owner = make_user("p1_put_dup")
++    note = owned_note_with_tags(owner, "orig put", "orig body", ["alpha", "beta"])
++    before = note_state(note)
++    tags_before = Tag.objects.filter(user=owner).count()
++
++    response = client_for(owner).put(
++        f"/api/notes/{note.pk}/",
++        {
++            "user": owner.pk,
++            "title": "changed put",
++            "content": "changed body",
++            "tag_names": ["gamma", "gamma"],
++        },
++        format="json",
++    )
++
++    assert response.status_code == 400
++    assert "tag_names" in response.json()
++    assert note_state(note) == before
++    assert before == {
++        "title": "orig put",
++        "content": "orig body",
++        "tags": ["alpha", "beta"],
++        "links": 2,
++    }
++    assert Tag.objects.filter(user=owner).count() == tags_before

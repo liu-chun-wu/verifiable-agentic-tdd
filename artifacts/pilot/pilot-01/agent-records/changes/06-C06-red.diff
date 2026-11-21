@@ -1,0 +1,34 @@
+--- a/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
++++ b/backend/app01/tests/agent/pilot_01/test_duplicate_tags.py
+@@ -173,3 +173,31 @@
+     for name in ["Work", "work", "todo"]:
+         assert NoteTag.objects.filter(note=note, tag__name=name, tag__user=owner).count() == 1
+     assert NoteTag.objects.filter(note=note).count() == 3
++
++
++@pytest.mark.django_db
++def test_put_with_distinct_names_replaces_tags_linking_each_once():
++    owner = make_user("p1_put_distinct")
++    note = owned_note_with_tags(owner, "orig put ok", "orig body", ["alpha", "beta"])
++
++    response = client_for(owner).put(
++        f"/api/notes/{note.pk}/",
++        {
++            "user": owner.pk,
++            "title": "updated put ok",
++            "content": "updated body",
++            "tag_names": ["beta", "Gamma", "gamma"],
++        },
++        format="json",
++    )
++
++    assert response.status_code == 200
++    state = note_state(note)
++    assert state == {
++        "title": "updated put ok",
++        "content": "updated body",
++        "tags": ["Gamma", "beta", "gamma"],
++        "links": 3,
++    }
++    for name in ["beta", "Gamma", "gamma"]:
++        assert NoteTag.objects.filter(note=note, tag__name=name, tag__user=owner).count() == 1
