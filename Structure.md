@@ -1,0 +1,160 @@
+# Repository Structure
+
+This file describes every folder in the repository and the agent workspaces outside it. For the project goal and workflow, see [README.md](README.md). The file retention rules are in [CLAUDE.md](CLAUDE.md).
+
+## Top level
+
+| Path | Meaning |
+| --- | --- |
+| `README.md` | Project goal, workflow, expected deliverables, and current status |
+| `Structure.md` | This file: folder layout and file meanings |
+| `CLAUDE.md` | Repository instructions, including the file retention policy |
+| `.gitignore` | Ignore rules that implement the retention policy |
+| `doc/` | Course materials, project design, plans, and reports |
+| `ecc-adapted/` | Master copies of the ECC components adapted for this project |
+| `operator/` | Human/operator area: decisions, specifications, hidden references, prompts, agent settings, reusable tools |
+| `artifacts/` | Preserved evidence: baseline records, isolation checks, pilot runs, evaluations, reviews |
+| `vendor/ECC/` | Pinned ECC clone used as the adaptation source (git-ignored) |
+
+## `doc/`
+
+| Path | Content |
+| --- | --- |
+| `specification-driven-agentic-tdd-notegenius-ecc-integrated.md` | Project design: governance model, roles, evaluation metrics |
+| `project-execution-plan.md` | Dated schedule, scope, success criteria, risks |
+| `detailed-execution-guide.md` | Operator procedures A–M, decision register, Claude Code configuration |
+| `ecc-component-analysis.md` | Selected ECC components, adaptations, hashes, and execution status. It stays at this path because the installed ECC skill and agent files name it |
+| `presentation-style-guide.md` | Slide-deck preferences for the progress and final decks: fonts, theme, layout, code panels, speaker notes |
+| `final-project-requirements/` | The course's requirements for the final project (below) |
+| `progress-report/` | Progress-report materials for November 24 (below) |
+| `html/index.html` | One-page HTML view of `README.md`, `Structure.md`, and `progress-report/progress-report.md` with diagrams as inline SVG, built by `operator/build-docs.py`; opens offline; git-ignored |
+| `html/diagrams/` | Diagram cache of `operator/build-docs.py`: one SVG per Mermaid diagram, keyed by its normalized source; git-ignored |
+| `reference/notegenius/` | NoteGenius background material (README, final report, API and table plans) |
+
+### `doc/final-project-requirements/`
+
+| File | Content |
+| --- | --- |
+| `README.md` | What each PDF requires, where the plan covers it, and requirements not yet stated in the plan |
+| `final-project-description.pdf` | Course project description: categories, required deliverables, reference grading, timeline |
+| `final-project-presentation-and-report-guidelines.pdf` | Report structure, presentation and demo rules, submission checklist |
+
+### `doc/progress-report/`
+
+| File | Content |
+| --- | --- |
+| `progress-report.md` | Progress report with the pilot results |
+| `ecc-progress-report-plan.md` | Plan for the ECC progress report and demo |
+| `progress-demo-runsheet.md` | Minute-by-minute presentation timeline, likely questions, fallbacks |
+| `progress-demo-speech-zh.md` | Traditional Chinese speech script; the deck's speaker notes use the same text |
+
+## `ecc-adapted/`
+
+| Path | Content |
+| --- | --- |
+| `LICENSE` | ECC MIT license, copied from the pinned clone |
+| `implementation/.claude/` | Installed into the implementation workspace: `skills/tdd-workflow` (revision 2), `skills/verification-loop`, `settings.json` |
+| `review/.claude/` | Installed into each review workspace: `agents/code-reviewer.md`, `agents/pr-test-analyzer.md`, `settings.json` |
+
+Each adapted file carries a header naming its ECC source and revision. The reasons for every change are listed in `doc/ecc-component-analysis.md`.
+
+## `operator/`
+
+Agents cannot read this directory: the operator settings deny reads of the whole repository, and the Bash sandbox enforces the same rule.
+
+| Path | Content |
+| --- | --- |
+| `decisions.md` | Decision register (D01–D19): who decided what, when, and the evidence |
+| `specifications/` | Approved public specifications (`pilot-01.md`) |
+| `references/` | Unreleased hidden references and the records of evaluation runs that execute them (`evaluations/<attempt>/`); git-ignored. Empty after the pilot release |
+| `released-references/pilot-01/` | PILOT-01 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D20), with `RELEASE.md` |
+| `released-references/pilot-03/` | PILOT-03 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D26), with `RELEASE.md` |
+| `agent-input/` | Agent-facing command sheets per attempt (`pilot-01/`, `pilot-02/`, `pilot-03/`), copied into the workspace before each attempt |
+| `prompts/` | Exact prompts given to implementation, review, and canary sessions |
+| `claude-impl-settings.json` | Claude Code settings for implementation sessions: read-deny rules, sandbox, allowed and denied commands |
+| `claude-agent-settings.json` | Base settings for review sessions |
+| `claude-canary-settings.json` | Settings for the isolation canary check |
+| `freeze-attempt.py` | Freezes an attempt: copies and verifies agent records, indexes and slims snapshots, archives the candidate, checks configuration integrity |
+| `index-snapshots.py` | Builds `CHANGES.md`, `EDITS.md`, `changes/`, and `file-versions/` for an attempt; with `--slim`, removes the full snapshot archive after a verified rebuild |
+| `evaluate-attempt.sh` | Runs the candidate suite, hidden reference on candidate and baseline (recorded privately), agent tests on baseline, and agent-only coverage; slims its snapshots |
+| `mutation-attempt.sh` | Bounded mutmut analysis of one module, killed by the agent tests only |
+| `build-review-packet.sh` | Builds a review workspace and hashed packet from frozen evidence |
+| `demo-replay.sh` | Deterministic replay of a frozen attempt (GREEN, then RED with the change reverted); needs no AI service |
+| `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, evaluation and decision, live or as a replay. Writes nothing |
+| `build-docs.py` | Builds `doc/html/index.html` from `README.md`, `Structure.md`, and `doc/progress-report/progress-report.md` with pandoc; renders Mermaid diagrams to inline SVG with headless Chrome and re-renders only diagrams whose normalized source changed (`--rerender` forces all) |
+
+## `artifacts/`
+
+Command records come from `tools/record_command.py`. Each record folder holds `output.log` and `command.json` (command, exit code, timestamps, and the hash of every snapshotted source file). The recorder's `before/` and `after/` snapshot directories are packed into one `.tar.gz` per evidence group when an attempt is frozen.
+
+| Path | Content |
+| --- | --- |
+| `baseline/` | Source and environment record, upstream archive hash, baseline test runs `01`–`07` (summary in its `README.md`), packed snapshots. The upstream archive is ignored; regenerate it with `git archive` at the pinned revision |
+| `pilot/installed-config.sha256` | Hashes of the configuration installed for pilot-01 |
+| `pilot/canary/` | Isolation canary transcript (token values are operator-only) |
+| `pilot/permission-check/` | Transcript of the permission configuration check |
+| `pilot/pilot-01/` | First pilot attempt (TDD skill revision 1) |
+| `pilot/pilot-02/` | Second pilot attempt on the same specification (TDD skill revision 2, decision D16) |
+| `pilot/pilot-03/` | Third pilot attempt, specification PILOT-03 (duplicate tag names on `/api/tags/`): live test of the workflow dashboard (D21, D24); reviewed, reference released (D26) |
+
+### Files in each pilot folder
+
+| File | Content |
+| --- | --- |
+| `launch-command.sh`, `transcript.jsonl` | Exact launch command and raw agent transcript |
+| `agent-records/` | The agent's recorded RED/GREEN/regression runs (`output.log`, `command.json`), cycle log, and attempt report |
+| `agent-records/CHANGES.md` | **Start here:** which files changed between recorded runs, labeled test or implementation, with links to diffs |
+| `agent-records/EDITS.md` | Every `Write`/`Edit` the agent made, in order, with the next recorded run |
+| `agent-records/changes/NN-<run>.diff` | One unified diff per change; `00-before-first-run.diff` holds the tests written before the first run |
+| `agent-records/file-versions/` | Each file version that differs from baseline commit `e58e5f0`, stored once by SHA-256, with `MANIFEST.json`; with the baseline it rebuilds every snapshot |
+| `candidate-backend.tar`, `candidate-tracked.diff` | Frozen candidate; hashes are in `run-manifest.json` |
+| `run-manifest.json` | Revisions, model, settings, scope, timestamps, exit code, frozen hashes, configuration check, mutation summary, artifact index |
+| `test-requirement-map.json` | Mapping of agent tests to hidden-reference cases |
+| `review-*.jsonl`, `review-*.md` | Raw transcripts and results of the two ECC review agents |
+| `installed-config.tar.gz` (pilot-01), `installed-config.sha256` (pilot-02) | Configuration that shaped the run |
+| `freeze-record.json` (pilot-02) | Output of `operator/freeze-attempt.py` |
+| `human-review.md` (pilot-01) | Proposed human dispositions of review findings (deferred, D17) |
+
+### `evaluation/` in each pilot folder
+
+| Entry | Content |
+| --- | --- |
+| `01`–`04` | Operator replay of the candidate suite, hidden reference on candidate and baseline, agent tests on baseline. In the pilots all four are here because the pilot reference is released; from S1 on, `02` and `03` are recorded privately |
+| `05-*`, `agent-only-coverage.json` | Agent-only coverage run and reports for the fixed module scope |
+| `file-versions/` | The only file versions in the evaluation snapshots that differ from the frozen candidate (for the pilots: the released reference tests, the original `serializers.py`, an empty `__init__.py`) |
+| `reference-summary.json` (future attempts) | Pass/fail counts of the private hidden-reference runs |
+| `06-wrong-fix-mutant.md` (pilot-02) | Hand-built wrong-fix mutant check for both pilots |
+| `07-mutation/` | mutmut configuration, console log, results, survivor diffs, and `triage.md` |
+| `07-mutation-attempt1-invalid/` (pilot-02) | First mutmut run, invalid because `manage.py` was not copied; preserved as evidence |
+
+## Workspaces outside this repository
+
+The agents work in `~/ngtdd-workspace/`, outside this repository, so that one read-deny rule protects everything above.
+
+| Path | Meaning |
+| --- | --- |
+| `~/ngtdd-workspace/NoteGenius/` | Implementation workspace: NoteGenius clone on local branch `ngtdd-baseline` (baseline commit `e58e5f0`, not pushed), `.venv`, test infrastructure, `tools/record_command.py`, installed `.claude/`, `.agent-input/`, `.agent-evidence/` |
+| `~/ngtdd-workspace/review-pilot-01/` to `review-pilot-03/` | Review workspaces with the installed review agents; each packet is deleted after its reviews, and its hash list is kept as `review-packet-manifest.md` in the attempt folder |
+
+```mermaid
+flowchart LR
+    A["operator/<br/>specification, prompt, settings"]
+    B["~/ngtdd-workspace/NoteGenius<br/>implementation session"]
+    C["artifacts/<br/>frozen evidence"]
+    D["~/ngtdd-workspace/review-*<br/>review sessions"]
+    E["operator/references/<br/>hidden reference"]
+    F["operator/decisions.md<br/>human decision"]
+
+    A -->|"copied inputs"| B
+    B -->|"copied and hashed records"| C
+    C -->|"review packet"| D
+    D -->|"review transcripts"| C
+    E -->|"evaluation runs"| C
+    C --> F
+```
+
+## Publication notes
+
+- `.gitignore` excludes `vendor/` (144 MB), `operator/references/`, the regenerable upstream archive, loose recorder snapshots, and Python and coverage byproducts.
+- `operator/references/` stays ignored until all formal implementation attempts are finished, so the hidden references cannot be pushed early.
+- The remaining tracked content is a few megabytes: documents, configuration, raw command records, transcripts, and packed snapshots.

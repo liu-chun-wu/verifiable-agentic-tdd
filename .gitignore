@@ -1,0 +1,32 @@
+# Pinned ECC clone: revision recorded in artifacts/baseline/source-record.md
+vendor/
+
+# Hidden references: keep private until all formal implementation attempts finish.
+# Remove this line at release time (see CLAUDE.md, "Hidden references").
+operator/references/
+
+# Regenerable upstream archive: its SHA-256 stays tracked in upstream-source.sha256
+artifacts/baseline/upstream-source.tar
+
+# Loose recorder snapshots: pack them into snapshots.tar.gz when an attempt is frozen
+artifacts/**/before/
+artifacts/**/after/
+
+# Python and test-run byproducts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.coverage
+
+# Claude Code runtime staging and local settings
+.cc-writes/
+.claude/settings.local.json
+
+# Generated HTML view of the Markdown documents: rebuild with operator/build-docs.py
+doc/html/
+
+# Editor and OS files
+.idea/
+.vscode/
+.DS_Store
