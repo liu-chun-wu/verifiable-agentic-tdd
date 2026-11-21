@@ -1,0 +1,188 @@
+{
+  "slice_id": "pilot-03",
+  "attempt_id": "attempt-01",
+  "stage": "first-pass",
+  "status": "reviewed; pilot complete (D23)",
+  "specification_version": "PILOT-03 v1",
+  "specification_sha256": "150d2ba00abde50fab890a778e057a47ae77b72b4d77034dc574753b1310a9dc",
+  "reference_sha256": "5f739a85a206565afd46aada0fc7e0ea1db8de610291240e74a5c4d4ca2478bc",
+  "reference_test_sha256": "1c53f495ca6c77c4ec930b944132428add61423f60fb0c610de2eb4ac55ae483",
+  "starting_revision": "baseline commit e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92 (branch ngtdd-baseline)",
+  "candidate_revision_or_snapshot": "candidate-backend.tar sha256 ef35ae4ae570cd014518a654feaaaca34cd5013a152029f67792bef71c000dec",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "runtime": "Claude Code 2.1.330",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "prompt": "operator/prompts/pilot-03.txt (drafted by the operator assistant from the D18 pilot-02 prompt, approved by the student before launch, D21)",
+  "authorization_record": "operator/decisions.md D21",
+  "purpose": "live test of the workflow dashboard (operator/dashboard/) and a second check of D16 on different code; excluded from formal metrics",
+  "reference_exposure": "not exposed",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "started_at": "2026-11-21T15:09:03Z",
+  "finished_at": "2026-11-21T15:13:55Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.4034729999999997,
+  "num_turns": 60,
+  "permission_denials": [
+    {
+      "tool": "Bash",
+      "command": "grep ... ; echo (secret scan outside the allow list)",
+      "effect": "denied automatically; no evidence affected"
+    }
+  ],
+  "freeze": {
+    "attempt_id": "pilot-03",
+    "agent_records_copy_verified_files": 1410,
+    "packed_snapshot_files": 1364,
+    "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+    "untracked_candidate_files": [
+      "backend/app01/tests/agent/pilot_03/__init__.py",
+      "backend/app01/tests/agent/pilot_03/test_tag_duplicates.py"
+    ],
+    "post_run_config_check": {
+      "files_checked": [
+        ".agent-input/COMMANDS.md",
+        ".agent-input/specification.md",
+        ".claude/ECC-LICENSE",
+        ".claude/settings.json",
+        ".claude/skills/tdd-workflow/SKILL.md",
+        ".claude/skills/verification-loop/SKILL.md",
+        "tools/record_command.py"
+      ],
+      "matches_installed": true
+    },
+    "snapshot_index": {
+      "records": 22,
+      "snapshot_files_verified": 1364,
+      "stored_versions": 3,
+      "change_rows": 23,
+      "edits": 7,
+      "archive_removed": "agent-records-snapshots.tar.gz"
+    },
+    "frozen_hashes": {
+      "candidate-backend.tar": "ef35ae4ae570cd014518a654feaaaca34cd5013a152029f67792bef71c000dec",
+      "candidate-tracked.diff": "955186903d50117ce16ece27e16e20ad4a1dd2ccbe301b788dc5fa458437d0af",
+      "transcript.jsonl": "6a3e7e1430b06d3ac2ea9dbfd7f3b9ef7165bae1f5e26847b42e7c89c3d69802",
+      "agent-records/file-versions/MANIFEST.json": "9dc0c9e1d1f32bee21bbb8921c173a26c8116ebed1fb294fceb302375294996c"
+    }
+  },
+  "red_gate_check": {
+    "red_records": 13,
+    "all_red_with_baseline_implementation": true,
+    "last_red_before_first_modified_snapshot": true,
+    "implementation_files_changed": [
+      "app01/serializers.py"
+    ],
+    "test_file_changed_across_records": false
+  },
+  "evaluation": {
+    "02-reference-on-candidate": "12 passed",
+    "03-reference-on-baseline": "6 failed, 6 passed",
+    "04-agent-tests-on-baseline": "5 failed, 8 passed",
+    "01-replay-suite-on-candidate": "16 passed",
+    "agent_only_coverage": "statements 144/259, branches 8/54 (evaluation/05-agent-only-coverage-report.txt)"
+  },
+  "artifact_index": [
+    "agent-records",
+    "candidate-backend.tar",
+    "candidate-tracked.diff",
+    "evaluation",
+    "freeze-record.json",
+    "installed-config.sha256",
+    "launch-command.sh",
+    "review-code-reviewer.jsonl",
+    "review-code-reviewer.md",
+    "review-command.sh",
+    "review-packet-manifest.md",
+    "review-pr-test-analyzer.jsonl",
+    "review-pr-test-analyzer.md",
+    "run-manifest.json",
+    "test-requirement-map.json",
+    "transcript.jsonl"
+  ],
+  "replay": "operator/demo-replay.sh artifacts/pilot/pilot-03 app01/tests/agent/pilot_03",
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_03",
+    "generated": 65,
+    "in_changed_code": 23,
+    "killed": 18,
+    "equivalent": 5,
+    "real_survivors": 0,
+    "no_tests_outside_scope": 42,
+    "score": "18/18",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "snapshot_storage": {
+    "rule": "recorder before/after snapshots stored as changes against the baseline commit; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "baseline_commit": "e58e5f0bfd7094dcc3c83c060cfd8e497a2e6f92",
+    "records": 22,
+    "snapshot_files_verified": 1364,
+    "stored_versions": 3,
+    "change_rows": 23,
+    "edits": 7,
+    "archive_removed": "agent-records-snapshots.tar.gz"
+  },
+  "evaluation_snapshot_storage": {
+    "rule": "operator evaluation snapshots stored as changes against the frozen candidate archive; full archive removed after every snapshot file was rebuilt and matched its command.json hash",
+    "base": "candidate-backend.tar",
+    "verified_files": 186,
+    "stored_versions": 1
+  },
+  "pending": [
+    "human dispositions and decision: optional for pilots (D23)"
+  ],
+  "stderr": "empty; file deleted per the retention policy",
+  "protocol_note": "After evaluation, the operator assistant paused before the LLM reviews to ask for approval. Plan Section 5 has no gate there (D25); the pause was an operator error and the reviews stay pending until the student resumes the run. The student resumed the run on 2026-11-21 after amending the plan (D22\u2013D25); G2 mapping and both reviews then ran without gates.",
+  "reviews": {
+    "prompt": "operator/prompts/review.txt (aligned with guide Procedure I on 2026-11-21, D25)",
+    "command": "review-command.sh",
+    "packet_manifest": "review-packet-manifest.md",
+    "packet": "built with operator/build-review-packet.sh (70 files); deleted after both reviews per guide Procedure I",
+    "started_at": "2026-11-21T15:38:22Z",
+    "finished_at": "2026-11-21T15:42:29Z",
+    "code-reviewer": {
+      "transcript": "review-code-reviewer.jsonl",
+      "report": "review-code-reviewer.md",
+      "result": "success",
+      "turns": 34,
+      "cost_usd": 0.7459010999999999,
+      "duration_s": 100,
+      "recommendation": "APPROVE",
+      "findings": "CR-01 MEDIUM (concurrent duplicate create returns 500), CR-02 LOW (test gaps)"
+    },
+    "pr-test-analyzer": {
+      "transcript": "review-pr-test-analyzer.jsonl",
+      "report": "review-pr-test-analyzer.md",
+      "result": "success",
+      "turns": 42,
+      "cost_usd": 0.8952263,
+      "duration_s": 144,
+      "recommendation": "none stated; no blocking defects",
+      "findings": "F-01 Important (same race as CR-01), F-02\u2013F-10 minor, questions, or missing evidence"
+    }
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "6/6",
+    "all": "11/12",
+    "missing": [
+      "REF-03 (optional)"
+    ]
+  },
+  "reference_release": "PILOT-03 reference released 2026-11-21 (D26): operator/released-references/pilot-03/; reference-run records moved to evaluation/02-reference-on-candidate/, evaluation/03-reference-on-baseline/, evaluation/reference-runs-snapshots.tar.gz (reference-summary.json still names their former private path)"
+}

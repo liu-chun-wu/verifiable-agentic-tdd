@@ -1,0 +1,65 @@
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_1: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_2: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_3: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_4: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_5: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_6: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_7: survived
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_8: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_9: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_10: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_11: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_12: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_13: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_14: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_15: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_16: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_17: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_18: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_19: killed
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_20: survived
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_21: survived
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_22: survived
+    app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_23: survived
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_1: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_2: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_3: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_4: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_5: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_6: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_7: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_8: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_9: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_10: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_11: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_12: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_13: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_14: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_15: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_16: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_17: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_18: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_19: no tests
+    app01.serializers.xǁNoteSerializerǁcreate__mutmut_20: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_1: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_2: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_3: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_4: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_5: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_6: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_7: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_8: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_9: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_10: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_11: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_12: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_13: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_14: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_15: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_16: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_17: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_18: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_19: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_20: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_21: no tests
+    app01.serializers.xǁNoteSerializerǁupdate__mutmut_22: no tests

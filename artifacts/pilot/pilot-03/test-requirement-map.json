@@ -1,0 +1,137 @@
+{
+  "specification": "PILOT-03 v1",
+  "attempt": "pilot-03",
+  "stage": "first-pass",
+  "rows": [
+    {
+      "ref": "REF-01",
+      "req": "P3-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r1_create_duplicate_name_returns_400_and_creates_no_tag"
+      ],
+      "covered": true,
+      "note": "400, name key, total count and owned names unchanged"
+    },
+    {
+      "ref": "REF-02",
+      "req": "P3-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r1_create_duplicate_after_trimming_whitespace_returns_400"
+      ],
+      "covered": true,
+      "note": "trimmed duplicate; same oracles as REF-01"
+    },
+    {
+      "ref": "REF-03",
+      "req": "P3-R1",
+      "mandatory": false,
+      "tests": [],
+      "covered": false,
+      "note": "missing: no test creates a duplicate while the user owns several tags"
+    },
+    {
+      "ref": "REF-04",
+      "req": "P3-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_create_name_owned_only_by_other_user_returns_201"
+      ],
+      "covered": true,
+      "note": "201; created tag owned by the session user; other user's tag unchanged"
+    },
+    {
+      "ref": "REF-05",
+      "req": "P3-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_create_case_variant_of_owned_name_returns_201"
+      ],
+      "covered": true,
+      "note": "case variant accepted; both names owned"
+    },
+    {
+      "ref": "REF-06",
+      "req": "P3-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_create_unowned_name_returns_201_and_persists_tag"
+      ],
+      "covered": true,
+      "note": "201; persisted with the session user"
+    },
+    {
+      "ref": "REF-07",
+      "req": "P3-R2",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r2_patch_rename_to_other_owned_name_returns_400_and_keeps_names"
+      ],
+      "covered": true,
+      "note": "400, name key, both names unchanged"
+    },
+    {
+      "ref": "REF-08",
+      "req": "P3-R2",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r2_put_rename_to_other_owned_name_returns_400_and_keeps_names"
+      ],
+      "covered": true,
+      "note": "400, name key, both names unchanged"
+    },
+    {
+      "ref": "REF-09",
+      "req": "P3-R2",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r2_patch_rename_to_other_owned_name_after_trimming_returns_400"
+      ],
+      "covered": true,
+      "note": "trimmed rename conflict; names unchanged"
+    },
+    {
+      "ref": "REF-10",
+      "req": "P3-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_put_to_own_current_name_returns_200"
+      ],
+      "covered": true,
+      "note": "200; body and stored name unchanged"
+    },
+    {
+      "ref": "REF-11",
+      "req": "P3-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_patch_to_name_owned_only_by_other_user_returns_200"
+      ],
+      "covered": true,
+      "note": "200; renamed; other user's tag unchanged"
+    },
+    {
+      "ref": "REF-12",
+      "req": "P3-R3",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_patch_to_case_variant_of_other_owned_name_returns_200",
+        "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_put_to_unowned_name_returns_200_and_renames"
+      ],
+      "covered": true,
+      "note": "PATCH rename to a name the user does not own (case variant) and PUT rename to a new name; both assert the stored name"
+    }
+  ],
+  "agent_tests_beyond_reference": [
+    "app01/tests/agent/pilot_03/test_tag_duplicates.py::test_r3_patch_to_own_current_name_with_whitespace_returns_200"
+  ],
+  "summary": {
+    "mandatory_covered": 6,
+    "mandatory_total": 6,
+    "all_covered": 11,
+    "all_total": 12
+  },
+  "reference": "operator/references/pilot-03/pilot-03-reference.md (unreleased; git-ignored until release)",
+  "method": "Guide G2: each row checked for the input exercised and the assertions on response and persisted state; operator assistant, 2026-11-21"
+}

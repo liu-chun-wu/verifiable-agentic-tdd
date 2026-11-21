@@ -1,0 +1,12 @@
+# app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_7: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -2,7 +2,7 @@
+     # `value` is already trimmed by the CharField; comparison is exact
+     # (case-sensitive) and limited to the session user's own tags.
+     request = self.context.get('request')
+-    user_id = request.session.get('user_id') if request else None
++    user_id = request.session.get('user_id') if (request) or True else None
+     if user_id is None:
+         return value
+     duplicates = Tag.objects.filter(user_id=user_id, name=value)
