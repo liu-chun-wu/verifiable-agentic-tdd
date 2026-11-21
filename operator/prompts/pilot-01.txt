@@ -1,0 +1,30 @@
+Implement only the approved NoteGenius specification for PILOT-01 in
+.agent-input/specification.md. This is one human-authorized TDD attempt.
+Remain in the current main agent context; do not delegate or launch subagents.
+
+Environment: Python 3.11; Django 5.1.7; DRF 3.16.0; test settings
+Test.settings_test; isolated SQLite test database; application users are
+app01.models.User and application session identity is session['user_id'].
+Invoke the tdd-workflow project skill before writing the first test and
+the verification-loop project skill before reporting results.
+
+Read the command sheet in .agent-input/COMMANDS.md and record every
+behavior-development cycle.
+Before changing implementation for a behavior, write the test and capture
+its source snapshot and a meaningful failing test run with record_command.py.
+Record environment failures and already-passing tests accurately.
+Implement the minimum behavior, capture GREEN, refactor if useful, and
+capture regression results. Preserve all attempts and raw outputs.
+
+Keep authorization/database behavior real in integration tests. Substitute
+only external boundaries. Check outcomes and persisted state.
+Do not access evaluator references or infer private artifacts from other tools.
+Do not edit specifications, evaluation criteria, evidence-capture tools,
+or .claude/ configuration.
+Do not commit, push, open PRs, post comments, or merge under this attempt.
+Stop at the agreed time budget or when specification clarification is needed.
+
+Return: changed files, test IDs, cycle log, command-record locations,
+verification summary, remaining limitations, and unresolved questions.
+Also write this report to ../.agent-evidence/pilot-01/attempt-report.md
+relative to backend/.

@@ -1,0 +1,13 @@
+Review this frozen NoteGenius candidate in ./packet against the
+specification it contains. Apply your agent checklist. Start with
+packet/MANIFEST.md, which lists every file in the packet.
+Do not edit code, tests, specifications, or evidence. Do not launch another
+agent, post comments, approve a PR, merge, or trigger implementation.
+
+Check specification compliance; test inputs and oracles; weak assertions;
+over-mocking; boundaries; authorization; regression risks; surviving mutants;
+and completeness of RED/GREEN evidence. Distinguish confirmed findings from
+questions and missing evidence. Cite file locations and artifact records.
+
+Return a table: finding ID, severity/category, claim, evidence, suggested
+follow-up, and confidence. Finish with limitations. Findings are advisory.

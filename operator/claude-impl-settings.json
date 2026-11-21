@@ -1,0 +1,33 @@
+{
+  "claudeMdExcludes": [
+    "/home/jeffery/.claude/CLAUDE.md"
+  ],
+  "sandbox": {
+    "enabled": true,
+    "allowUnsandboxedCommands": false
+  },
+  "permissions": {
+    "deny": [
+      "Read(//home/jeffery/projects/software_testing_final_project/**)",
+      "Read(~/.claude/**)",
+      "Agent",
+      "WebFetch",
+      "WebSearch",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(rm *)",
+      "Bash(mv *)"
+    ],
+    "allow": [
+      "Bash(cd *)",
+      "Bash(python -m pytest *)",
+      "Bash(python ../tools/record_command.py *)",
+      "Bash(python -m coverage report *)",
+      "Bash(git status)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(ls *)",
+      "Bash(grep *)"
+    ]
+  }
+}
