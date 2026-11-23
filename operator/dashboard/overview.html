@@ -58,6 +58,7 @@ h2 .count { background: var(--chip); color: var(--soft); border-radius: 999px; p
 .steps i.done { background: var(--green); }
 .steps i.active { background: var(--accent); }
 .steps i.wait { background: var(--human); }
+.steps i.fail { background: var(--red); }
 .gate { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 5px; margin-top: 6px; }
 .gate.ok { background: var(--green-bg); color: var(--green); }
 .gate.bad { background: var(--red-bg); color: var(--red); }
@@ -122,7 +123,7 @@ footer { margin-top: 18px; font-size: 12px; color: var(--faint); }
 const POLL_MS = 3000;
 const STALL_S = 600;      // a running session with no activity for 10 minutes is flagged
 const $ = (id) => document.getElementById(id);
-const { esc, dur, ago, money, STAGES, REVIEWERS } = NG;
+const { esc, dur, ago, money, REVIEWERS } = NG;
 let fetchedAt = 0, states = [];
 
 function agentLine(label, state, text) {
@@ -134,7 +135,8 @@ function row(d) {
   const c = d.live ? NG.liveNow(d, fetchedAt) : Infinity;
   const a = d.attempt, s = d.sessions, impl = s.implementation;
   const stage = NG.currentStage(d, c);
-  const stageText = "Stage " + (stage.index + 1) + " · " + stage.name +
+  const complete = stage.states.every((x) => x === "done");
+  const stageText = complete ? (d.layout === "formal" ? "Complete · merged" : "Complete · pilot ends after both reviews (D23)") : "Stage " + (stage.index + 1) + " · " + stage.name +
     (stage.state === "wait" ? (d.decision && d.decision.pending ? " (review proposed)" : " (awaiting you)") : "");
   const g = NG.gateCheck(d, c);
   const gate = !g.reds.length ? '<span class="gate idle">D16: no RED yet</span>'
@@ -143,11 +145,11 @@ function row(d) {
 
   const implSt = NG.sessionState(impl, c);
   const agents = [agentLine("Implementation", implSt, NG.implPhase(d, c)[0])]
-    .concat(REVIEWERS.map((n) => agentLine(n, NG.sessionState(s[n], c), NG.reviewerPhase(d, n, c)[0])));
+    .concat(REVIEWERS.map((n) => agentLine(NG.reviewerTitle(n), NG.sessionState(s[n], c), NG.reviewerPhase(d, n, c)[0])));
 
   let summary = "";
   if (d.live) {
-    const running = [["Implementation", impl]].concat(REVIEWERS.map((n) => [n, s[n]]))
+    const running = [["Implementation", impl]].concat(REVIEWERS.map((n) => [NG.reviewerTitle(n), s[n]]))
       .find(([, x]) => NG.sessionState(x, c) === "running");
     if (running) {
       const [who, x] = running, quiet = c - (x.last || x.start);
@@ -166,7 +168,12 @@ function row(d) {
     const parts = [];
     if (ref) parts.push("Reference <b>" + ref.counts.passed + "/" + (ref.counts.passed + ref.counts.failed) + "</b>");
     if (m) parts.push("Mutation <b>" + esc(m.score) + "</b>");
-    if (d.coverage != null) parts.push("Coverage <b>" + d.coverage.toFixed(1) + "%</b>");
+    const cov = d.panels && d.panels.coverage && (d.panels.coverage.agent || d.panels.coverage.full);
+    if (cov) parts.push("Coverage <b>" + cov.total.covered + "/" + cov.total.stmts + "</b> stmts, <b>" + cov.total.covered_branches + "/" + cov.total.branches + "</b> branches");
+    const req = d.panels && d.panels.requirements;
+    if (req) parts.push("Requirements <b>" + req.mandatory.covered + "/" + req.mandatory.total + "</b>");
+    const ci = d.formal && d.formal.ci;
+    if (ci) parts.push("CI <b>" + esc(ci.status === "completed" ? ci.conclusion : ci.status) + "</b>");
     if (verdict) parts.push("<b>" + esc(verdict) + "</b>");
     if (cost) parts.push("Cost <b>" + money(cost) + "</b>");
     summary = parts.join(" · ");
@@ -183,8 +190,8 @@ function row(d) {
       '<div class="name">' + esc(NG.attemptTitle(d)) + "</div>" +
       '<div class="meta">' + esc([a.specification && "spec " + a.specification, d.key].filter(Boolean).join(" · ")) + "</div>" +
       '<div class="meta">Last event ' + esc(when) + "</div></div>" +
-    '<div><div class="stage-name ' + stage.state + '">' + esc(stageText) + "</div>" +
-      '<div class="steps" title="' + STAGES.map((x, i) => x[0] + ": " + stage.states[i]).join(", ") + '">' +
+    '<div><div class="stage-name ' + (complete ? "done" : stage.state) + '">' + esc(stageText) + "</div>" +
+      '<div class="steps" title="' + NG.stagesFor(d).map((x, i) => x[0] + ": " + stage.states[i]).join(", ") + '">' +
       stage.states.map((x) => '<i class="' + x + '"></i>').join("") + "</div>" + gate + "</div>" +
     '<div class="agents-cell"><div class="agents">' + agents.join("") + '</div><div class="summary">' + summary + "</div></div>" +
     '<div class="actions">' + actions + "</div></div>";

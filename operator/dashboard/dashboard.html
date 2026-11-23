@@ -73,6 +73,8 @@ header h1 { font-size: 18px; margin: 0; }
 .stage.done .dot { background: var(--green); border-color: var(--green); color: var(--panel); }
 .stage.active .dot { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px var(--accent-bg); }
 .stage.wait .dot { border-color: var(--human); color: var(--human); box-shadow: 0 0 0 4px var(--amber-bg); }
+.stage.fail .dot { background: var(--red); border-color: var(--red); color: var(--panel); }
+.stage.fail::before { background: var(--red); }
 .stage .name { font-weight: 600; font-size: 13px; }
 .stage .who { font-size: 11px; color: var(--faint); }
 
@@ -142,12 +144,28 @@ td .test { display: block; font-family: var(--mono); font-size: 11px; color: var
 .result.pending { opacity: .45; }
 .v-green { color: var(--green); } .v-red { color: var(--red); } .v-amber { color: var(--amber); }
 .bottom { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.panels { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+.panel .lead { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.panel .big { font-size: 24px; font-weight: 700; }
+.panel .cap { font-size: 12.5px; color: var(--soft); }
+.panel .note { font-size: 12px; color: var(--faint); margin-top: 8px; }
+.panel table td.num, .panel table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.panel tr.hl td { background: var(--accent-bg); }
+.panel tr.total td { font-weight: 700; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; }
+.kv .k { color: var(--soft); }
+.kv .v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.gaps { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; color: var(--soft); }
+.jobs { list-style: none; margin: 8px 0 0; padding: 0; }
+.jobs li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+a.ext { color: var(--accent); text-decoration: none; }
+a.ext:hover { text-decoration: underline; }
 .decision .value { font-size: 15px; font-weight: 600; margin-top: 4px; }
 footer { margin-top: 14px; font-size: 12px; color: var(--faint); }
 .error { background: var(--red-bg); color: var(--red); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
 
 @media (max-width: 980px) {
-  .lanes, .main, .bottom { grid-template-columns: 1fr; }
+  .lanes, .main, .bottom, .panels { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 12px 16px; }
@@ -199,10 +217,21 @@ footer { margin-top: 14px; font-size: 12px; color: var(--faint); }
     </div>
   </div>
 
+  <div class="panels">
+    <div class="card panel"><h2>Hidden answer check</h2><div id="p-reference"></div></div>
+    <div class="card panel"><h2>Requirement check</h2><div id="p-requirements"></div></div>
+    <div class="card panel"><h2>Coverage</h2><div id="p-coverage"></div></div>
+    <div class="card panel"><h2>Mutation testing</h2><div id="p-mutation"></div></div>
+  </div>
+
   <div class="bottom">
-    <div class="card">
-      <h2>Evaluation (project checks)</h2>
-      <div class="results" id="results"></div>
+    <div class="card" id="ci-card" hidden>
+      <h2>GitHub pull request and CI</h2>
+      <div id="ci"></div>
+    </div>
+    <div class="card" id="freeze-card">
+      <h2>Freeze</h2>
+      <div id="freeze"></div>
     </div>
     <div class="card decision">
       <h2>Human decision</h2>
@@ -219,7 +248,7 @@ footer { margin-top: 14px; font-size: 12px; color: var(--faint); }
 const MAX_GAP = 20;          // replay seconds: longer idle gaps are shortened to this
 const POLL_MS = 2000;        // live refresh interval
 const $ = (id) => document.getElementById(id);
-const { esc, clock, day, dur, ago, money, at: atC, STAGES, REVIEWERS } = NG;
+const { esc, clock, day, dur, ago, money, at: atC, REVIEWERS } = NG;
 const KEY = decodeURIComponent(location.pathname.replace(/^\/a\//, "").replace(/\/+$/, ""));
 const PARAMS = new URLSearchParams(location.search);
 
@@ -258,7 +287,7 @@ function recordText(r) {
     : [r.name + ": regression failed (exit " + r.exit + ")", "red"];
   return [r.name + ": exit " + r.exit, r.exit === 0 ? "green" : "red"];
 }
-const LANES = { implementation: "Implementation agent", "code-reviewer": "code-reviewer", "pr-test-analyzer": "pr-test-analyzer", operator: "Operator", checks: "Project checks", human: "Human" };
+const LANES = { implementation: "Implementation agent", "code-reviewer": "Code reviewer", "pr-test-analyzer": "Test-quality reviewer", operator: "Operator", checks: "Project checks", ci: "GitHub CI", human: "Human" };
 
 function buildEvents() {
   const ev = [], add = (t, lane, text, tone, key) => { if (t != null) ev.push({ t, lane, text, tone, key: key || lane + text }); };
@@ -285,13 +314,27 @@ function buildEvents() {
       n.failed ? "amber" : "green", "eval" + c.name);
   });
   if (data.mutation && data.mutation.t) add(data.mutation.t, "checks", "Mutation analysis: " + data.mutation.score + " non-equivalent mutants killed", "green", "mutation");
+  const pn = data.panels || {};
+  if (pn.requirements && pn.requirements.t) add(pn.requirements.t, "checks", "Requirement mapping: " + pn.requirements.mandatory.covered + "/" + pn.requirements.mandatory.total + " mandatory covered", pn.requirements.mandatory.covered === pn.requirements.mandatory.total ? "green" : "red", "reqmap");
   REVIEWERS.forEach((name) => {
     const r = s[name];
     if (!r) return;
-    add(r.start, name, "Review started on the frozen packet", "accent");
+    add(r.start, name, r.source === "ci" ? "Review job started in CI" : "Review started on the frozen packet", "accent");
     if (r.end) add(r.end, name, (r.result && !r.result.ok ? "Review " + r.result.subtype : "Review finished") + (r.report && r.report.verdict ? ": " + r.report.verdict : "") +
       (r.result && r.result.turns != null ? " (" + r.result.turns + " turns, " + money(r.result.cost_usd) + ")" : ""), r.result && r.result.ok ? "green" : "red");
   });
+  const f = data.formal;
+  if (f) {
+    if (f.tdd_check) add(f.tdd_check.t, "checks", "TDD-evidence check: RED gate " + (f.tdd_check.verdict || "?"), f.tdd_check.verdict === "pass" ? "green" : "red", "tddcheck");
+    if (f.publish && f.publish.t) add(f.publish.t, "operator", f.publish.url ? "Pushed with the TDD-result commit; PR " + f.publish.url.replace(/.*\/pull\//, "#") : "TDD-result commit created (not pushed)", "human", "publish");
+    if (f.ci) {
+      (f.ci.jobs || []).forEach((j) => {
+        if (j.start) add(j.start, "ci", "CI job started: " + j.name, "accent", "job+" + j.name);
+        if (j.end) add(j.end, "ci", "CI job " + j.name + ": " + j.conclusion, j.conclusion === "success" ? "green" : j.conclusion === "skipped" ? "grey" : "red", "job-" + j.name);
+      });
+    }
+    Object.entries(f.comments || {}).forEach(([name, cm]) => add(cm.t, name, "Review posted as a PR comment", "green", "comment" + name));
+  }
   if (data.decision && data.decision.t) add(data.decision.t, "human", (data.decision.pending ? "Human review proposed: " : "Human decision recorded: ") + data.decision.status, "human", "decision");
   ev.sort((a, b) => a.t - b.t);
   events = ev;
@@ -316,10 +359,12 @@ function render() {
   $("clock").innerHTML = (times.length ? day(times[0]) + " · " : "") + "<b>" + clock(shown) + "</b> UTC" +
     (times.length && shown >= times[0] ? " · T+" + dur(shown - times[0]) : "");
 
-  const st = NG.stageStates(data, c);
+  const st = NG.stageStates(data, c), STAGES = NG.stagesFor(data);
+  $("stages").style.gridTemplateColumns = window.innerWidth > 640 ? "repeat(" + STAGES.length + ", 1fr)" : "";
   $("stages").innerHTML = STAGES.map(([name, who], i) =>
-    '<div class="stage ' + st[i] + '"><div class="dot">' + (st[i] === "done" ? "✓" : i + 1) + '</div>' +
-    '<div class="name">' + name + '</div><div class="who">' + (st[i] === "wait" ? "awaiting human" : who) + "</div></div>").join("");
+    '<div class="stage ' + st[i] + '"><div class="dot">' + (st[i] === "done" ? "✓" : st[i] === "fail" ? "✗" : i + 1) + '</div>' +
+    '<div class="name">' + name + '</div><div class="who">' + (st[i] === "wait" ? "awaiting human" :
+      data.layout !== "formal" && i === STAGES.length - 1 && st[i] === "done" && !(data.decision && !data.decision.pending) ? "not required (D23)" : who) + "</div></div>").join("");
 
   // lanes
   const s = data.sessions, impl = s.implementation, implSt = NG.sessionState(impl, c);
@@ -340,11 +385,12 @@ function render() {
   REVIEWERS.forEach((name) => {
     const r = s[name], rs = NG.sessionState(r, c), report = r && r.report;
     const [ph, sb] = NG.reviewerPhase(data, name, c);
-    html += laneCard(name, "ECC review agent", rs, ph, sb,
+    html += laneCard(NG.reviewerTitle(name), NG.reviewerRole(data, name), rs, ph, sb,
       '<div class="facts"><span>Elapsed <b>' + dur(r && rs !== "waiting" ? (rs === "running" ? nowT : r.end) - r.start : null) + "</b></span>" +
       ((rs === "done" || rs === "failed") && r.result ? (r.result.turns != null ? "<span>Turns <b>" + r.result.turns + "</b></span>" : "") + "<span>Cost <b>" + money(r.result.cost_usd) + "</b></span>" : "") +
       (data.live && rs === "running" && r.last ? "<span>Last activity <b>" + ago(c - r.last) + " ago</b></span>" : "") +
-      (rs === "done" && report ? "<span><b>" + esc(report.file) + "</b></span>" : "") + "</div>");
+      (rs === "done" && report ? "<span><b>" + esc(report.file) + "</b></span>" : "") +
+      (r && r.url ? '<span><a class="ext" href="' + esc(r.url) + '" target="_blank" rel="noopener">CI job ›</a></span>' : "") + "</div>");
   });
   $("lanes").innerHTML = html;
 
@@ -356,6 +402,10 @@ function render() {
   else gate = '<div class="gate ok"><b>RED gate holds</b>' + g.reds.length + " RED records ran against the original implementation" +
     (g.firstImpl ? "; the first implementation change (" + esc(g.firstImpl.impl_changed_from_baseline.join(", ")) + ") came after the last RED." : "; no implementation change yet.") +
     (g.passedRed.length ? " " + g.passedRed.length + " test" + (g.passedRed.length > 1 ? "s" : "") + " passed before implementation, which stops their cycle (D16)." : "") + "</div>";
+  const tc = data.formal && data.formal.tdd_check;
+  if (tc && at(tc.t)) gate += '<div class="gate ' + (tc.verdict === "pass" ? "ok" : "bad") + '"><b>tdd-check.py: RED gate ' + esc(tc.verdict) + "</b>" +
+    (tc.red_observation ? tc.red_observation.valid_red + " of " + tc.red_observation.behavior_cycles + " behavior tests had a valid RED before implementation." : "") +
+    (tc.failures.length ? "<ul>" + tc.failures.map((x) => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "") + "</div>";
   $("gate").innerHTML = gate;
   $("grid").innerHTML = gridHtml(recs);
   const implEdits = [];
@@ -363,14 +413,25 @@ function render() {
   $("edits").innerHTML = implEdits.length ? "Implementation edits: " + implEdits.join("; ") : "";
 
   renderFeed(c);
-  $("results").innerHTML = resultsHtml();
+  renderPanels();
+  const fz = data.freeze;
+  $("freeze").innerHTML = fz && at(fz.t) ? '<div class="value v-green" style="font-weight:600">Frozen</div><div class="sub">' +
+    (data.layout === "formal" && data.attempt.candidate ? "Frozen candidate " + esc(data.attempt.candidate.slice(0, 10)) + " (the agent's last commit)" : "Candidate, records and transcript hashed") + "</div>"
+    : '<div class="sub">The operator freezes the attempt when the implementation session ends.</div>';
+  $("ci-card").hidden = data.layout !== "formal";
+  document.querySelector(".bottom").style.gridTemplateColumns = window.innerWidth > 980 ? (data.layout === "formal" ? "2fr 1fr 1fr" : "2fr 1fr") : "";
+  if (data.layout === "formal") $("ci").innerHTML = ciHtml(c);
 
-  const dec = data.decision, revDone = st[4] === "done";
+  const dec = data.decision, revDone = data.layout === "formal" ? st[5] === "done" || st[5] === "fail" : st[4] === "done";
+  const pilot = data.layout !== "formal";
   $("decision").innerHTML = dec && dec.t != null && at(dec.t)
-    ? '<div class="value"' + (dec.pending ? ' style="color:var(--human)"' : "") + ">" + esc(dec.status) + '</div><div class="sub">From human-review.md' +
-      (dec.pending ? ". Not final until the student confirms it and records the decision in operator/decisions.md." : ".") + "</div>"
-    : revDone ? '<div class="value" style="color:var(--human)">Awaiting the student\'s decision</div><div class="sub">Accept the result, or authorize a new attempt. Record it in operator/decisions.md.</div>'
-    : '<div class="sub">The human decides after the reviews finish.</div>';
+    ? '<div class="value"' + (dec.pending ? ' style="color:var(--human)"' : "") + ">" + esc(dec.status) + '</div><div class="sub">' +
+      (data.formal && data.formal.pr && data.formal.pr.merged ? "Merged into main by the student." : "From human-review.md" +
+      (dec.pending ? (pilot ? ". Optional for pilots (D23); a proposal, not a decision." : ". Not final until the student confirms it and records the decision in operator/decisions.md.") : ".")) + "</div>"
+    : pilot && revDone ? '<div class="value">Not required</div><div class="sub">A pilot ends when both reviews are saved (D23). Formal slices always end with a human decision.</div>'
+    : revDone ? '<div class="value" style="color:var(--human)">Awaiting the student\'s decision</div><div class="sub">' +
+      (data.layout === "formal" ? "Review the PR and evidence, then merge it or authorize a new attempt on the same branch (D34)." : "Accept the result, or authorize a new attempt. Record it in operator/decisions.md.") + "</div>"
+    : '<div class="sub">' + (data.layout === "formal" ? "The human decides after CI and the hidden-answer check." : "The human decides after the reviews finish (optional for pilots, D23).") + "</div>";
 
   if (!data.live) {
     $("scrub").value = Math.round(1000 * Math.max(0, v) / (total || 1));
@@ -416,23 +477,99 @@ function chip(r) {
   return r.exit === 0 ? '<span class="rc green">✓ ' + label + "</span>" : '<span class="rc red">✗ ' + label + "</span>";
 }
 
-function resultsHtml() {
-  const card = (label, value, note, tone, shown) =>
-    '<div class="result' + (shown ? "" : " pending") + '"><div class="label">' + esc(label) + '</div><div class="value ' + (shown ? tone : "") + '">' +
-    (shown ? esc(value) : "–") + '</div><div class="note">' + esc(shown ? note : "not run yet") + "</div></div>";
-  const out = [], freeze = data.freeze;
-  out.push(card("Attempt frozen", "Frozen", "Candidate, records and transcript hashed", "v-green", freeze && at(freeze.t)));
-  const refC = NG.findEval(data, /reference-on-candidate/), refB = NG.findEval(data, /reference-on-(baseline|upstream)/), agB = NG.findEval(data, /agent-tests-on-(baseline|upstream)/);
-  const frac = (e) => e.counts.passed + " / " + (e.counts.passed + e.counts.failed);
-  if (refC) out.push(card("Hidden reference on candidate", frac(refC) + " pass", "Unseen tests written by the human", refC.counts.failed ? "v-red" : "v-green", at(refC.finished || refC.started)));
-  if (refB) out.push(card("Hidden reference on original code", refB.counts.failed + " fail", "Failures show the reference detects the bug", refB.counts.failed ? "v-green" : "v-amber", at(refB.finished || refB.started)));
-  if (agB) out.push(card("Agent tests on original code", agB.counts.failed + " fail", "Failures show the agent's tests detect the bug", agB.counts.failed ? "v-green" : "v-amber", at(agB.finished || agB.started)));
-  const cov = NG.findEval(data, /coverage-run/);
-  if (data.coverage != null) out.push(card("Coverage (agent tests only)", data.coverage.toFixed(1) + "%", "Statement coverage of the scoped modules", "", cov ? at(cov.finished || cov.started) : true));
-  const m = data.mutation;
-  if (m) out.push(card("Mutation score", m.score, m.generated + " mutants, " + m.equivalent + " equivalent, " + m.real_survivors + " real survivor" + (m.real_survivors === 1 ? "" : "s"), "v-green", at(m.t)));
-  if (out.length === 1 && !(freeze && at(freeze.t))) return '<div class="empty">Evaluation starts after the operator freezes the attempt.</div>';
-  return out.join("");
+const pct = (n, d) => d ? (100 * n / d).toFixed(1) + "%" : "N/A";
+const frac = (n, d) => d ? n + " / " + d : "–";
+const later = (t) => t != null && !at(t);
+const wait = (text) => '<div class="empty">' + esc(text) + "</div>";
+
+function renderPanels() {
+  const p = data.panels || {}, formal = data.layout === "formal";
+  // Hidden answer check
+  const r = p.reference;
+  $("p-reference").innerHTML = !r || later(r.t) ? wait(formal ? "Runs locally after the push; never in CI (D11, D29)." : "Runs after the freeze.")
+    : (() => {
+      const row = (label, x, failGood) => x ? '<span class="k">' + label + '</span><span class="v ' + (failGood ? (x.failed ? "v-green" : "v-amber") : (x.failed ? "v-red" : "v-green")) + '">' +
+        (failGood ? x.failed + " of " + (x.passed + x.failed) + " fail" : x.passed + " of " + (x.passed + x.failed) + " pass") + "</span>" : "";
+      const ok = r.candidate && !r.candidate.failed;
+      return '<div class="lead"><span class="big ' + (ok ? "v-green" : "v-red") + '">' + (r.candidate ? r.candidate.passed + "/" + (r.candidate.passed + r.candidate.failed) : "–") +
+        '</span><span class="cap">hidden reference tests pass on the agent\'s code</span></div><div class="kv">' +
+        row("Hidden reference on the agent's code", r.candidate, false) +
+        row("Hidden reference on the original code", r.original, true) +
+        row("Agent's tests on the original code", r.agent_on_original, true) + "</div>" +
+        '<div class="note">Failures on the original code show that the tests detect the defect. The hidden tests were written by the human and never shown to the agent' +
+        (formal ? "; only these counts leave the local evaluation." : ".") + "</div>";
+    })();
+  // Requirement check
+  const q = p.requirements;
+  $("p-requirements").innerHTML = !q || later(q.t) ? wait("The operator maps the agent's tests to the human reference requirements after the freeze (G2).")
+    : '<div class="lead"><span class="big ' + (q.mandatory.covered === q.mandatory.total ? "v-green" : "v-red") + '">' + q.mandatory.covered + "/" + q.mandatory.total +
+      '</span><span class="cap">mandatory requirements covered</span></div><div class="kv"><span class="k">Optional requirements covered</span><span class="v">' +
+      q.optional.covered + " / " + q.optional.total + "</span></div>" +
+      (q.gaps.length ? '<ul class="gaps">' + q.gaps.map((g) => "<li><b>" + esc(g.ref) + "</b> (" + (g.mandatory ? "mandatory" : "optional") + ", " + esc(g.req) + ")" + (g.note ? ": " + esc(g.note) : "") + "</li>").join("") + "</ul>"
+        : '<div class="note">No gaps: every reference requirement has a test with a checked assertion.</div>') +
+      '<div class="note">A requirement counts only when a test exercises it and asserts the correct outcome (plan Section 6).</div>';
+  // Coverage
+  const cv = p.coverage, m = p.mutation, target = (m && m.target) || (data.formal && data.formal.publish && data.formal.publish.mutation_target);
+  $("p-coverage").innerHTML = !cv || later(cv.t) ? wait("Measured after the freeze" + (formal ? " (agent tests locally, full suite in CI)." : "."))
+    : (() => {
+      const a = cv.agent, f = cv.full, names = (a || f).modules.map((x) => x.path);
+      const find = (set, n) => set && set.modules.find((x) => x.path === n);
+      const cells = (x) => x ? '<td class="num">' + frac(x.covered, x.stmts) + " (" + pct(x.covered, x.stmts) + ')</td><td class="num">' +
+        (x.branches ? frac(x.covered_branches, x.branches) + " (" + pct(x.covered_branches, x.branches) + ")" : "N/A") + "</td>" : '<td class="num">–</td><td class="num">–</td>';
+      const head = "<tr><th>Module</th>" + (a ? '<th class="num">Statements (agent)</th><th class="num">Branches (agent)</th>' : "") +
+        (f ? '<th class="num">Statements (full, CI)</th><th class="num">Branches (full, CI)</th>' : "") + "</tr>";
+      const rows = names.map((n) => '<tr class="' + (n === target ? "hl" : "") + '"><td>' + esc(n.replace("app01/", "")) + (n === target ? " ★" : "") + "</td>" +
+        (a ? cells(find(a, n)) : "") + (f ? cells(find(f, n)) : "") + "</tr>").join("");
+      const tot = '<tr class="total"><td>Total</td>' + (a ? cells(a.total) : "") + (f ? cells(f.total) : "") + "</tr>";
+      return "<table><thead>" + head + "</thead><tbody>" + rows + tot + "</tbody></table>" +
+        '<div class="note">' + (target ? "★ module the attempt changed. " : "") + "Statement and branch counts are reported separately. Supporting evidence with no threshold (D10).</div>";
+    })();
+  // Mutation
+  $("p-mutation").innerHTML = !m ? wait("mutmut runs " + (formal ? "in CI on every PR update." : "after the freeze.")) : (() => {
+    const t = m.triaged, sp = m.split, sc = m.status_counts || {};
+    let lead = "", kv = "";
+    if (sp && sp.changed) {
+      const changed = sp.changed, tot = Object.values(changed).reduce((x, y) => x + y, 0);
+      lead = '<span class="big">' + (changed.killed || 0) + "/" + tot + '</span><span class="cap">killed in the changed functions (before equivalence triage)</span>';
+      kv += '<span class="k">Changed functions</span><span class="v">' + esc(sp.changed_functions.join(", ") || "none") + "</span>";
+      Object.entries(changed).forEach(([k, v]) => kv += '<span class="k">Changed: ' + esc(k) + '</span><span class="v">' + v + "</span>");
+      Object.entries(sp.other || {}).forEach(([k, v]) => kv += '<span class="k">Other functions: ' + esc(k) + '</span><span class="v">' + v + "</span>");
+    }
+    if (t) {
+      const scope = t.in_changed_code != null ? t.in_changed_code : t.generated;
+      lead = lead || '<span class="big v-green">' + esc(t.score) + '</span><span class="cap">killed of non-equivalent mutants (after triage)</span>';
+      kv += '<span class="k">Mutants ' + (t.in_changed_code != null ? "in the changed code" : "generated") + '</span><span class="v">' + scope + "</span>" +
+        '<span class="k">Killed</span><span class="v">' + t.killed + "</span>" +
+        '<span class="k">Equivalent (triaged)</span><span class="v">' + t.equivalent + "</span>" +
+        '<span class="k">Real survivors (test gaps)</span><span class="v ' + (t.real_survivors ? "v-red" : "v-green") + '">' + t.real_survivors + "</span>" +
+        (t.no_tests_outside_scope ? '<span class="k">Outside the attempt\'s scope (no tests)</span><span class="v">' + t.no_tests_outside_scope + "</span>" : "");
+    }
+    if (!lead && Object.keys(sc).length) lead = '<span class="big">' + (sc.killed || 0) + '</span><span class="cap">mutants killed</span>';
+    return '<div class="lead">' + lead + '</div><div class="kv">' + kv + "</div>" +
+      '<div class="note">Target ' + esc(m.target || "?") + (m.killing_suite ? ", killed by the agent's tests only (" + esc(m.killing_suite) + ")" : ", killed by the slice's agent tests only") +
+      (Object.keys(sc).length ? ". mutmut status counts: " + Object.entries(sc).map(([k, v]) => k + " " + v).join(", ") : "") +
+      (m.triage_file ? ". Triage: " + esc(m.triage_file) : "") + ".</div>";
+  })();
+}
+
+function ciHtml(c) {
+  const f = data.formal || {}, pub = f.publish;
+  if (!pub || !at(pub.t)) return wait("The operator pipeline pushes after the TDD-evidence check and opens the PR (D30).");
+  if (!pub.url) return wait("TDD-result commit created; not pushed (rehearsal or --no-push).");
+  const pr = f.pr, ci = f.ci;
+  const status = (x) => x.status !== "completed" ? '<span class="rc run">' + esc(x.status.replace("_", " ")) + "</span>"
+    : '<span class="rc ' + ({ success: "green", skipped: "grey" }[x.conclusion] || "red") + '">' + esc(x.conclusion) + "</span>";
+  let html = '<div class="kv"><span class="k">Pull request</span><span class="v"><a class="ext" href="' + esc(pub.url) + '" target="_blank" rel="noopener">' +
+    esc(pub.url.replace(/.*\/pull\//, "#")) + "</a>" + (pr ? " · " + (pr.merged ? "merged" : esc(pr.state)) : "") + "</span>" +
+    '<span class="k">Branch</span><span class="v">' + esc(pub.branch || "–") + "</span>" +
+    '<span class="k">Candidate · TDD-result commit</span><span class="v">' + esc((pub.candidate || "").slice(0, 8)) + " · " + esc((pub.result_commit || "").slice(0, 8)) + "</span></div>";
+  if (ci && at(ci.start)) {
+    html += '<ul class="jobs"><li><b>CI run <a class="ext" href="' + esc(ci.url) + '" target="_blank" rel="noopener">' + ci.id + "</a></b>" + status(ci) + "</li>" +
+      (ci.jobs || []).filter((j) => j.start && at(j.start)).map((j) => "<li><span>" + esc(j.name) + "</span>" + (j.end && !at(j.end) ? '<span class="rc run">in progress</span>' : status(j)) + "</li>").join("") + "</ul>";
+  } else html += wait(f.offline ? "Offline mode: no GitHub requests; see the downloaded results in ci/." : "Waiting for the CI run to start.");
+  const posted = Object.entries(f.comments || {}).filter(([, cm]) => at(cm.t));
+  if (posted.length) html += '<div class="note">Review comments: ' + posted.map(([n, cm]) => '<a class="ext" href="' + esc(cm.url) + '" target="_blank" rel="noopener">' + esc(NG.reviewerTitle(n)) + "</a>").join(" · ") + "</div>";
+  return html;
 }
 
 function renderFeed(c) {

@@ -28,9 +28,17 @@ const NG = (() => {
   const money = (x) => x == null ? "–" : "$" + x.toFixed(2);
   const at = (t, c) => t != null && t <= c;
 
+  // Pilot layout: the local flow the pilots followed (D23). Formal layout: decisions D30-D37.
   const STAGES = [["Specify", "Human"], ["Agentic TDD", "ECC skill"], ["Verify", "ECC skill"],
-    ["Evaluate", "Project checks"], ["Review", "ECC agents"], ["Decide", "Human"]];
+    ["Evaluate", "Project checks"], ["Review", "ECC agents, local packet"], ["Decide", "Human (optional, D23)"]];
+  const FORMAL_STAGES = [["Specify", "Human"], ["Agentic TDD", "ECC skill, local commits"], ["Freeze", "Operator"],
+    ["TDD check", "Project check"], ["Push & PR", "Operator pipeline"], ["CI", "Tests, mutation, ECC reviews"],
+    ["Hidden answers", "Project check, local"], ["Decide & merge", "Human"]];
+  const stagesFor = (data) => (data.layout === "formal" ? FORMAL_STAGES : STAGES);
   const REVIEWERS = ["code-reviewer", "pr-test-analyzer"];
+  const REVIEWER_TITLES = { "code-reviewer": "Code reviewer", "pr-test-analyzer": "Test-quality reviewer" };
+  const reviewerTitle = (name) => REVIEWER_TITLES[name] || name;
+  const reviewerRole = (data, name) => "ECC " + name + (data.layout === "formal" ? " · CI review of the PR" : " · local review packet");
   const EVAL_NAMES = [
     [/replay/, "Agent suite replayed on candidate"],
     [/reference-on-candidate/, "Hidden reference on candidate"],
@@ -82,14 +90,40 @@ const NG = (() => {
 
   function reviewerPhase(data, name, c) {
     const r = data.sessions[name], st = sessionState(r, c), report = r && r.report;
-    if (st === "waiting") return ["Waiting for the review packet", "Starts after the attempt is frozen."];
-    if (st === "running") return ["Reviewing the frozen packet", "Advisory only: read-only tools, cannot start new work."];
+    const formal = data.layout === "formal";
+    if (st === "waiting") return formal ? ["Waiting for CI", "Runs in CI after the tests and mutation jobs, on every PR update."]
+      : ["Waiting for the review packet", "Starts after the attempt is frozen."];
+    if (st === "running") return [formal ? "Reviewing in CI" : "Reviewing the frozen packet", "Advisory only: read-only tools, cannot start new work."];
     if (st === "failed") return ["Stopped with an error", ""];
     return [report && report.verdict ? "Recommendation: " + report.verdict : "Report written", report ? report.summary : ""];
   }
 
+  // Formal layout: one of done, active, wait, fail, pending per step of decision D33.
+  function formalStates(data, c) {
+    const s = data.sessions, implSt = sessionState(s.implementation, c), f = data.formal || {};
+    const frozen = data.freeze && at(data.freeze.t, c);
+    const check = f.tdd_check && at(f.tdd_check.t, c) ? f.tdd_check : null;
+    const pub = f.publish && f.publish.url && at(f.publish.t, c) ? f.publish : null;
+    const ci = f.ci, ciEnd = ci && ci.end != null && at(ci.end, c), ciStart = ci && at(ci.start, c);
+    const ref = data.panels && data.panels.reference;
+    const refDone = ref && ref.t != null && at(ref.t, c);
+    const dec = data.decision, decided = dec && !dec.pending && at(dec.t, c);
+    return [
+      data.attempt.specification || implSt !== "waiting" ? "done" : "active",
+      implSt === "waiting" ? (frozen || data.records.some((r) => at(r.started, c)) ? (frozen ? "done" : "active") : "pending")
+        : implSt === "running" ? "active" : implSt === "failed" ? "fail" : "done",
+      frozen ? "done" : implSt === "done" || implSt === "failed" ? "active" : "pending",
+      check ? (check.verdict === "pass" ? "done" : "fail") : frozen ? "active" : "pending",
+      pub ? "done" : check && check.verdict === "pass" ? "active" : "pending",
+      ciEnd ? (ci.conclusion === "success" ? "done" : "fail") : ciStart ? "active" : pub ? "active" : "pending",
+      refDone ? "done" : pub ? "active" : "pending",
+      decided ? "done" : ciEnd || refDone || (dec && at(dec.t, c)) ? "wait" : "pending",
+    ];
+  }
+
   // One of: done, active, wait (awaiting the human), pending — per workflow step.
   function stageStates(data, c) {
+    if (data.layout === "formal") return formalStates(data, c);
     const s = data.sessions, impl = s.implementation;
     const implSt = sessionState(impl, c);
     const verifyAt = impl && impl.skills.find((k) => k.name === "verification-loop");
@@ -108,7 +142,8 @@ const NG = (() => {
       implSt === "running" ? (verifying ? "active" : "pending") : implSt === "waiting" ? "pending" : "done",
       evalDone ? "done" : evalStarted ? "active" : "pending",
       reviewDone ? "done" : reviewStarted ? "active" : "pending",
-      decided ? "done" : reviewDone || (dec && at(dec.t, c)) ? "wait" : "pending",
+      // Pilots end when both reviews are saved (D23); a human decision is optional for them.
+      decided || reviewDone ? "done" : dec && at(dec.t, c) ? "wait" : "pending",
     ];
   }
 
@@ -117,7 +152,7 @@ const NG = (() => {
     const st = stageStates(data, c);
     let i = st.findIndex((x) => x !== "done");
     if (i < 0) i = st.length - 1;
-    return { index: i, name: STAGES[i][0], state: st[i], states: st };
+    return { index: i, name: stagesFor(data)[i][0], state: st[i], states: st };
   }
 
   function gateCheck(data, c) {
@@ -138,6 +173,6 @@ const NG = (() => {
   const findEval = (data, re) => data.evaluation.find((e) => re.test(e.name));
   const attemptTitle = (data) => [data.attempt.slice, data.attempt.id].filter(Boolean).join(" · ");
 
-  return { esc, pad, clock, day, dur, ago, money, at, STAGES, REVIEWERS, evalName, liveNow, visibleRecords,
-    sessionState, implPhase, reviewerPhase, stageStates, currentStage, gateCheck, findEval, attemptTitle };
+  return { esc, pad, clock, day, dur, ago, money, at, STAGES, FORMAL_STAGES, stagesFor, REVIEWERS, reviewerTitle, reviewerRole,
+    evalName, liveNow, visibleRecords, sessionState, implPhase, reviewerPhase, stageStates, currentStage, gateCheck, findEval, attemptTitle };
 })();
