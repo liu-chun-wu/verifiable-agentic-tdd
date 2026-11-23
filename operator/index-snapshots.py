@@ -24,12 +24,14 @@ check passes, the full snapshot archive is deleted.
 import difflib
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tarfile
 from pathlib import Path
 
-WS = Path.home() / "ngtdd-workspace/NoteGenius"
+# NGTDD_WORKSPACE overrides the workspace path (used for rehearsals in a scratch clone).
+WS = Path(os.environ.get("NGTDD_WORKSPACE", Path.home() / "ngtdd-workspace/NoteGenius"))
 
 
 def sha(data):

@@ -1,7 +1,14 @@
 #!/usr/bin/env python3
 """Freeze an agent attempt (guide Procedure F5) following the CLAUDE.md retention policy.
 
-Usage: freeze-attempt.py ATTEMPT_ID ARTIFACT_DIR
+Usage: freeze-attempt.py ATTEMPT_ID ARTIFACT_DIR [--start SHA]
+
+Without --start (pilots): the baseline is the workspace HEAD and the candidate is the working tree.
+With --start (formal attempts, decisions D30 and D33): the agent committed its work locally, so the
+baseline is the attempt's start commit and the frozen candidate is HEAD, the agent's last commit.
+The candidate diff and archive come from that commit; uncommitted changes are kept separately in
+uncommitted.diff and reported. Start and candidate SHAs go to freeze-record.json and, when present,
+run-manifest.json (starting_revision, candidate_revision_or_snapshot).
 
 - Copies the workspace evidence (.agent-evidence/ATTEMPT_ID) to ARTIFACT_DIR/agent-records,
   verifies the copy by hash, and deletes the workspace copy.
@@ -14,13 +21,15 @@ Usage: freeze-attempt.py ATTEMPT_ID ARTIFACT_DIR
 """
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tarfile
 from pathlib import Path
 
-WS = Path.home() / "ngtdd-workspace/NoteGenius"
+# NGTDD_WORKSPACE overrides the workspace path (used for rehearsals in a scratch clone).
+WS = Path(os.environ.get("NGTDD_WORKSPACE", Path.home() / "ngtdd-workspace/NoteGenius"))
 EXCLUDE = {"__pycache__", ".pytest_cache", ".cc-writes", ".coverage"}
 
 
@@ -47,8 +56,18 @@ def pack_snapshots(base, archive):
     return len(loose)
 
 
+def git(*args, text=True):
+    return subprocess.run(["git", "-C", str(WS), *args], capture_output=True, text=text, check=True).stdout
+
+
 def main():
-    attempt, out = sys.argv[1], Path(sys.argv[2]).resolve()
+    args = sys.argv[1:]
+    start = None
+    if "--start" in args:
+        i = args.index("--start")
+        start = args[i + 1]
+        del args[i:i + 2]
+    attempt, out = args[0], Path(args[1]).resolve()
     src = WS / ".agent-evidence" / attempt
     dst = out / "agent-records"
     if not src.is_dir() or dst.exists():
@@ -62,18 +81,28 @@ def main():
     shutil.rmtree(src)
 
     record["packed_snapshot_files"] = pack_snapshots(dst, out / "agent-records-snapshots.tar.gz")
-    record["baseline_commit"] = subprocess.run(["git", "-C", str(WS), "rev-parse", "HEAD"],
-                                               capture_output=True, text=True, check=True).stdout.strip()
-
-    diff = subprocess.run(["git", "-C", str(WS), "diff", "HEAD"], capture_output=True, check=True).stdout
-    (out / "candidate-tracked.diff").write_bytes(diff)
-    untracked = subprocess.run(["git", "-C", str(WS), "ls-files", "--others", "--exclude-standard", "backend"],
-                               capture_output=True, text=True, check=True).stdout.split()
-    record["untracked_candidate_files"] = [f for f in untracked if not EXCLUDE.intersection(Path(f).parts)]
-    with tarfile.open(out / "candidate-backend.tar", "w") as t:
-        for name in ["backend", "tools", "requirements-test.in", "requirements-test.lock.txt"]:
-            t.add(WS / name, arcname=name,
-                  filter=lambda m: None if EXCLUDE.intersection(Path(m.name).parts) else m)
+    untracked = git("ls-files", "--others", "--exclude-standard", "backend").split()
+    untracked = [f for f in untracked if not EXCLUDE.intersection(Path(f).parts)]
+    if start is None:
+        record["baseline_commit"] = git("rev-parse", "HEAD").strip()
+        (out / "candidate-tracked.diff").write_bytes(git("diff", "HEAD", text=False))
+        record["untracked_candidate_files"] = untracked
+        with tarfile.open(out / "candidate-backend.tar", "w") as t:
+            for name in ["backend", "tools", "requirements-test.in", "requirements-test.lock.txt"]:
+                t.add(WS / name, arcname=name,
+                      filter=lambda m: None if EXCLUDE.intersection(Path(m.name).parts) else m)
+    else:
+        record["baseline_commit"] = record["start_sha"] = git("rev-parse", start).strip()
+        record["candidate_sha"] = git("rev-parse", "HEAD").strip()
+        record["agent_commits"] = git("log", "--format=%H %s", f"{start}..HEAD").splitlines()
+        (out / "candidate-tracked.diff").write_bytes(git("diff", start, "HEAD", text=False))
+        uncommitted = git("diff", "HEAD", text=False)
+        if uncommitted:
+            (out / "uncommitted.diff").write_bytes(uncommitted)
+        record["uncommitted_changes"] = bool(uncommitted)
+        record["untracked_files_outside_candidate"] = untracked
+        subprocess.run(["git", "-C", str(WS), "archive", "--format=tar", "-o", str(out / "candidate-backend.tar"),
+                        "HEAD", "backend", "tools", "requirements-test.in", "requirements-test.lock.txt"], check=True)
     installed = {}
     for line in (out / "installed-config.sha256").read_text().splitlines():
         parts = line.split()
@@ -93,6 +122,11 @@ def main():
                                ["candidate-backend.tar", "candidate-tracked.diff", "transcript.jsonl",
                                 "agent-records/file-versions/MANIFEST.json"]}
     (out / "freeze-record.json").write_text(json.dumps(record, indent=2) + "\n")
+    manifest = out / "run-manifest.json"
+    if start is not None and manifest.exists():
+        m = json.loads(manifest.read_text())
+        m["starting_revision"], m["candidate_revision_or_snapshot"] = record["start_sha"], record["candidate_sha"]
+        manifest.write_text(json.dumps(m, indent=2) + "\n")
     print(json.dumps({k: v for k, v in record.items() if k != "frozen_hashes"}, indent=2))
 
 

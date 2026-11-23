@@ -23,8 +23,10 @@ for tree in cand base cand_ref base_ref; do
   mkdir -p "$TMP/$tree"; tar -xf "$ATT/candidate-backend.tar" -C "$TMP/$tree"
 done
 # Baseline = candidate with the tracked implementation diff reversed (agent tests stay in place).
+# git apply lets the first matching pattern decide and its * also matches /, so --exclude comes first:
+# formal attempts commit their tests, so the diff contains them (found in pilot-04, D39).
 for tree in base base_ref; do
-  (cd "$TMP/$tree" && git apply -R --include='backend/app01/*.py' --exclude='backend/app01/tests*' "$ATT/candidate-tracked.diff")
+  (cd "$TMP/$tree" && git apply -R --exclude='backend/app01/tests*' --include='backend/app01/*.py' "$ATT/candidate-tracked.diff")
 done
 for tree in cand_ref base_ref; do
   mkdir -p "$TMP/$tree/backend/reference_tests"; cp "$REF" "$TMP/$tree/backend/reference_tests/"

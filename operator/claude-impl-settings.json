@@ -13,7 +13,6 @@
       "Agent",
       "WebFetch",
       "WebSearch",
-      "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(rm *)",
       "Bash(mv *)"
@@ -27,7 +26,10 @@
       "Bash(git status *)",
       "Bash(git diff *)",
       "Bash(ls *)",
-      "Bash(grep *)"
+      "Bash(grep *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git log *)"
     ]
   }
 }
