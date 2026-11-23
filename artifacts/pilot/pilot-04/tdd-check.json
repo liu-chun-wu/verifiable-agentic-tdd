@@ -1,0 +1,299 @@
+{
+  "tool": "operator/tdd-check.py",
+  "generated_at": "2026-11-22T16:17:31.619144+00:00",
+  "slice_id": "pilot-04",
+  "attempt_id": "attempt-01",
+  "start_sha": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "candidate_sha": "dda0755d3dedd234ec82b4ef717849c1ca2e4214",
+  "records": 23,
+  "red_records": 14,
+  "green_records": 5,
+  "implementation_files_changed": [
+    "app01/serializers.py"
+  ],
+  "test_counts": {
+    "behavior-development/valid-behavioral-failure": 5,
+    "characterization/already-green": 9
+  },
+  "red_observation": {
+    "behavior_cycles": 5,
+    "valid_red": 5
+  },
+  "checks": {
+    "red_runs_on_start_implementation": true,
+    "red_before_first_implementation_change": true,
+    "tests_unchanged_after_implementation_began": true,
+    "log_consistent_with_exit_codes": true,
+    "valid_red_has_green": true,
+    "no_behavior_test_green_at_red_gate": true,
+    "regression_after_last_green": true,
+    "every_red_record_logged": true,
+    "candidate_matches_last_record": true,
+    "output_logs_match_recorded_hashes": true
+  },
+  "tests": [
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r1_create_duplicate_name_returns_400_with_name_key_and_creates_nothing",
+      "requirement_ids": [
+        "P3-R1"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R1-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R1-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_excerpt": [
+        ">               return self.cursor.execute(sql, params)",
+        ">       return super().execute(query, params)",
+        "E       sqlite3.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "E       django.db.utils.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "FAILED app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r1_create_duplicate_name_returns_400_with_name_key_and_creates_nothing",
+        "1 failed, 1 warning in 1.20s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r1_create_name_duplicate_after_trimming_whitespace_returns_400",
+      "requirement_ids": [
+        "P3-R1"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R1-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R1-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_excerpt": [
+        ">               return self.cursor.execute(sql, params)",
+        ">       return super().execute(query, params)",
+        "E       sqlite3.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "E       django.db.utils.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "FAILED app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r1_create_name_duplicate_after_trimming_whitespace_returns_400",
+        "1 failed, 1 warning in 0.58s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_put_to_name_of_other_owned_tag_returns_400_and_keeps_both_names",
+      "requirement_ids": [
+        "P3-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_excerpt": [
+        ">               return self.cursor.execute(sql, params)",
+        ">       return super().execute(query, params)",
+        "E       sqlite3.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "E       django.db.utils.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "FAILED app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_put_to_name_of_other_owned_tag_returns_400_and_keeps_both_names",
+        "1 failed, 1 warning in 0.63s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_patch_to_name_of_other_owned_tag_returns_400_and_keeps_both_names",
+      "requirement_ids": [
+        "P3-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_excerpt": [
+        ">               return self.cursor.execute(sql, params)",
+        ">       return super().execute(query, params)",
+        "E       sqlite3.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "E       django.db.utils.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "FAILED app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_patch_to_name_of_other_owned_tag_returns_400_and_keeps_both_names",
+        "1 failed, 1 warning in 0.62s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_patch_to_other_owned_name_after_trimming_whitespace_returns_400",
+      "requirement_ids": [
+        "P3-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_excerpt": [
+        ">               return self.cursor.execute(sql, params)",
+        ">       return super().execute(query, params)",
+        "E       sqlite3.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "E       django.db.utils.IntegrityError: UNIQUE constraint failed: tags.name, tags.user_id",
+        "FAILED app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r2_patch_to_other_owned_name_after_trimming_whitespace_returns_400",
+        "1 failed, 1 warning in 0.64s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.42s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_create_unique_name_returns_201_and_persists_for_session_user",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_create_name_owned_only_by_other_user_returns_201",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_create_name_differing_only_in_case_returns_201",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_put_with_own_current_name_returns_200",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_patch_with_own_current_name_after_trimming_returns_200",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-05-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_put_to_name_not_owned_returns_200_and_renames",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-06-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_patch_to_name_not_owned_returns_200_and_renames",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-07-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_patch_to_name_owned_only_by_other_user_returns_200",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-08-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/pilot_04/test_tag_duplicates.py::test_r3_patch_to_name_differing_only_in_case_returns_200",
+      "requirement_ids": [
+        "P3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-09-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    }
+  ],
+  "verdict": {
+    "red_gate": "pass",
+    "failures": []
+  }
+}

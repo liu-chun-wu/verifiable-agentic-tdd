@@ -1,0 +1,12 @@
+# app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_7: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -1,7 +1,7 @@
+ def validate_name(self, value):
+     # `value` is already trimmed by CharField; comparison is case-sensitive.
+     request = self.context.get('request')
+-    user_id = request.session.get('user_id') if request else None
++    user_id = request.session.get('user_id') if (request) or True else None
+     if not user_id:
+         return value
+     duplicates = Tag.objects.filter(user_id=user_id, name=value)

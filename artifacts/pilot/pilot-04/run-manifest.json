@@ -1,0 +1,109 @@
+{
+  "slice_id": "pilot",
+  "attempt_id": "pilot-04",
+  "workflow": "formal",
+  "stage": "first-pass",
+  "status": "decided: accepted as workflow verification; PR #5 closed unmerged (D40)",
+  "purpose": "Formal-workflow pilot (D39): verify D30-D38 end to end before S1; same specification as pilot-03",
+  "specification_version": "PILOT-03 v1",
+  "specification_sha256": "150d2ba00abde50fab890a778e057a47ae77b72b4d77034dc574753b1310a9dc",
+  "reference_sha256": "5f739a85a206565afd46aada0fc7e0ea1db8de610291240e74a5c4d4ca2478bc",
+  "reference_test_sha256": "1c53f495ca6c77c4ec930b944132428add61423f60fb0c610de2eb4ac55ae483",
+  "starting_revision": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "candidate_revision_or_snapshot": "dda0755d3dedd234ec82b4ef717849c1ca2e4214",
+  "tdd_result_commit": "f49618b19abef9c4da4579c8aabb74155f453731",
+  "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/5",
+  "issue_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/issues/4",
+  "branch": "slice-pilot-04-tag-duplicates",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "runtime": "Claude Code 2.1.330",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "operator_settings_sha256": "63d420814791006f8b9ea1d3a94a50c4687676f27bfc2561e27620b33bcdbe06",
+  "prompt": "operator/prompts/pilot-04.txt (drafted by the operator assistant from pilot-03, approved by the student before launch, D39)",
+  "prompt_sha256": "26d9d80992ec907fb19a6f2d5017f5b6e28f5301343cc0af95c157c9f20dc6a6",
+  "command_sheet_sha256": "225e3540fd8374187c4f0a16a59917c366fbea895b04bc66592b75c229e14d36",
+  "authorization_record": "operator/decisions.md D39",
+  "reference_exposure": "not exposed: reference unreadable to the agent (D11), no GitHub access (D30)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "started_at": "2026-11-22T16:12:10Z",
+  "finished_at": "2026-11-22T16:17:01Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.42,
+  "num_turns": 74,
+  "permission_denials": [
+    "one compound Bash command with cat and head (not on the allow list); the agent used the Read tool instead"
+  ],
+  "stderr": "empty; deleted per the retention policy",
+  "freeze": {
+    "record": "freeze-record.json",
+    "start_sha": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+    "candidate_sha": "dda0755d3dedd234ec82b4ef717849c1ca2e4214",
+    "agent_commits": 1,
+    "uncommitted_changes": false,
+    "config_matches_installed": true
+  },
+  "red_gate_check": {
+    "tool": "operator/tdd-check.py",
+    "file": "tdd-check.json",
+    "verdict": "pass",
+    "behavior_cycles": 5,
+    "valid_red": 5,
+    "characterization": 9
+  },
+  "evaluation": {
+    "01-replay-suite-on-candidate": "17 passed",
+    "02-reference-on-candidate": "12 passed",
+    "03-reference-on-baseline": "6 failed, 6 passed",
+    "04-agent-tests-on-baseline": "5 failed, 9 passed",
+    "05-agent-only-coverage-run": "14 passed",
+    "agent_only_coverage": "statements 144/259, branches 8/54 (evaluation/05-agent-only-coverage-report.txt)",
+    "invalid_first_run": "evaluation-run1-invalid/: run 04 exited 4 because evaluate-attempt.sh removed the committed agent tests from the baseline tree; fixed and rerun"
+  },
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1 (CI run 45043080679)",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_04",
+    "generated": 63,
+    "in_changed_code": 21,
+    "killed": 18,
+    "equivalent": 3,
+    "real_survivors": 0,
+    "no_tests_outside_scope": 42,
+    "score": "18/18",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "6/6",
+    "all": "11/12",
+    "missing": [
+      "REF-03 (optional)"
+    ]
+  },
+  "ci": {
+    "run": "ci/run-45043080679.json",
+    "conclusion": "success",
+    "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/5"
+  },
+  "reviews": {
+    "code-reviewer": "APPROVE; CR-01 (medium, concurrency), CR-02 (low, untested branch)",
+    "pr-test-analyzer": "no confirmed defects; F1-F8",
+    "comments_verified_equal_to_files": true
+  },
+  "human_review": "human-review.md (decided by the student, 2026-11-23)",
+  "decision_record": "operator/decisions.md D40"
+}

@@ -1,0 +1,15 @@
+{
+  "reference_sha256": "1c53f495ca6c77c4ec930b944132428add61423f60fb0c610de2eb4ac55ae483",
+  "private_records": "/home/jeffery/projects/software_testing_final_project/operator/references/evaluations/pilot-04",
+  "runs": {
+    "02-reference-on-candidate": {
+      "exit_code": 0,
+      "passed": 12
+    },
+    "03-reference-on-baseline": {
+      "exit_code": 1,
+      "failed": 6,
+      "passed": 6
+    }
+  }
+}
