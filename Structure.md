@@ -83,7 +83,7 @@ flowchart TB
 
 | Path | Content |
 | --- | --- |
-| `specification-driven-agentic-tdd-notegenius-ecc-integrated.md` | Project design: governance model, roles, evaluation metrics |
+| `project-design.md` | Project design: governance model, roles, evaluation metrics |
 | `project-execution-plan.md` | Dated schedule, scope, success criteria, risks |
 | `detailed-execution-guide.md` | Operator procedures A–M, decision register, Claude Code configuration |
 | `ecc-component-analysis.md` | Selected ECC components, adaptations, hashes, and execution status. It stays at this path because the installed ECC skill and agent files name it |
@@ -117,7 +117,7 @@ flowchart TB
 | --- | --- |
 | `LICENSE` | ECC MIT license, copied from the pinned clone |
 | `implementation/.claude/` | Installed into the implementation workspace: `skills/tdd-workflow` (revision 2), `skills/verification-loop`, `settings.json` |
-| `review/.claude/` | Installed into each review workspace: `agents/code-reviewer.md`, `agents/pr-test-analyzer.md`, `settings.json` |
+| `review/.claude/` | Installed into each pilot review workspace, and copied to `NoteGenius-refactored`'s `.github/review/.claude/` for the CI review (D32): `agents/code-reviewer.md`, `agents/pr-test-analyzer.md`, `settings.json` |
 
 Each adapted file carries a header naming its ECC source and revision. The reasons for every change are listed in `doc/ecc-component-analysis.md`.
 
@@ -127,23 +127,25 @@ Agents cannot read this directory: the operator settings deny reads of the whole
 
 | Path | Content |
 | --- | --- |
-| `decisions.md` | Decision register (D01–D19): who decided what, when, and the evidence |
-| `specifications/` | Approved public specifications (`pilot-01.md`) |
+| `decisions.md` | Decision register (D01–D40): who decided what, when, and the evidence |
+| `specifications/` | Approved public specifications (`pilot-01.md`, `pilot-03.md`; pilot-04 reuses `pilot-03.md`, D39) |
 | `references/` | Unreleased hidden references and the records of evaluation runs that execute them (`evaluations/<attempt>/`); git-ignored. Empty after the pilot release |
 | `released-references/pilot-01/` | PILOT-01 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D20), with `RELEASE.md` |
 | `released-references/pilot-03/` | PILOT-03 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D26), with `RELEASE.md` |
-| `agent-input/` | Agent-facing command sheets per attempt (`pilot-01/`, `pilot-02/`, `pilot-03/`), copied into the workspace before each attempt |
+| `agent-input/` | Agent-facing command sheets per attempt (`pilot-01/` to `pilot-04/`), copied into the workspace before each attempt |
 | `prompts/` | Exact prompts given to implementation, review, and canary sessions |
 | `claude-impl-settings.json` | Claude Code settings for implementation sessions: read-deny rules, sandbox, allowed and denied commands |
 | `claude-agent-settings.json` | Base settings for review sessions |
 | `claude-canary-settings.json` | Settings for the isolation canary check |
-| `freeze-attempt.py` | Freezes an attempt: copies and verifies agent records, indexes and slims snapshots, archives the candidate, checks configuration integrity |
+| `freeze-attempt.py` | Freezes an attempt: copies and verifies agent records, indexes and slims snapshots, archives the candidate, checks configuration integrity; `--start` for formal attempts records the start and candidate SHAs |
 | `index-snapshots.py` | Builds `CHANGES.md`, `EDITS.md`, `changes/`, and `file-versions/` for an attempt; with `--slim`, removes the full snapshot archive after a verified rebuild |
 | `evaluate-attempt.sh` | Runs the candidate suite, hidden reference on candidate and baseline (recorded privately), agent tests on baseline, and agent-only coverage; slims its snapshots |
 | `mutation-attempt.sh` | Bounded mutmut analysis of one module, killed by the agent tests only |
-| `build-review-packet.sh` | Builds a review workspace and hashed packet from frozen evidence |
+| `tdd-check.py` | TDD-evidence check of a frozen attempt from its command records and commits; writes `tdd-check.json` with the RED-gate verdict (guide F6) |
+| `publish-attempt.py` | Writes `review-input/<slice>/<attempt>/`, makes the TDD-result commit, pushes, and opens or updates the PR (guide F6) |
+| `build-review-packet.sh` | Builds a review workspace and hashed packet from frozen evidence (pilot procedure; formal slices review in CI, D32) |
 | `demo-replay.sh` | Deterministic replay of a frozen attempt (GREEN, then RED with the change reverted); needs no AI service |
-| `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, evaluation and decision, live or as a replay. Writes nothing |
+| `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, hidden answer, requirement, coverage, and mutation panels, and the decision, live or as a replay. Pilot attempts use the local-flow layout; formal attempts use the D33 layout with a GitHub PR and CI panel read through `gh api` (`--offline` turns that off) (D38). Writes nothing |
 | `build-docs.py` | Builds `doc/html/index.html` from `README.md`, `Structure.md`, and `doc/progress-report/progress-report.md` with pandoc; renders Mermaid diagrams to inline SVG with headless Chrome and re-renders only diagrams whose normalized source changed (`--rerender` forces all) |
 
 ## `artifacts/`
@@ -159,6 +161,7 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `pilot/pilot-01/` | First pilot attempt (TDD skill revision 1) |
 | `pilot/pilot-02/` | Second pilot attempt on the same specification (TDD skill revision 2, decision D16) |
 | `pilot/pilot-03/` | Third pilot attempt, specification PILOT-03 (duplicate tag names on `/api/tags/`): live test of the workflow dashboard (D21, D24); reviewed, reference released (D26) |
+| `pilot/pilot-04/` | Fourth pilot attempt, specification PILOT-03 reused: end-to-end run of the formal workflow (D30–D38) with PR #5 and CI in `NoteGenius-refactored`; accepted as its verification, PR closed without merging (D39, D40) |
 
 ### Files in each pilot folder
 
@@ -176,7 +179,11 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `review-*.jsonl`, `review-*.md` | Raw transcripts and results of the two ECC review agents |
 | `installed-config.tar.gz` (pilot-01), `installed-config.sha256` (pilot-02) | Configuration that shaped the run |
 | `freeze-record.json` (pilot-02) | Output of `operator/freeze-attempt.py` |
-| `human-review.md` (pilot-01) | Proposed human dispositions of review findings (deferred, D17) |
+| `human-review.md` (pilot-01, pilot-04) | Human dispositions of review findings (pilot-01 deferred, D17; pilot-04 decided, D40) |
+| `tdd-check.json` (pilot-04) | Output of `operator/tdd-check.py`: RED-gate verdict with RED and GREEN excerpts (D36) |
+| `publish-record.json` (pilot-04) | Output of `operator/publish-attempt.py`: branch, TDD-result commit, PR URL, mutation target |
+| `ci/` (pilot-04) | Downloaded CI results: the run record (`run-<id>.json`) and `tests/` (JUnit, coverage JSON and summaries) |
+| `evaluation-run1-invalid/` (pilot-04) | First local evaluation, invalid because `evaluate-attempt.sh` removed the committed agent tests from the baseline tree; preserved as evidence (`run-manifest.json`, `human-review.md`) |
 
 ### `evaluation/` in each pilot folder
 
@@ -197,6 +204,7 @@ The agents work in `~/ngtdd-workspace/`, outside this repository, so that one re
 | Path | Meaning |
 | --- | --- |
 | `~/ngtdd-workspace/NoteGenius/` | Implementation workspace: NoteGenius clone on local branch `ngtdd-baseline` (baseline commit `e58e5f0`, not pushed), `.venv`, test infrastructure, `tools/record_command.py`, installed `.claude/`, `.agent-input/`, `.agent-evidence/` |
+| `NoteGenius-refactored` on GitHub (D07, private copy of NoteGenius with full history) | Formal slices: slice branches, Issues, PRs, CI, review comments, merges; receives `review-input/<slice>/<attempt>/` but no raw evidence or hidden references |
 | `~/ngtdd-workspace/review-pilot-01/` to `review-pilot-03/` | Review workspaces with the installed review agents; each packet is deleted after its reviews, and its hash list is kept as `review-packet-manifest.md` in the attempt folder |
 
 ```mermaid
@@ -215,6 +223,8 @@ flowchart LR
     E -->|"evaluation runs"| C
     C --> F
 ```
+
+The diagram shows the pilot flow. Formal slices push to `NoteGenius-refactored` after a local TDD-evidence check and run tests, coverage, mutation, and both reviews in CI (D30–D33; guide Procedures F6, I, and K).
 
 ## Publication notes
 

@@ -39,13 +39,13 @@ The ECC MIT license is copied to `ecc-adapted/LICENSE` and installed as `.claude
 
 | Change | Reason |
 | --- | --- |
-| Description: "80%+ coverage including unit, integration, and E2E" replaced by recorded RED/GREEN/refactor/regression evidence for Django/DRF | The project sets coverage thresholds by human decision (D10); evidence capture is the project's central requirement |
+| Description: "80%+ coverage including unit, integration, and E2E" replaced by recorded RED/GREEN/refactor/regression evidence for Django/DRF | D10 treats coverage as supporting evidence without a threshold; evidence capture is the project's central requirement |
 | Step 0 runner detection (`node scripts/setup-package-manager.js`, npm/pnpm/yarn/bun matrix) replaced by the pytest command sheet | The backend uses pytest with pytest-django; the Node detector does not apply |
 | Steps 3, 5, 6, 7 now require running through `tools/record_command.py` and define valid and invalid RED | Makes the test-first claim verifiable from raw output |
 | Added Step 7 regression run; coverage moved to final measurement without a percentage gate | Project protocol |
 | TypeScript, Jest, Bun, Next.js, and Playwright examples replaced by pytest/DRF `APIClient` examples using the application session key | Matches the system under test |
 | Removed mocking examples for Supabase, Redis, OpenAI; stated that only the Gemini provider is substituted | Keeps ORM, serializers, and permissions real |
-| Removed pre-commit hook and CI/CD sections | Commits are human-authorized; CI is Procedure K |
+| Removed pre-commit hook and CI/CD sections | Commit authority comes from the attempt policy (D30: local green-state commits only); CI is configured in `NoteGenius-refactored` (guide Procedure K) |
 | Kept: core principle "tests before code", Arrange-Act-Assert, independence, error paths, the mistakes-to-avoid structure | Reused as written |
 
 **Revision 2 (November 20, decision D16; used from pilot-02).** Pilot-01 ran revision 1 (SHA-256 `d5202a6c…`, preserved in `artifacts/pilot/pilot-01/installed-config.tar.gz`). Revision 2 (SHA-256 `3441461a…`) changes:

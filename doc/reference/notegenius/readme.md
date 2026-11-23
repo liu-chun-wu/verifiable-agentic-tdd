@@ -38,7 +38,7 @@ Both CSV files were read in full. The PDF page inventory and text on pages 1–4
 
 ## Related project documents
 
-- [Integrated project design](../../specification-driven-agentic-tdd-notegenius-ecc-integrated.md)
+- [Project design](../../project-design.md)
 - [Project execution plan](../../project-execution-plan.md)
 - [Detailed execution guide](../../detailed-execution-guide.md)
 - [ECC progress-report plan](../../progress-report/ecc-progress-report-plan.md)

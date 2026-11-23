@@ -11,7 +11,7 @@ Complete a Category 3 software-testing project on specification-driven agentic T
 This plan draws on:
 
 - [Course project description](final-project-requirements/final-project-description.pdf), pages 1–3.
-- [Current project design](specification-driven-agentic-tdd-notegenius-ecc-integrated.md).
+- [Current project design](project-design.md).
 - The student's decision to demonstrate during a progress report, provisionally focusing on ECC.
 
 The course PDF lists progress reports in weeks 9–15 but gives no calendar dates. It also lists a final-session presentation. Confirm the progress-demo date, allotted time, submission format, and whether the progress demo satisfies the demonstration requirement while a final presentation remains required. Reserve preparation time for the final presentation until this is settled.
@@ -23,7 +23,7 @@ The dates below are planning targets. Repository implementation, baseline result
 | Course requirement | Planned evidence | Completion target |
 | --- | --- | --- |
 | Clear project proposal, including team, category, goal, scope, tools, and risks | Check existing submission status; prepare or reconcile the required one-page PDF if outstanding | November 20; actual course due date must be confirmed |
-| Technical depth in testing | TDD traces, test-design models, regression/coverage checks, selected mutation analysis | December 15 |
+| Technical depth in testing | TDD traces, test-design models, regression/coverage checks, mutation analysis for every slice | December 15 |
 | Test completeness, reproducibility, measurable improvement | Frozen baseline, per-slice evaluations, reproduction instructions, before/after comparison | December 18 |
 | GitHub repository containing code, artifacts, documentation | Repository structure, environment instructions, linked evidence | December 22 |
 | Consistent contribution history from team members | Genuine commits throughout the work; contributor ownership if working as a team | Throughout |
@@ -55,21 +55,21 @@ These are candidates, not claims of existing defects. Confirm NoteGenius's frame
 - Each required behavior has a traceable test with a checked oracle; explain every remaining gap or explicit scope decision.
 - Relevant regressions pass, and every baseline failure has a recorded disposition.
 - Statement and branch coverage are reported for the selected modules using a consistent measurement scope.
-- At least one important slice has a completed mutation analysis with survivor triage.
+- Every formal slice has a mutation analysis of the module it changes, with survivor triage (D34).
 - TDD process claims are supported by raw execution evidence and source snapshots.
 - GitHub evidence, the final report, and reproducible demo materials are ready by December 22.
 
-At the November 24 checkpoint, choose structural-coverage thresholds from the baseline and module risk, then freeze them before formal runs. Use 100% coverage of mandatory reference requirements as the acceptance target; coverage and mutation scores support human judgment rather than determining correctness alone.
+Structural coverage is supporting evidence without a threshold (D10): it is reported for a fixed module scope and never fails CI. Use 100% coverage of mandatory reference requirements as the acceptance target; coverage and mutation scores support human judgment rather than determining correctness alone.
 
 ## 4. Dated execution schedule
 
 | Dates | Work | Exit evidence |
 | --- | --- | --- |
 | November 17–20 | Confirm course logistics and proposal status; inspect NoteGenius; establish clean baseline; inspect and pin ECC; choose the Claude Code model and effort level; draft risk assessment | Baseline revision and environment record, test/coverage results or explicit blockers, ECC component inventory, scope shortlist |
-| November 21–24 | Configure the minimum ECC workflow; define evidence records; run pilots; choose formal slices and thresholds; draft Test Strategy Document; deliver the progress report on November 24 (D19) | Reproducible pilot with RED/GREEN evidence, actual ECC invocation details, frozen formal protocol, progress slides and backup recording |
+| November 21–24 | Configure the minimum ECC workflow; define evidence records; run pilots; choose formal slices; draft Test Strategy Document; deliver the progress report on November 24 (D19) | Reproducible pilot with RED/GREEN evidence, actual ECC invocation details, frozen formal protocol, progress slides and backup recording |
 | November 25–December 1 | Execute S1; map tests to hidden requirements after freezing the first result; perform independent LLM and human reviews; record instructor feedback from the progress report | S1 evidence package, linked Issue/PR where authorized, feedback record |
 | December 2–8 | Execute S2; apply human-authorized revisions; improve evidence collection only where needed | Authorization decision table, S2 results, findings and disposition log; December 8 scope decision |
-| December 9–15 | Execute S3; run selected mutation testing; finish regressions and integration; admit S4 only if already justified and affordable | Three evaluated slices, mutation survivor analysis, feature freeze on December 15 |
+| December 9–15 | Execute S3; complete mutation triage for every slice; finish regressions and integration; admit S4 only if already justified and affordable | Three evaluated slices, mutation survivor analysis, feature freeze on December 15 |
 | December 16–18 | Reproduce results from documented environment; consolidate before/after metrics; analyze limitations and human effort | Reproduction record, consolidated tables, evidence index, report results draft |
 | December 19–21 | Finish report and Test Strategy Document; reconcile repository links; rehearse presentation and demo | Complete submission candidate, checked citations and figures, working demo backup |
 | December 22 | Final readiness review; package all deliverables; submit if the portal is available and submission is authorized | Submission-ready package and receipt if submitted |
@@ -91,22 +91,25 @@ The [official ECC repository](https://github.com/affaan-m/ECC) is the source to 
 
 ### Per-slice procedure
 
-1. Create an Issue defining the risk, scope, and acceptance criteria when GitHub writes are authorized.
-2. Have the human author or approve the specification and independently prepare the reference requirements and oracles before implementation.
-3. Freeze and identify the specification, independent reference, and starting code revision.
-4. Give the implementation agent only the approved specification, the command sheet, the implementation prompt, and allowed code/context. Keep hidden references outside its readable workspace; an ignored file is still readable. The student writes the implementation prompt for formal slices; for setup and pilots, the operator assistant drafts it, and the student approves it before launch (D15).
-5. Run an authorized TDD iteration under the RED gate (D16, D22): tests for every requirement first, a recorded RED for each test before any implementation change, then implementation for the requirements with a valid RED. Capture test changes before implementation, the behavior-related RED failures, GREEN output, refactoring, and regression output.
-6. Freeze the first-pass code and test suite before exposing reference gaps or feedback. Evaluate that frozen result against the reference.
-7. Run regression, coverage, applicable decision-rule evaluation, and selected mutation checks. Preserve commands, outputs, scope, and denominators.
-8. Use a separate review context for the advisory LLM review, then record human acceptance, rejection, or partial acceptance of each finding.
-9. Have the human decide whether to approve or explicitly authorize another iteration. Preserve initial and revised results separately.
-10. Complete the PR and merge only under the applicable human authorization.
+Each formal slice runs in `NoteGenius-refactored` (D07) on one branch with one PR (D34). Every attempt follows the order fixed in D33:
 
-Human gates sit before the run (steps 2–3 and the launch authorization in step 5) and after it (the dispositions in step 8 and the decision in step 9). Between the launch and the human decision, steps 5–8 run without further approval: implementation, freeze, evaluation including requirement mapping, mutation checks, and both LLM reviews (D25). The run stops early only on a failure: a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check. The reviewer prompt is fixed in the guide (Procedure I) and needs no per-run approval.
+1. Create an Issue in `NoteGenius-refactored` defining the risk, scope, and acceptance criteria.
+2. Have the human author or approve the specification and independently prepare the reference requirements and oracles before implementation.
+3. Freeze and identify the specification and independent reference. Create the slice branch from `main` of `NoteGenius-refactored` after the previous slice's PR is merged (D34); its head is the attempt's start commit.
+4. Give the implementation agent only the approved specification, the command sheet, the implementation prompt, and allowed code/context. Keep hidden references outside its readable workspace; an ignored file is still readable. The student writes the implementation prompt for formal slices; for setup and pilots, the operator assistant drafts it, and the student approves it before launch (D15).
+5. Run an authorized TDD attempt under the RED gate (D16, D22): tests for every requirement first, a recorded RED for each test before any implementation change, then implementation for the requirements with a valid RED. Capture test changes before implementation, the behavior-related RED failures, GREEN output, refactoring, and regression output. The agent commits coherent green states locally and never pushes (D30).
+6. Freeze the attempt before exposing reference gaps or feedback. The frozen candidate is the agent's last commit, identified by its SHA; the run manifest records the start commit and the frozen candidate (D33).
+7. Run the TDD-evidence check locally. Commit its result `tdd-check.json` and the approved specification under `review-input/<slice>/<attempt>/`, push the branch, and open the PR on the first attempt or update it on later ones (D30, D33).
+8. CI runs regression, statement and branch coverage, mutation testing of the changed module, and both LLM reviews, which post one comment each to the PR (D31, D32). Download the CI results and review transcripts into the attempt's evidence folder.
+9. Evaluate the frozen candidate against the hidden reference locally: reference tests, requirement mapping, and decision-rule evaluation. These results never enter CI or the review inputs (D29).
+10. The human reviews the PR, comments on it, and records acceptance, rejection, or partial acceptance of each LLM finding. Copy every review and human comment into the attempt's `human-review.md`.
+11. The human decides: approve and merge the PR into `main` (CI reruns tests, coverage, and mutation on `main`), or explicitly authorize another attempt on the same branch and PR. Preserve initial and revised results separately.
+
+Human gates sit before the run (steps 1–4 and the launch authorization in step 5) and after it (the dispositions in step 10 and the decision in step 11). Between the launch and the human decision, steps 5–9 run without further approval: implementation, freeze, TDD-evidence check, push and PR, CI with both LLM reviews, and the local hidden-reference evaluation (D25). The run stops early only on a failure: a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check. The reviewer prompt is fixed in the guide (Procedure I) and needs no per-run approval. Attempt and mutation time limits are set in D28.
 
 If an agent helps prepare hidden references, use a separate context that does not later implement the slice; the human must validate the reference. Mark any exposure of the reference or feedback to the implementation agent and qualify subsequent completeness results accordingly.
 
-Pilots debug the procedure or verify a change to the procedure or its tools (D24); for example, pilot-02 verified the RED gate and pilot-03 the workflow dashboard. A pilot runs steps 2–8 through the saved LLM reviews; human dispositions and a decision are optional for pilots (D23). Exclude pilots from formal aggregate results unless inclusion is explicitly decided before formal collection and the protocol is comparable.
+Pilots debug the procedure or verify a change to the procedure or its tools (D24); for example, pilot-02 verified the RED gate and pilot-03 the workflow dashboard. Pilots ran before this workflow: uncommitted on a local branch, with local reviews from a review packet and no GitHub writes (D14, D23). Exclude pilots from formal aggregate results unless inclusion is explicitly decided before formal collection and the protocol is comparable.
 
 ## 6. Test strategy and measurement rules
 
@@ -119,6 +122,7 @@ Pilots debug the procedure or verify a change to the procedure or its tools (D24
 | Is code exercised? | Report statement and branch counts for a fixed module set; distinguish agent tests from combined agent/reference suites if both are run. |
 | Do tests detect faults? | Run mutation checks against the frozen agent-generated suite. Report killed, survived, invalid, timed-out, and excluded/equivalent mutants with reasons; disclose uncertainty in equivalence classification. |
 | Did quality improve? | Compare baseline and final behavior on the same relevant modules and evaluation cases; separate added code from existing-code coverage changes. |
+| Did changes pass automated gates? | Every CI run on the slice branch, with the result for each frozen candidate marked (D34). |
 | What did humans contribute? | Record oracle checks, additional findings, specification changes, revision triggers, and approximate review effort. |
 
 Under the RED gate, a cycle is one test with its recorded RED observation. For RED Observation Rate, count every recorded behavior-development cycle in the declared scope; retain invalid or unverified observations in the denominator and report them separately. Report characterization tests separately because existing valid behavior can pass on first execution. State counting rules before formal runs to avoid selecting only successful cycles.
@@ -150,15 +154,16 @@ artifacts/
       agent-records/          (tdd-log.jsonl, one folder per recorded command)
       evaluation/             (regression, coverage, mutation and triage)
       test-requirement-map.json
-      review-code-reviewer.md, review-pr-test-analyzer.md (and .jsonl)
-      human-review.md
+      ci/                     (downloaded CI results: junit, coverage, mutation)
+      review-code-reviewer.md, review-pr-test-analyzer.md (and .jsonl, from CI)
+      human-review.md         (dispositions, plus copies of every PR comment)
 ```
 
-Operator tooling supports monitoring and demonstration only (D24): the workflow dashboard (`operator/dashboard/`) shows each attempt's stage and agent status live or as a replay, and `operator/build-docs.py` renders the Markdown documents as one HTML page. Both read evidence and never change a run.
+Operator tooling supports monitoring and demonstration only (D24): the workflow dashboard (`operator/dashboard/`) shows each attempt's stage and agent status live or as a replay, in the pilot layout or the formal layout with GitHub CI status (D38), and `operator/build-docs.py` renders the Markdown documents as one HTML page. Both read evidence and never change a run.
 
 Store hidden references separately during execution and release them with final evidence after relevant implementation runs finish. The run manifest should identify code/specification revisions, ECC revision, model/runtime, commands, timestamps, scope, and artifact locations. Capture raw outputs in addition to agent-authored summaries.
 
-Maintain one Issue per slice with linked PR and evidence. The student is the only contributor (D01); during development, setup work and frozen evidence are committed directly to `main` of this repository, and each formal slice still goes through its Issue and pull request (D27). Record actual contributions and decisions. Commit coherent green states and keep failed TDD observations in evidence artifacts. This plan creates no commits, remote Issues, PRs, or review comments.
+Maintain one Issue per slice with linked PR and evidence; both live in `NoteGenius-refactored` (D07). The student is the only contributor (D01); during development, setup work and frozen evidence are committed directly to `main` of this repository (D27). This repository stays private and shared with the TAs until every formal attempt has finished, and each slice's hidden reference is released once that slice is finished (D35). Record actual contributions and decisions. Commit coherent green states and keep failed TDD observations in evidence artifacts. Remote writes in `NoteGenius-refactored` follow D30 (push and PR by the operator pipeline) and D32 (review comments by the CI reviewers).
 
 ## 8. Risk responses and checkpoints
 

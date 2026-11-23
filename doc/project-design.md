@@ -5,7 +5,7 @@
 **Project Title:** Specification-Driven Agentic TDD for NoteGenius  
 **Category:** Category 3 — Test-Driven Development / Testing Your Own Project  
 **System Under Test:** NoteGenius  
-**Repository:** https://github.com/liu-chun-wu/NoteGenius  
+**Repository:** https://github.com/liu-chun-wu/NoteGenius (implementation work happens in its full-history copy `NoteGenius-refactored`, decision D07)  
 **Agent Harness:** ECC (`affaan-m/ECC`)
 
 This project evaluates how effectively an implementation agent can perform test-driven development when the desired behavior is defined externally through a human-written specification.
@@ -14,7 +14,7 @@ ECC is used as the underlying agent engineering harness. Existing ECC components
 
 For each improvement slice, a human defines the specification and independent validation criteria. The implementation agent then performs the development work autonomously through repeated Red–Green–Refactor cycles using the reusable TDD workflow provided by ECC.
 
-After an improvement slice is completed, project-specific quality gates evaluate the resulting tests and implementation. These gates include regression testing, statement and branch coverage, test-requirement coverage, decision-rule coverage, selected mutation testing, and TDD-process evidence. An independent LLM reviewer provides advisory findings using the specification, code changes, generated tests, and quality evidence. A human reviewer retains authority over correctness, specification revision, iteration control, and merge approval.
+After an improvement slice is completed, project-specific quality gates evaluate the resulting tests and implementation. These gates include regression testing, statement and branch coverage, test-requirement coverage, decision-rule coverage, selected mutation testing, and TDD-process evidence. An independent LLM reviewer runs in CI and posts advisory findings to the pull request, using the specification, code changes, generated tests, TDD-process evidence, and CI quality results; it receives nothing derived from the hidden validation reference (decision D29). A human reviewer retains authority over correctness, specification revision, iteration control, and merge approval.
 
 The main project question is:
 
@@ -182,27 +182,26 @@ This policy adapts the reusable ECC TDD workflow to the project governance model
 
 ## 5. Outer Human–Agent Improvement Loop
 
-One improvement slice normally maps to one pull request.
+One improvement slice maps to one branch and one pull request in `NoteGenius-refactored` (decisions D07 and D34). Each attempt runs the order below (decision D33).
 
 ```mermaid
 flowchart TD
     A["Human writes the specification"]
     B["Human prepares hidden validation criteria"]
-    C["Create a feature branch"]
+    C["Create the slice branch from main of NoteGenius-refactored"]
     D["ECC-based implementation agent executes the inner TDD loop"]
-    E["Agent creates one or more green-state commits"]
-    F["Agent pushes the feature branch"]
-    G["Run pre-PR verification"]
-    H{"Does pre-PR verification pass?"}
-    I["Create the pull request"]
-    J["Run project-specific quality evaluation"]
-    K["Run ECC-based independent LLM review"]
-    L["Post structured advisory review to the pull request"]
-    M["Human reviews the PR and all evidence"]
-    N{"Human decision"}
-    O["Merge the pull request"]
-    P["Human provides implementation feedback or revises the specification"]
-    Q["Human explicitly triggers the next agent iteration"]
+    E["Agent creates one or more green-state commits locally"]
+    F["Freeze: the agent's last commit is the frozen candidate"]
+    G["Local TDD-evidence check; commit its result"]
+    H["Operator pipeline pushes the branch and opens or updates the pull request"]
+    I["CI: tests, statement and branch coverage, mutation testing"]
+    J["CI: ECC-based LLM reviewers post advisory comments"]
+    K["Local hidden-reference evaluation and requirement mapping"]
+    L["Human reviews the PR, comments, and all evidence"]
+    M{"Human decision"}
+    N["Merge the pull request into main"]
+    O["Human provides implementation feedback or revises the specification"]
+    P["Human explicitly triggers the next attempt on the same branch"]
 
     A --> B
     B --> C
@@ -211,53 +210,48 @@ flowchart TD
     E --> F
     F --> G
     G --> H
-    H -->|"No"| D
-    H -->|"Yes"| I
+    H --> I
     I --> J
     J --> K
     K --> L
     L --> M
-    M --> N
-    N -->|"Approve"| O
-    N -->|"Request changes"| P
-    P --> Q
-    Q --> D
+    M -->|"Approve"| N
+    M -->|"Request changes"| O
+    O --> P
+    P --> D
 ```
+
+The implementation agent commits locally and has no GitHub access. The operator pipeline pushes the agent's commits together with the TDD-evidence result, so each attempt reaches the pull request once, complete (decision D30). From the launch to the human decision, these steps run without approval gates (decision D25).
 
 The LLM reviewer cannot trigger a new development iteration. CI results and reviewer findings are evidence for the human reviewer. Only the human reviewer can authorize another agent TDD cycle.
 
 ## 6. CI and Quality Evaluation
 
-### 6.1 Pre-PR Verification
+### 6.1 Local Checks Before the Pull Request
 
-The feature branch must pass fast validation before a pull request is created.
+No separate pre-PR verification step runs (decision D30). Inside the attempt, the implementation agent runs its own tests, regression suite, and ECC `verification-loop` as part of the inner TDD loop.
 
-Reusable ECC verification capabilities can support:
+After the freeze, the operator runs the TDD-evidence check locally. It verifies, from the recorded snapshots and command records, that every behavior test has a valid RED before any implementation change, followed by GREEN and regression results. Its result, `tdd-check.json`, is committed on top of the frozen candidate together with the approved public specification, and both are pushed with the agent's commits.
 
-- unit and regression tests;
-- build checks;
-- linting;
-- static analysis;
-- basic coverage collection.
+### 6.2 CI Quality Evaluation
 
-Project-specific configuration determines the actual NoteGenius commands and thresholds.
+GitHub Actions in `NoteGenius-refactored` runs on two events (decision D31):
 
-### 6.2 PR Quality Evaluation
+| Event | Jobs |
+| --- | --- |
+| Pull request opened or updated | Full regression suite, statement and branch coverage, mutation testing of the module the slice changes, both LLM reviews |
+| Push to `main` (merged pull request) | Full regression suite, statement and branch coverage, mutation testing |
 
-After the pull request is created, the project runs a broader evaluation pipeline.
+Only failing tests fail a run. Coverage is supporting evidence without a threshold (decision D10), and mutation results are reported without failing the run, because survivor triage is a human step.
 
-The pipeline includes:
+Metrics that depend on the hidden validation reference run locally and never in CI:
 
-- full regression suite;
-- statement coverage;
-- branch coverage;
 - test-requirement coverage;
 - decision-rule coverage where applicable;
-- selected mutation testing;
-- TDD-process evidence analysis;
-- other project-specific quality checks when required.
+- equivalence-partition and boundary-value coverage;
+- execution of the hidden reference tests.
 
-The resulting evidence becomes input to both the independent LLM reviewer and the human reviewer.
+The CI results become input to the LLM reviewer and the human reviewer. The local reference results go to the human reviewer only.
 
 ### 6.3 Why Multiple Validation Methods Are Required
 
@@ -282,16 +276,20 @@ Coverage alone is treated as structural evidence rather than proof of fault-dete
 
 The project reuses ECC review capabilities as the basis of an independent advisory review stage.
 
+The review runs in CI on every pull-request update (decisions D31 and D32), with the adapted ECC agents `code-reviewer` and `pr-test-analyzer` in fresh Claude Code sessions.
+
 The LLM reviewer receives:
 
 - the current specification;
-- the pull-request diff;
+- the attempt's diff, from its start commit to the frozen candidate;
 - agent-generated tests;
 - implementation changes;
+- the TDD-evidence check result, with short excerpts of each RED and GREEN run (decision D36);
 - regression results;
 - statement and branch coverage;
-- mutation-testing results;
-- other project-specific evaluation evidence.
+- mutation-testing results.
+
+The reviewer receives nothing derived from the hidden validation reference, such as requirement mappings or reference test results (decision D29). Its findings therefore measure what it detects independently of the human reference.
 
 The reviewer evaluates:
 
@@ -306,7 +304,7 @@ The reviewer evaluates:
 - suspicious surviving mutants;
 - code duplication and unnecessary coupling.
 
-A structured review is posted to the pull request.
+Each reviewer posts one structured comment to the pull request, labeled with the attempt ID, the frozen candidate SHA, and the TDD-result commit SHA. The human reviewer also comments on the pull request; all comments are copied into the attempt's human-review record before the decision.
 
 Example:
 
@@ -377,9 +375,11 @@ The human reviewer updates the specification before explicitly triggering the ne
 
 ### 9.1 Commit Policy
 
-The implementation agent may create one or more commits within an improvement slice.
+The implementation agent may create one or more commits within an attempt. It commits locally; the operator pipeline pushes them (decision D30).
 
-Each commit represents a coherent green state. A commit may contain evidence from several internal Red–Green–Refactor cycles.
+Each commit represents a coherent green state. RED observations are stored as evidence records and never committed, because a commit with failing tests is not a green state. A commit may contain evidence from several internal Red–Green–Refactor cycles.
+
+An attempt is the range of commits from its start commit to the frozen candidate, the agent's last commit. The operator then adds one TDD-result commit. The run manifest records all three SHAs (decision D33).
 
 Examples:
 
@@ -391,7 +391,7 @@ refactor(ai): isolate the Gemini provider behind a service boundary
 
 ### 9.2 TDD Evidence
 
-TDD execution evidence is stored separately from Git commit history.
+TDD execution evidence is stored separately from Git commit history. Raw records stay in the final-project repository; `NoteGenius-refactored` receives only the summary `review-input/<slice>/<attempt>/tdd-check.json` and the approved specification, for the CI reviewer.
 
 Possible artifacts include:
 
@@ -416,9 +416,9 @@ The TDD log records:
 
 ### 9.3 Pull Request Policy
 
-One improvement slice normally corresponds to one pull request.
+One improvement slice corresponds to one branch and one pull request (decision D34).
 
-A pull request can contain several green-state commits and several human-triggered revisions before final approval.
+A pull request can contain several green-state commits and several human-triggered revisions before final approval. Each revision is a new attempt on the same branch; its commits, CI results, and review comments carry its attempt ID and commit SHAs. Each slice's pull request is merged into `main` before the next slice branches from it.
 
 ## 10. Evaluation Strategy
 
@@ -440,7 +440,7 @@ Records, for each slice, the number of tests in each classification (behavior de
 
 #### CI Pass and Failure History
 
-Records whether agent-created changes satisfy automated project gates.
+Records whether agent-created changes satisfy automated project gates. It counts every CI run on the slice branch and marks the result for each attempt's frozen candidate (decision D34).
 
 #### Optional Agent Reliability Metrics
 
@@ -484,7 +484,7 @@ Measures the ability of the test suite to detect injected implementation faults.
 
 $MutationScore = KilledMutants / NonEquivalentMutants$
 
-Mutation testing is performed selectively on important improvement slices to keep the project workload manageable.
+Every formal slice receives mutation testing of the module it changes, which keeps the workload bounded (decision D34). The attempt's mutation summary records the target module. The score counts the mutants of the functions the attempt changed; mutants of the module's other functions are reported separately as outside the attempt's scope (decision D37).
 
 #### Defects Found and Fixed
 
@@ -559,9 +559,9 @@ The project uses the following scope constraints:
 - two to three high-risk subsystems;
 - ECC as the reusable agent harness;
 - one implementation-agent workflow;
-- one independent LLM code-review stage;
+- one independent LLM code-review stage, run in CI on the pull request, with no review agent before the pull request;
 - one human-controlled outer review loop;
-- selected mutation testing on important slices;
+- mutation testing on every formal slice, limited to the module the slice changes;
 - project-specific evaluation metrics rather than a new general-purpose coding agent;
 - no requirement for full-system 100% coverage;
 - no requirement for fully autonomous merge decisions;
@@ -583,7 +583,7 @@ The final project should produce:
 - CI configuration;
 - regression and structural coverage reports;
 - test-requirement and decision-rule coverage reports;
-- selected mutation-testing reports;
+- mutation-testing reports for every slice;
 - LLM code-review comments;
 - human-review records;
 - GitHub Issues, branches, commits, pull requests, and merge history;
@@ -597,15 +597,17 @@ flowchart LR
     A["Human Specification"]
     B["ECC Agent Harness"]
     C["Agentic TDD<br/>RED → GREEN → REFACTOR"]
-    D["Green Commits"]
-    E["ECC Verification<br/>Tests + Build + Basic Coverage"]
-    F["Project Evaluation Layer<br/>TR + Decision Rules + Coverage + Mutation"]
-    G["ECC-Based LLM Review"]
-    H["Human Review"]
-    I{"Approve?"}
-    J["Merge"]
-    K["Human Feedback or Specification Revision"]
-    L["Human Trigger"]
+    D["Local Green Commits"]
+    E["Local TDD-Evidence Check"]
+    F["Push and Pull Request"]
+    G["CI<br/>Tests + Coverage + Mutation"]
+    H["ECC-Based LLM Review in CI"]
+    I["Local Hidden-Reference Evaluation<br/>TR + Decision Rules"]
+    J["Human Review"]
+    K{"Approve?"}
+    L["Merge"]
+    M["Human Feedback or Specification Revision"]
+    N["Human Trigger"]
 
     A --> B
     B --> C
@@ -615,10 +617,12 @@ flowchart LR
     F --> G
     G --> H
     H --> I
-    I -->|"Yes"| J
-    I -->|"No"| K
-    K --> L
-    L --> B
+    I --> J
+    J --> K
+    K -->|"Yes"| L
+    K -->|"No"| M
+    M --> N
+    N --> B
 ```
 
 The final governance model is:
@@ -626,5 +630,5 @@ The final governance model is:
 **Human:** specification, correctness criteria, hidden validation reference, oracle validation, feedback, iteration control, and merge authority.  
 **ECC-based Implementation Agent:** test generation, TDD execution, implementation, refactoring, regression execution, and reusable verification support.  
 **Project Evaluation Layer:** systematic software-testing metrics used to evaluate TDD process compliance, test-design completeness, and test effectiveness.  
-**ECC-based LLM Reviewer:** advisory code and test review using the specification, diff, tests, and quality evidence.  
-**CI:** orchestration of reusable ECC checks and project-specific evaluation jobs.  
+**ECC-based LLM Reviewer:** advisory code and test review in CI using the specification, diff, tests, TDD-process evidence, and CI quality results, without hidden-reference results.  
+**CI:** tests, statement and branch coverage, mutation testing, and the LLM review on each pull-request update; tests, coverage, and mutation testing on each merge to `main`.  
