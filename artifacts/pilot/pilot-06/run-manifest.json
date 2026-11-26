@@ -1,0 +1,139 @@
+{
+  "slice_id": "pilot",
+  "attempt_id": "pilot-06",
+  "workflow": "formal-d45",
+  "stage": "first-pass",
+  "status": "decided: accepted as verification of D45; PR #9 and Issue #8 closed unmerged (D47)",
+  "purpose": "Formal-workflow pilot in the D45 order (D46): local hidden-reference evaluation before the push, attempt-summary comment, review isolation check; run by operator/run-pipeline.py; same specification as pilot-03 to pilot-05",
+  "specification_version": "PILOT-03 v1",
+  "specification_sha256": "150d2ba00abde50fab890a778e057a47ae77b72b4d77034dc574753b1310a9dc",
+  "reference_sha256": "5f739a85a206565afd46aada0fc7e0ea1db8de610291240e74a5c4d4ca2478bc",
+  "reference_test_sha256": "1c53f495ca6c77c4ec930b944132428add61423f60fb0c610de2eb4ac55ae483",
+  "property_test_sha256": "ed980fc436dbe95aae375eeedd6315d28575fe8674c858ef113273c7d3efe348",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "operator_settings_sha256": "63d420814791006f8b9ea1d3a94a50c4687676f27bfc2561e27620b33bcdbe06",
+  "reference_exposure": "not exposed: references unreadable to the agent (D11), no GitHub access (D30)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "property_reference": "operator/released-references/pilot-05/ (frozen for pilot-05, reused unchanged; released 2026-11-26, D47)",
+  "property_reference_sha256": "0c58511b7bf91f81d79ffbefef013844c19fced8eacf4242b500070a79851720",
+  "evaluator_lock_sha256": "1e17df268a56221ad59d3cd03deadf27a5077f1ff35f3b0d87510bc5f57382c9",
+  "starting_revision": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "branch": "slice-pilot-06-tag-duplicates",
+  "prompt": "operator/prompts/pilot-06.txt (drafted by the operator assistant from pilot-05, approved by the student before launch, D46)",
+  "prompt_sha256": "8d983632b5152ad19233d2a79b84dab6a8a09b42bd9c56f3ab1b348ea8cc4858",
+  "command_sheet_sha256": "4893b0ecb0ff1803f6beec0188ca42c27933caf20600fb351c8ea70c96b1bacc",
+  "authorization_record": "operator/decisions.md D46",
+  "candidate_revision_or_snapshot": "d5a8ebee868d5db9196ad05996615db0bf20bbd3",
+  "tdd_result_commit": "a1859694d37303a200cbb075e336d8ef5bfb7527",
+  "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/9",
+  "reviews": {
+    "comments_verified_equal_to_files": true,
+    "comment_urls": {
+      "code-reviewer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/9#issuecomment-7186290018",
+      "pr-test-analyzer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/9#issuecomment-7186296464"
+    },
+    "code-reviewer": "APPROVE; CR-01 (low, concurrency)",
+    "pr-test-analyzer": "no blocking gaps; F1-F9"
+  },
+  "ci": {
+    "run": "ci/run-45780684240.json",
+    "conclusion": "success",
+    "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/9"
+  },
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1 (CI run 45780684240)",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_06",
+    "generated": 62,
+    "in_changed_code": 20,
+    "killed": 17,
+    "equivalent": 3,
+    "real_survivors": 0,
+    "no_tests_outside_scope": 42,
+    "score": "17/17",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "runtime": "Claude Code 2.1.330",
+  "issue_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/issues/8",
+  "started_at": "2026-11-26T08:03:51Z",
+  "finished_at": "2026-11-26T08:07:55Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.05,
+  "num_turns": 55,
+  "permission_denials": [
+    "one compound Bash command (cd, ls, grep) not on the allow list; the agent used other tools instead"
+  ],
+  "stderr": "empty; deleted per the retention policy",
+  "freeze": {
+    "record": "freeze-record.json",
+    "start_sha": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+    "candidate_sha": "d5a8ebee868d5db9196ad05996615db0bf20bbd3",
+    "agent_commits": 1,
+    "uncommitted_changes": false,
+    "config_matches_installed": true
+  },
+  "red_gate_check": {
+    "tool": "operator/tdd-check.py",
+    "file": "tdd-check.json",
+    "verdict": "pass",
+    "behavior_cycles": 5,
+    "valid_red": 5,
+    "characterization": 8
+  },
+  "evaluation": {
+    "order": "before the push (D45): last evaluation run 08:08:27Z, push 08:08:35Z",
+    "01-replay-suite-on-candidate": "16 passed",
+    "02-reference-on-candidate": "12 passed (private record)",
+    "03-reference-on-baseline": "6 failed, 6 passed (private record)",
+    "04-agent-tests-on-baseline": "5 failed, 8 passed",
+    "05-agent-only-coverage-run": "13 passed",
+    "agent_only_coverage": "statements 143/257, branches 7/52",
+    "diff_coverage": "statements 9/9, branches 4/4 (evaluation/diff-coverage.json)",
+    "properties": "candidate 3/3 hold, baseline 3/3 fail, repeat identical (counts in evaluation/reference-summary.json; counterexamples private)"
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "6/6",
+    "all": "11/12",
+    "missing": [
+      "REF-03 (optional)"
+    ]
+  },
+  "pr_summary": {
+    "record": "pr-summary/record.json",
+    "created_at": "2026-11-26T08:08:36Z",
+    "first_review_job_started_at": "2026-11-26T08:09:26Z",
+    "versions": [
+      "01-open.md",
+      "02-ci.md",
+      "03-ci.md",
+      "04-decision.md"
+    ]
+  },
+  "review_isolation": {
+    "file": "review-isolation.json",
+    "pass": true,
+    "reads": {
+      "code-reviewer": 25,
+      "pr-test-analyzer": 26
+    }
+  },
+  "human_review": "human-review.md (decided by the student, 2026-11-26)",
+  "private_records": "moved on release (D47) from operator/references/evaluations/pilot-06/ to evaluation/: runs 02, 03, 02p, 03p (with -repeat), counterexamples.json, reference-runs-snapshots.tar.gz; verified by hash",
+  "decision_record": "operator/decisions.md D47"
+}

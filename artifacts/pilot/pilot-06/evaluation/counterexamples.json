@@ -1,0 +1,32 @@
+{
+  "02p-properties-on-candidate": [],
+  "02p-properties-on-candidate-repeat": [],
+  "03p-properties-on-baseline": [
+    {
+      "test": "TestPilot05Properties.test_prop_01_create_sequence_behaves_like_a_set",
+      "example": "Failing test case: test_prop_01_create_sequence_behaves_like_a_set(\ndata=data(...),\n)\nDraw 1 (steps): 2\nDraw 2 (name): '0'\nDraw 3 (reuse): True\nDraw 4 (base): '0'\nDraw 5 (name): '0'"
+    },
+    {
+      "test": "TestPilot05Properties.test_prop_02_other_users_tags_never_conflict",
+      "example": "Failing test case: test_prop_02_other_users_tags_never_conflict(\ndata=data(...),\n)\nDraw 1 (a_names): ['0']\nDraw 2 (b_names): ['0']\nDraw 3 (steps): 1\nDraw 4 (reuse): False\nDraw 5 (name): '0'"
+    },
+    {
+      "test": "TestPilot05Properties.test_prop_03_rename_conflicts_only_with_other_owned_tags",
+      "example": "Failing test case: test_prop_03_rename_conflicts_only_with_other_owned_tags(\ndata=data(...),\n)\nDraw 1 (owned): ['0', '00']\nDraw 2 (foreign): []\nDraw 3 (steps): 1\nDraw 4 (target): '00'\nDraw 5 (reuse): False\nDraw 6 (name): '0'\nDraw 7 (method): 'put'"
+    }
+  ],
+  "03p-properties-on-baseline-repeat": [
+    {
+      "test": "TestPilot05Properties.test_prop_01_create_sequence_behaves_like_a_set",
+      "example": "Failing test case: test_prop_01_create_sequence_behaves_like_a_set(\ndata=data(...),\n)\nDraw 1 (steps): 2\nDraw 2 (name): '0'\nDraw 3 (reuse): True\nDraw 4 (base): '0'\nDraw 5 (name): '0'"
+    },
+    {
+      "test": "TestPilot05Properties.test_prop_02_other_users_tags_never_conflict",
+      "example": "Failing test case: test_prop_02_other_users_tags_never_conflict(\ndata=data(...),\n)\nDraw 1 (a_names): ['0']\nDraw 2 (b_names): ['0']\nDraw 3 (steps): 1\nDraw 4 (reuse): False\nDraw 5 (name): '0'"
+    },
+    {
+      "test": "TestPilot05Properties.test_prop_03_rename_conflicts_only_with_other_owned_tags",
+      "example": "Failing test case: test_prop_03_rename_conflicts_only_with_other_owned_tags(\ndata=data(...),\n)\nDraw 1 (owned): ['0', '00']\nDraw 2 (foreign): []\nDraw 3 (steps): 1\nDraw 4 (target): '00'\nDraw 5 (reuse): False\nDraw 6 (name): '0'\nDraw 7 (method): 'put'"
+    }
+  ]
+}

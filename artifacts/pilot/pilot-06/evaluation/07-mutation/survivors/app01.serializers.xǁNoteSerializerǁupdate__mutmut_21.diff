@@ -1,0 +1,10 @@
+# app01.serializers.xǁNoteSerializerǁupdate__mutmut_21: no tests
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -7,5 +7,5 @@
+         instance.note_tags.all().delete()
+         for name in tag_names:
+             tag, _ = Tag.objects.get_or_create(user=instance.user, name=name)
+-            NoteTag.objects.create(note=instance, tag=tag)
++            NoteTag.objects.create(tag=tag)
+     return instance
