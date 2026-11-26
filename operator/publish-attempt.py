@@ -7,7 +7,10 @@ Usage: publish-attempt.py SLICE_ID ATTEMPT_ID ATTEMPT_DIR SPECIFICATION
            operator/specifications/slice-01.md --issue 2
 
 Requires ATTEMPT_DIR/tdd-check.json from operator/tdd-check.py with a passing RED gate, and the
-workspace on a slice-* branch whose HEAD is the checked candidate. It then:
+workspace on a slice-* branch whose HEAD is the checked candidate. For an attempt whose manifest says
+"workflow": "formal-d45", it also requires the local hidden-reference evaluation to exist
+(ATTEMPT_DIR/evaluation/reference-summary.json, decision D45); its pass/fail result is never read, so a
+failing hidden result cannot stop or change the push. It then:
   1. writes review-input/SLICE/ATTEMPT/ (specification.md, tdd-check.json, mutation.json) and
      commits only that folder: the TDD-result commit;
   2. pushes the branch to origin and opens the PR on the first attempt; later attempts update it;
@@ -55,6 +58,10 @@ def main():
     check = json.loads((att / "tdd-check.json").read_text())
     if check["verdict"]["red_gate"] != "pass":
         sys.exit("RED gate failed: the run stops before the push (D25)")
+    manifest_path = att / "run-manifest.json"
+    workflow = json.loads(manifest_path.read_text()).get("workflow") if manifest_path.exists() else None
+    if workflow == "formal-d45" and not (att / "evaluation" / "reference-summary.json").exists():
+        sys.exit("D45: run the local hidden-reference evaluation (evaluate-attempt.sh) before the push")
     cand = check["candidate_sha"]
     if not cand:
         sys.exit("tdd-check.json has no candidate_sha (run tdd-check.py with --candidate)")

@@ -25,6 +25,10 @@ Each test row carries short excerpts of its RED and GREEN output (failing line, 
 pytest summary) so that reviewers can judge whether a RED failed for the right reason (decision D36).
 The other recorded runs (regression, refactor, verification) are listed with their exit codes and
 excerpts, so every record the counts include is visible (pilot-04 finding F5, decided 2026-11-23).
+Every RED, GREEN, and other record carries its start and finish time from command.json, and a
+"timeline" block names the last RED run and the first record that saw changed implementation files,
+so reviewers can check the RED-before-implementation order from the packet itself (pilot-06 finding
+F6, decision D48).
 
 The RED gate passes when every check passes. Writes the result as JSON (default
 ATTEMPT_DIR/tdd-check.json) and prints the verdict.
@@ -83,7 +87,7 @@ def load_records(records_dir):
         log = cmd.parent / "output.log"
         log_ok = log.exists() and hashlib.sha256(log.read_bytes()).hexdigest() == c.get("output_sha256")
         records.append({"name": cmd.parent.name, "kind": record_kind(cmd.parent.name),
-                        "started_at": c["started_at"], "exit_code": c["exit_code"],
+                        "started_at": c["started_at"], "finished_at": c.get("finished_at"), "exit_code": c["exit_code"],
                         "argv": c["argv"], "before": c.get("before", {}), "after": c.get("after", {}),
                         "log_ok": log_ok, "excerpt": excerpt(log)})
     return sorted(records, key=lambda r: r["started_at"])
@@ -145,6 +149,8 @@ def main():
 
     first_impl = next((r for r in records if impl_changed(r["before"])), None)
     last_red = max((r["started_at"] for r in reds), default=None)
+    last_red_rec = max(reds, key=lambda r: r["started_at"], default=None)
+    greens_sorted = sorted(greens, key=lambda r: r["started_at"])
     red_before_impl = first_impl is None or last_red is None or last_red < first_impl["started_at"]
     if not red_before_impl:
         failures.append(f"a RED run started after implementation changed (first change seen at {first_impl['name']})")
@@ -168,6 +174,8 @@ def main():
         red = by_name.get(t["red_record"] or "")
         green = by_name.get(t["green_record"] or "")
         row = dict(t, red_exit=red["exit_code"] if red else None, green_exit=green["exit_code"] if green else None,
+                   red_started_at=red["started_at"] if red else None, red_finished_at=red["finished_at"] if red else None,
+                   green_started_at=green["started_at"] if green else None, green_finished_at=green["finished_at"] if green else None,
                    red_excerpt=red["excerpt"] if red else None, green_excerpt=green["excerpt"] if green else None)
         cls = t["red_classification"]
         if red is None:
@@ -235,9 +243,16 @@ def main():
             "candidate_matches_last_record": candidate_check,
             "output_logs_match_recorded_hashes": not bad_logs,
         },
+        "timeline": {  # D48: the RED-before-implementation order, checkable from the packet
+            "last_red": {"name": last_red_rec["name"], "started_at": last_red_rec["started_at"],
+                         "finished_at": last_red_rec["finished_at"]} if last_red_rec else None,
+            "first_record_with_changed_implementation": {"name": first_impl["name"], "started_at": first_impl["started_at"],
+                                                         "files": impl_changed(first_impl["before"])} if first_impl else None,
+            "first_green": {"name": greens_sorted[0]["name"], "started_at": greens_sorted[0]["started_at"]} if greens_sorted else None,
+        },
         "tests": rows,
         "other_records": [{"name": r["name"], "kind": r["kind"], "exit_code": r["exit_code"], "started_at": r["started_at"],
-                           "excerpt": r["excerpt"]} for r in records if r["kind"] not in ("red", "green")],
+                           "finished_at": r["finished_at"], "excerpt": r["excerpt"]} for r in records if r["kind"] not in ("red", "green")],
         "verdict": {"red_gate": "pass" if not failures else "fail", "failures": failures},
     }
     out = a.output or (a.attempt_dir / "tdd-check.json")
