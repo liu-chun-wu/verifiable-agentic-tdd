@@ -132,6 +132,7 @@ Agents cannot read this directory: the operator settings deny reads of the whole
 | `references/` | Unreleased hidden references and the records of evaluation runs that execute them (`evaluations/<attempt>/`); git-ignored. Empty after the pilot release |
 | `released-references/pilot-01/` | PILOT-01 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D20), with `RELEASE.md` |
 | `released-references/pilot-03/` | PILOT-03 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D26), with `RELEASE.md` |
+| `released-references/pilot-05/` | PILOT-05 property reference (Hypothesis properties PROP-01 to PROP-03 for specification PILOT-03), used by pilot-05 and pilot-06, released unchanged on 2026-11-26 (D47), with `RELEASE.md` |
 | `agent-input/` | Agent-facing command sheets per attempt (`pilot-01/` to `pilot-04/`), copied into the workspace before each attempt |
 | `prompts/` | Exact prompts given to implementation, review, and canary sessions |
 | `claude-impl-settings.json` | Claude Code settings for implementation sessions: read-deny rules, sandbox, allowed and denied commands |
@@ -139,13 +140,18 @@ Agents cannot read this directory: the operator settings deny reads of the whole
 | `claude-canary-settings.json` | Settings for the isolation canary check |
 | `freeze-attempt.py` | Freezes an attempt: copies and verifies agent records, indexes and slims snapshots, archives the candidate, checks configuration integrity; `--start` for formal attempts records the start and candidate SHAs |
 | `index-snapshots.py` | Builds `CHANGES.md`, `EDITS.md`, `changes/`, and `file-versions/` for an attempt; with `--slim`, removes the full snapshot archive after a verified rebuild |
-| `evaluate-attempt.sh` | Runs the candidate suite, hidden reference on candidate and baseline (recorded privately), agent tests on baseline, and agent-only coverage; slims its snapshots |
-| `mutation-attempt.sh` | Bounded mutmut analysis of one module, killed by the agent tests only |
+| `evaluate-attempt.sh` | Runs the candidate suite, hidden reference on candidate and baseline (recorded privately), agent tests on baseline, agent-only coverage, and diff coverage; with `--properties`, also the reference's Hypothesis properties twice on candidate and baseline in the evaluator environment, writing counterexamples privately and counts to `reference-summary.json` (D41, D43); slims its snapshots |
+| `evaluator-requirements.lock.txt` | Package lock of the evaluator environment `~/ngtdd-workspace/evaluator/.venv`: the agent lock plus Hypothesis; used only for hidden-reference property runs (D41, D43) |
+| `diff-coverage.py` | Diff coverage of an attempt's production changes by the agent-only suite; writes `evaluation/diff-coverage.json` (D41, guide G1b) |
+| `run-pipeline.py` | Post-launch pipeline of one formal attempt in the D45 order: freeze, TDD-evidence check, local hidden-reference evaluation, push and PR, summary comment, CI wait and artifact download, review isolation check, summary update; resumable (guide F6) |
+| `post-attempt-summary.py` | Posts or edits the attempt-summary comment on the PR (counts only until release) and keeps every version in `pr-summary/` (D45) |
+| `check-review-isolation.py` | Checks each CI review transcript for `Read`-only tools and packet-only reads; writes `review-isolation.json` (D45) |
+| `mutation-attempt.sh` | Bounded mutmut analysis of one module, killed by the agent tests only; options `--add-tests`, `--venv`, and `--out` run the reference mutation check with hidden-reference tests into a private folder (D43, T6) |
 | `tdd-check.py` | TDD-evidence check of a frozen attempt from its command records and commits; writes `tdd-check.json` with the RED-gate verdict (guide F6) |
 | `publish-attempt.py` | Writes `review-input/<slice>/<attempt>/`, makes the TDD-result commit, pushes, and opens or updates the PR (guide F6) |
 | `build-review-packet.sh` | Builds a review workspace and hashed packet from frozen evidence (pilot procedure; formal slices review in CI, D32) |
 | `demo-replay.sh` | Deterministic replay of a frozen attempt (GREEN, then RED with the change reverted); needs no AI service |
-| `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, hidden answer, requirement, coverage, and mutation panels, and the decision, live or as a replay. Pilot attempts use the local-flow layout; formal attempts use the D33 layout with a GitHub PR and CI panel read through `gh api` (`--offline` turns that off) (D38). Writes nothing |
+| `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, hidden answer, requirement, coverage, and mutation panels, and the decision, live or as a replay. The hidden-answer panel shows example and property results separately, and the coverage panel shows diff coverage of the attempt's changes when present (D41, D43). Attempts with `"workflow": "formal-d45"` use the D45 stage order and show the attempt-summary comment and the review isolation result (D45). Pilot attempts use the local-flow layout; formal attempts use the D33 layout with a GitHub PR and CI panel read through `gh api` (`--offline` turns that off) (D38). Writes nothing |
 | `build-docs.py` | Builds `doc/html/index.html` from `README.md`, `Structure.md`, and `doc/progress-report/progress-report.md` with pandoc; renders Mermaid diagrams to inline SVG with headless Chrome and re-renders only diagrams whose normalized source changed (`--rerender` forces all) |
 
 ## `artifacts/`
@@ -162,6 +168,8 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `pilot/pilot-02/` | Second pilot attempt on the same specification (TDD skill revision 2, decision D16) |
 | `pilot/pilot-03/` | Third pilot attempt, specification PILOT-03 (duplicate tag names on `/api/tags/`): live test of the workflow dashboard (D21, D24); reviewed, reference released (D26) |
 | `pilot/pilot-04/` | Fourth pilot attempt, specification PILOT-03 reused: end-to-end run of the formal workflow (D30–D38) with PR #5 and CI in `NoteGenius-refactored`; accepted as its verification, PR closed without merging (D39, D40) |
+| `pilot/pilot-05/` | Fifth pilot attempt, specification PILOT-03 reused: formal workflow with the D41 additions (Hypothesis properties in the hidden reference, diff coverage, reference mutation check) and PR #7; accepted, PR closed without merging (D43, D44); the D45 summary tools were tried on its PR |
+| `pilot/pilot-06/` | Sixth pilot attempt, specification PILOT-03 reused: the formal workflow in the D45 order run by `operator/run-pipeline.py` (evaluation before the push, attempt-summary comment, review isolation check) with PR #9; accepted as verification of D45, PR closed without merging (D46, D47) |
 
 ### Files in each pilot folder
 
@@ -180,9 +188,11 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `installed-config.tar.gz` (pilot-01), `installed-config.sha256` (pilot-02) | Configuration that shaped the run |
 | `freeze-record.json` (pilot-02) | Output of `operator/freeze-attempt.py` |
 | `human-review.md` (pilot-01, pilot-04) | Human dispositions of review findings (pilot-01 deferred, D17; pilot-04 decided, D40) |
-| `tdd-check.json` (pilot-04) | Output of `operator/tdd-check.py`: RED-gate verdict with RED and GREEN excerpts (D36) |
+| `tdd-check.json` (pilot-04 on) | Output of `operator/tdd-check.py`: RED-gate verdict with RED and GREEN excerpts (D36); from S1 on also record times and a `timeline` block (D48) |
 | `publish-record.json` (pilot-04) | Output of `operator/publish-attempt.py`: branch, TDD-result commit, PR URL, mutation target |
 | `ci/` (pilot-04) | Downloaded CI results: the run record (`run-<id>.json`) and `tests/` (JUnit, coverage JSON and summaries) |
+| `review-isolation.json` (pilot-05 on) | Output of `operator/check-review-isolation.py`: reviewers used only `Read` on packet files (D45) |
+| `pr-summary/` (pilot-05 on) | Every posted version of the attempt-summary comment (`NN-<stage>.md`) and `record.json` with the comment ID and times (D45) |
 | `evaluation-run1-invalid/` (pilot-04) | First local evaluation, invalid because `evaluate-attempt.sh` removed the committed agent tests from the baseline tree; preserved as evidence (`run-manifest.json`, `human-review.md`) |
 
 ### `evaluation/` in each pilot folder
@@ -192,7 +202,12 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `01`–`04` | Operator replay of the candidate suite, hidden reference on candidate and baseline, agent tests on baseline. In the pilots all four are here because the pilot reference is released; from S1 on, `02` and `03` are recorded privately |
 | `05-*`, `agent-only-coverage.json` | Agent-only coverage run and reports for the fixed module scope |
 | `file-versions/` | The only file versions in the evaluation snapshots that differ from the frozen candidate (for the pilots: the released reference tests, the original `serializers.py`, an empty `__init__.py`) |
-| `reference-summary.json` (future attempts) | Pass/fail counts of the private hidden-reference runs |
+| `reference-summary.json` (pilot-04 on) | Pass/fail counts of the private hidden-reference runs; from pilot-05 on also a `properties` section with counts only (D41) |
+| `diff-coverage.json` (pilot-05 on) | Diff coverage of the attempt's production changes by the agent-only suite (D41) |
+| `07-mutation/` | Downloaded CI mutation results with the operator's survivor triage (`triage.md`) |
+| `02p-*`, `03p-*`, `counterexamples.json` (pilot-05, pilot-06) | Property runs on candidate and baseline with their repeat runs, and the shrunk counterexamples; private until the reference release (D41, D47) |
+| `08-mutation-examples/`, `08-mutation-properties/` (pilot-05) | Reference mutation check: the same module killed by the hidden examples and by the properties (D43, T6) |
+| `reference-runs-snapshots.tar.gz` | Packed snapshots of the hidden-reference runs, moved here on release |
 | `06-wrong-fix-mutant.md` (pilot-02) | Hand-built wrong-fix mutant check for both pilots |
 | `07-mutation/` | mutmut configuration, console log, results, survivor diffs, and `triage.md` |
 | `07-mutation-attempt1-invalid/` (pilot-02) | First mutmut run, invalid because `manage.py` was not copied; preserved as evidence |

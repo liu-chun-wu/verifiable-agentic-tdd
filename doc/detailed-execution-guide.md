@@ -1,6 +1,6 @@
 # Detailed Execution Guide
 
-Specification-Driven Agentic TDD for NoteGenius  
+Verifiable Agentic TDD: A Case Study on NoteGenius  
 Prepared: November 17, 2026  
 Internal completion: December 22, 2026  
 Course deadline: December 29, 2026
@@ -534,6 +534,15 @@ For a 200-character title contract, consider absent, null, empty, whitespace-onl
 
 For ownership, create feasible decision-table rows across session state, resource existence, caller ownership, requested ownership input, and operation. Avoid counting impossible combinations, such as ownership of a nonexistent object. Record exclusions explicitly.
 
+**Property-based tests (D41).** A reference may add Hypothesis properties next to its example tests. S1 uses example tests only; the first slice with properties is chosen when its reference is written, and S2 (ownership) is the candidate. Apply these rules:
+
+- Derive every property from a rule in the approved public specification, and give it a reference ID like an example row. Candidates: "for any two users and any notes, user B cannot list, read, edit, or delete user A's notes" (S2); "titles of length 1 to 200 are accepted and longer titles are rejected" (a title slice).
+- Make runs reproducible: `@settings(derandomize=True, max_examples=N, deadline=None)` with `N` between 50 and 100 for database-backed tests, so every rerun draws the same inputs.
+- Install Hypothesis only in the evaluator environment that runs the reference. The agent's locked environment (`requirements-test.lock.txt`) and its configuration hash stay unchanged.
+- Freeze the properties with the rest of the reference before launch.
+
+A property counterexample in behavior the specification leaves undefined, such as an emoji or whitespace-only title the specification never mentions, is a specification gap; record it in the human review under that category and keep it out of the agent-fault count.
+
 Hash the public specification and private reference separately. Store the reference hash with the run manifest; keep reference contents outside the implementation environment. Oracle review is a human task even if a separate tool helps draft cases.
 
 **Exit condition:** slice scope, public behavior, private reference, oracles, and authorization are frozen and identified.
@@ -673,7 +682,7 @@ Allowed RED classifications: `valid-behavioral-failure`, `already-green`, `inval
 3. Record a manifest with the attempt ID and scope. Set an evidence path outside the backend working directory: `$AGENT_EVIDENCE/<slice>/<attempt>/` for formal slices (for example `slice-01/attempt-01`) and `$AGENT_EVIDENCE/<pilot-id>/` for pilots.
 4. Copy the approved specification and the agent-facing command sheet into `$NOTEGENIUS_DIR/.agent-input/` (add it to `.git/info/exclude`). Confirm that the installed `.claude/` and `tools/` hashes match the manifest and that the C3 checks still pass.
 5. Prepare the implementation prompt from the F2 template as `$PROJECT_ROOT/operator/prompts/<slice>-<attempt>.txt`. The student writes it for formal slices; for setup and pilots, the operator assistant drafts it and shows it to the student with the command sheet, and the student approves both before launch (D15). Record the authorship and approval in `operator/decisions.md`.
-6. Launch with the C2 non-interactive command, writing the transcript to `$EVIDENCE_ROOT/<slice>/<attempt>/transcript.jsonl`. From the launch to the human decision, the operator runs F5 and F6, CI runs the tests, coverage, mutation testing, and both reviews (H, I, K), and the operator runs the local hidden-reference evaluation (G), without further approval gates. The run stops early only on a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check (D25). The attempt limit is 90 minutes (D28).
+6. Launch with the C2 non-interactive command, writing the transcript to `$EVIDENCE_ROOT/<slice>/<attempt>/transcript.jsonl`. From the launch to the human decision, the operator runs F5, the TDD-evidence check, the local hidden-reference evaluation (G), and the rest of F6 with the attempt-summary comment, and CI runs the tests, coverage, mutation testing, and both reviews (H, I, K), without further approval gates (D45). The run stops early only on a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check (D25). The attempt limit is 90 minutes (D28).
 
 ### F2. Implementation prompt template
 
@@ -781,28 +790,45 @@ Before revealing feedback:
 
 **Exit condition:** the first-pass candidate is stable and reproducible. Human feedback cannot replace its initial results.
 
-### F6. Check TDD evidence, push, and open the PR
+### F6. Check TDD evidence, evaluate locally, push, and open the PR
 
-Run right after F5, without an approval gate (D25, D30, D33):
+Run right after F5, without an approval gate (D25, D30, D33, D45). The order is: step 1, then the local hidden-reference evaluation (Procedure G1 and G1b with `operator/evaluate-attempt.sh`), then steps 2 to 4. A failing hidden-reference result never stops or changes the push; only a failed RED-gate verdict stops the run.
 
-1. Run the TDD-evidence check (G3 rules) on `$ATTEMPT_DIR`. It reads only the agent's command records, snapshots, and commits; it never reads the hidden reference. It writes `tdd-check.json` with the slice and attempt IDs, `start_sha`, `candidate_sha`, every test's classification (behavior development, characterization, post-implementation), its RED classification and record, short excerpts of its RED and GREEN output (failing line, assertion lines, pytest summary; D36), the GREEN and regression status, a check that every `output.log` matches its recorded hash, and a verdict on the RED gate. Keep a copy in `$ATTEMPT_DIR/`. A failed RED-gate verdict stops the run before the push.
+1. Run the TDD-evidence check (G3 rules) on `$ATTEMPT_DIR`. It reads only the agent's command records, snapshots, and commits; it never reads the hidden reference. It writes `tdd-check.json` with the slice and attempt IDs, `start_sha`, `candidate_sha`, every test's classification (behavior development, characterization, post-implementation), its RED classification and record, short excerpts of its RED and GREEN output (failing line, assertion lines, pytest summary; D36), the GREEN and regression status, a check that every `output.log` matches its recorded hash, and a verdict on the RED gate. Every record also carries its start and finish time, and a `timeline` block names the last RED run, the first record that saw changed implementation files, and the first GREEN run, so reviewers can check the order themselves (D48). Keep a copy in `$ATTEMPT_DIR/`. A failed RED-gate verdict stops the run before the push.
 2. In the workspace, on the slice branch at the frozen candidate, create `review-input/<slice>/<attempt>/` containing `specification.md` (the approved public specification), `tdd-check.json`, and `mutation.json` (`{"target": "app01/<module>.py", "tests": "app01/tests/agent/<slice>/"}`, naming the module the attempt changed, D34). Commit only that folder as the operator, for example `evidence(slice-01): attempt-01 TDD-evidence result`. Record the commit SHA as `tdd_result_commit`.
 3. Push the branch with the student's credentials. On the first attempt, open the PR against `main` with `gh pr create`, linking the slice Issue; later attempts update the same PR by pushing. Record the push output and `pull_request_url` in the attempt folder.
+4. Post the attempt-summary comment on the PR as soon as it opens (D45): attempt ID, candidate and TDD-result SHAs, the RED-gate verdict, hidden-reference example and property counts on the candidate and the original code, and diff coverage. Until the slice's reference is released it holds counts only: no reference row descriptions, gap details, or counterexamples. It is always a comment, never the PR description, which the reviewers' `Read` tool can reach through the CI event file, and never a committed file. After CI, check each review transcript (tools `Read` only; every read path inside the packet) and update the same comment with the CI test, coverage, and mutation results, the review verdicts, and the requirement mapping (G2), which the operator completes while CI runs. After the human decision (I2), add the decision. Keep each posted version of the comment in the attempt folder.
 
 Tools:
 
 ```bash
 python3 operator/tdd-check.py "$ATTEMPT_DIR" --start <start SHA> --candidate <candidate SHA> \
   --slice slice-01 --attempt attempt-01          # step 1; exits 1 when the RED gate fails
+operator/evaluate-attempt.sh "$ATTEMPT_DIR" app01/tests/agent/slice_01 \
+  operator/references/slice-01/<example file> [--properties <property file>]   # G1, G1b (D45: before the push)
 python3 operator/publish-attempt.py slice-01 attempt-01 "$ATTEMPT_DIR" \
   operator/specifications/slice-01.md --issue <N>  # steps 2 and 3
+python3 operator/post-attempt-summary.py "$ATTEMPT_DIR" --stage open   # step 4
 ```
+
+`operator/run-pipeline.py` runs F5 and all of F6 in this order with one command, from the freeze to the updated summary comment, and resumes after an interruption by skipping each step whose output exists (D45):
+
+```bash
+python3 operator/run-pipeline.py "$ATTEMPT_DIR" --evidence-id slice-01/attempt-01 \
+  --slice slice-01 --attempt attempt-01 --start <start SHA> \
+  --spec operator/specifications/slice-01.md --reference operator/references/slice-01/<example file> \
+  [--properties <property file>] --agent-tests app01/tests/agent/slice_01 --issue <N>
+python3 operator/run-pipeline.py "$ATTEMPT_DIR" --update-summary ci     # after G2 and the mutation triage
+python3 operator/run-pipeline.py "$ATTEMPT_DIR" --update-summary decision --decision "<text>"   # after I2
+```
+
+After CI it downloads the `tests`, `mutation`, and review artifacts, checks that each review comment equals its file, and runs `operator/check-review-isolation.py`, which writes `review-isolation.json`. `publish-attempt.py` refuses to push an attempt whose manifest says `"workflow": "formal-d45"` until `evaluation/reference-summary.json` exists; it never reads the hidden result. Verified on 2026-11-26 with a scratch rehearsal (`--no-push`; a hidden reference that fails on purpose still reached the TDD-result commit) and on pilot-05's PR #7 (summary posted and edited in place; isolation check passed for both reviewers).
 
 `tdd-check.py` reads only `agent-records/` and the two commits. Validated on the pilots: pilot-02 and pilot-03 pass, and pilot-01 fails because six of its RED runs saw changed implementation files, which matches its recorded history. A rehearsal with implementation before RED also fails. `publish-attempt.py` refuses to run unless the verdict is `pass`, the branch is `slice-*`, and `HEAD` is the checked candidate. It derives the mutation target from the changed implementation module (`--target` when several changed), and its commit may touch only `review-input/<slice>/<attempt>/`.
 
 ## 10. Procedure G: evaluate tests and implementation
 
-**Inputs:** frozen candidate and human reference. **Execution context:** CI for the regression and coverage runs (Procedure K); an evaluator-controlled local clone for everything that uses the hidden reference.
+**Inputs:** frozen candidate and human reference. **Execution context:** CI for the regression and coverage runs (Procedure K); an evaluator-controlled local clone for everything that uses the hidden reference. **Timing:** G1 and G1b run after the TDD-evidence check and before the push (F6, D45); G2 may finish while CI runs.
 
 ### G1. Run regressions and structural coverage
 
@@ -840,6 +866,30 @@ An evaluator can place hidden executable tests under `reference_tests/` in an is
 
 Coverage is supporting evidence (D10); no threshold applies, and CI never fails on coverage. For every frozen candidate, report statement and branch counts for the fixed scope `app01/models.py`, `app01/serializers.py`, `app01/views.py`, and `app01/permissions.py`, separately for the full suite (CI artifact `coverage.json`) and the agent-only suite (local, G1). Compute the two metrics from the JSON counts as above, and give counts with every percentage.
 
+### G1b. Report diff coverage of the attempt's changes
+
+Diff coverage measures whether the agent's own tests execute the production code the attempt changed (D41). `operator/evaluate-attempt.sh` runs `operator/diff-coverage.py` after the agent-only coverage run; it reads `candidate-tracked.diff` (start commit to frozen candidate) and `evaluation/agent-only-coverage.json`, and writes `evaluation/diff-coverage.json`. To recompute it for a finished attempt:
+
+```bash
+python3 operator/diff-coverage.py "$ATTEMPT_DIR"
+```
+
+Changed lines are the added lines of the diff; test files are excluded, and changed production files outside the coverage scope are listed as unmeasured. A branch counts when its source line is a changed line. Report both metrics with counts:
+
+$DiffStatementCoverage = CoveredChangedStatements / ChangedStatements$
+
+$DiffBranchCoverage = CoveredChangedBranches / ChangedBranches$
+
+Under the RED gate (D16) the expected result is 100%; no threshold applies (D10). Triage every uncovered changed line or branch in `human-review.md` as one of:
+
+| Category | Meaning |
+| --- | --- |
+| Untested code | Code no test drove; a TDD-discipline finding against D16 |
+| Unreachable or defensive code | A guard that valid inputs through the API cannot reach; give the reason |
+| Refactor-only change | Moved or renamed code with unchanged behavior; confirm with the regression suite |
+
+Coverage.py does not measure conditional expressions (`a if c else b`) or short-circuit operands as branches, so an expression on a single changed line can hide an untested path; note such lines during triage. Validation on recorded pilots (D41): pilot-02 statements 4/4 and branches 2/2; pilot-03 10/11 and 5/6; pilot-04 10/11 and 5/6. In pilot-03 and pilot-04 the uncovered line is the same kind of guard, the early return for a request without a session user (`if user_id is None:` in pilot-03, `if not user_id:` in pilot-04).
+
 ### G2. Map tests to the independent reference
 
 Create a row for each frozen reference requirement:
@@ -856,7 +906,7 @@ $TestRequirementCoverage = CoveredReferenceRequirements / ApplicableReferenceReq
 
 $DecisionRuleCoverage = CoveredValidRules / ApplicableValidRules$
 
-Keep mandatory and optional requirement counts separate. Record partition and boundary counts similarly. Run executable hidden tests in the evaluator environment to validate implementation correctness, then label that result separately from mapping the agent's own tests.
+Keep mandatory and optional requirement counts separate. Record partition and boundary counts similarly. Run executable hidden tests in the evaluator environment to validate implementation correctness, then label that result separately from mapping the agent's own tests. When the reference contains properties (D41), report example tests and properties separately, for example "12/12 examples, 3/3 properties," and keep each shrunk counterexample with the private reference-run records.
 
 ### G3. Validate TDD-process evidence
 
@@ -868,7 +918,7 @@ Report characterization cycles separately and disclose suspected missing cycles.
 
 ### G4. Apply acceptance decisions
 
-Use the mandatory reference requirements. A human reviews failed regressions, incorrect behavior, missing requirements, surviving mutants, and process gaps before accepting a slice. Preserve initial evidence even if later revisions resolve every gap.
+Use the mandatory reference requirements. A human reviews failed regressions, incorrect behavior, missing requirements, surviving mutants, uncovered changed lines and branches (G1b), and process gaps before accepting a slice. Preserve initial evidence even if later revisions resolve every gap.
 
 **Exit condition:** evaluation tables contain counts, scope, exclusions, and artifact links; every open issue has a recorded disposition.
 
@@ -917,7 +967,7 @@ Mutmut may restrict mutation generation to called functions; report that limitat
 
 ## 12. Procedure I: independent LLM review and human decision
 
-**Inputs:** the pushed attempt (frozen candidate plus TDD-result commit), the CI test, coverage, and mutation results, and the hidden-reference evaluation from G for the human decision only.
+**Inputs:** the pushed attempt (frozen candidate plus TDD-result commit), the CI test, coverage, and mutation results, and the hidden-reference evaluation from G for the human decision only. The hidden-reference counts also appear in the attempt-summary comment on the PR (F6 step 4, D45); the reviewers cannot read it.
 
 ### I1. LLM review in CI
 
@@ -954,7 +1004,7 @@ Pilots used the local form of this procedure: `operator/build-review-packet.sh` 
 
 ### I2. Human review and decision
 
-The human reviews the PR with the CI results, both review comments, and the local hidden-reference evaluation from G, and comments on the PR. Record `accepted`, `partially accepted`, or `rejected` for each finding, with reasons and links to tests or source evidence. Before the decision, copy every review comment and human comment into the attempt's `human-review.md`, so the evidence does not depend on GitHub. A pilot ends when both reviews are saved (D23); formal slices always require dispositions and a decision.
+The human reviews the PR with the CI results, both review comments, the attempt-summary comment, and the local hidden-reference evaluation from G, and comments on the PR. The human sees the hidden result before reading the reviews, so record Human Additional Findings as made with it visible (D45). Record `accepted`, `partially accepted`, or `rejected` for each finding, with reasons and links to tests or source evidence. Before the decision, copy every review comment and human comment into the attempt's `human-review.md`, so the evidence does not depend on GitHub. A pilot ends when both reviews are saved (D23); formal slices always require dispositions and a decision.
 
 Classify needed changes as implementation feedback or specification revision. A revision receives a new specification/reference version. An authorized follow-up receives `attempt-02` on the same branch and PR, preserving `attempt-01` (D34). Record what feedback became visible to the implementation agent. Evaluate revised results separately.
 
@@ -1235,7 +1285,7 @@ By November 22, two days before the progress report on November 24 (D19):
 3. Prepare excerpts showing specification, test snapshot, RED, minimal implementation, GREEN, and regression results.
 4. Prepare one requirement-mapping example and one concrete integration limitation.
 5. Record the original interaction. Rehearse a short deterministic local test command for class.
-6. Prepare slides, logs, and a recording backup following the [progress-report plan](progress-report/ecc-progress-report-plan.md). The workflow dashboard (`operator/dashboard/server.py`, then `http://127.0.0.1:8765/`) shows every attempt's stage and agent status and replays a frozen attempt such as pilot-02 or pilot-03 without an AI service (D24). For the progress report, run it with `--offline`: the pilot layout shows the hidden answer check, requirement check, coverage, and mutation panels; formal attempts add the GitHub PR and CI panel (D38).
+6. Prepare slides, logs, and a recording backup following the [progress-report plan](progress-report/ecc-progress-report-plan.md). The workflow dashboard (`operator/dashboard/server.py`, then `http://127.0.0.1:8765/`) shows every attempt's stage and agent status and replays a frozen attempt such as pilot-02 or pilot-03 without an AI service (D24). For the progress report, run it with `--offline`: the pilot layout shows the hidden answer check, requirement check, coverage, and mutation panels; formal attempts add the GitHub PR and CI panel (D38). Attempts with `"workflow": "formal-d45"` show the D45 stage order (Hidden answers before Push & PR), the attempt-summary comment in the GitHub panel and the activity list, and the isolation result on each reviewer card.
 7. Record instructor feedback and update future work without rewriting historical evidence.
 
 ### Final report and package

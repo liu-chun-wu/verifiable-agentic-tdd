@@ -1,4 +1,6 @@
-# Software Testing Final Project: Specification-Driven Agentic TDD for NoteGenius
+# Software Testing Final Project: Verifiable Agentic TDD
+
+A case study on NoteGenius.
 
 This project tests whether a coding agent can develop software test-first in a way a human can verify. The agent is Claude Code, guided by selected components of [ECC](https://github.com/affaan-m/ECC), an open-source library of agent skills and agents. The system under test is [NoteGenius](https://github.com/liu-chun-wu/NoteGenius), a Django/DRF note-taking app whose backend ships with no tests.
 
@@ -19,11 +21,12 @@ flowchart TD
     S1["1 · Specify<br/>Human: specification and hidden reference"]
     S2["2 · Agentic TDD<br/>ECC skill: tdd-workflow<br/>RED, GREEN, refactor, local green commits"]
     S3["3 · Verify<br/>ECC skill: verification-loop"]
-    S4["4 · TDD-evidence check<br/>Project check, local; result committed"]
-    S5["5 · Push and PR, CI<br/>Project checks: tests, coverage, mutation"]
-    S6["6 · Review in CI<br/>ECC agents: code-reviewer, pr-test-analyzer<br/>comments on the PR"]
-    S7["7 · Hidden-reference evaluation<br/>Project check, local only"]
-    S8{"8 · Decide<br/>Human"}
+    S4["4 · TDD-evidence check<br/>Project check, local"]
+    S5["5 · Hidden-reference evaluation<br/>Project check, local, before the push<br/>examples, properties, diff coverage"]
+    S6["6 · Push, PR, summary comment<br/>Project pipeline; counts only"]
+    S7["7 · CI<br/>Project checks: tests, coverage, mutation"]
+    S8["8 · Review in CI<br/>ECC agents: code-reviewer, pr-test-analyzer<br/>comments on the PR; summary updated"]
+    S9{"9 · Decide<br/>Human"}
     M1["Merge into main of NoteGenius-refactored<br/>Human"]
 
     S1 --> S2
@@ -33,23 +36,24 @@ flowchart TD
     S5 --> S6
     S6 --> S7
     S7 --> S8
-    S8 -->|"Accept"| M1
-    S8 -->|"New attempt, same PR"| S2
+    S8 --> S9
+    S9 -->|"Accept"| M1
+    S9 -->|"New attempt, same PR"| S2
 
     classDef human fill:#F3EADF,stroke:#B35F00,color:#14213D
     classDef ecc fill:#E3F1E4,stroke:#2E7D32,color:#14213D
     classDef project fill:#E7EEFA,stroke:#1F5FBF,color:#14213D
-    class S1,S8,M1 human
-    class S2,S3,S6 ecc
-    class S4,S5,S7 project
+    class S1,S9,M1 human
+    class S2,S3,S8 ecc
+    class S4,S5,S6,S7 project
 ```
 
 | Role | Responsibility |
 | --- | --- |
 | Human (student) | Writes specifications and hidden references, approves prompts, decides every iteration, merges |
 | Implementation agent | Writes tests and code under the TDD skill; every test run is recorded with source snapshots |
-| ECC review agents | Advisory review in CI, posted as PR comments, without hidden-reference results; they cannot trigger new work |
-| Project-specific checks | Hidden-reference tests, requirement mapping, coverage, mutation analysis, RED-order verification from snapshots |
+| ECC review agents | Advisory review in CI, posted as PR comments, without hidden-reference results (the attempt-summary comment is outside their packet, D45); they cannot trigger new work |
+| Project-specific checks | Hidden-reference tests (from a later slice also Hypothesis properties, D41), requirement mapping, coverage and diff coverage, mutation analysis, RED-order verification from snapshots |
 
 **Key rule (decision D16):** no implementation change without an observed failing test. A test that passes before implementation stops its cycle: the behavior already exists, or the test needs revision.
 
@@ -63,6 +67,7 @@ Deliverables by December 22, 2026 (course deadline December 29):
 | Every mandatory requirement has a traceable test with a checked oracle | Requirement-to-test maps with explicit denominators |
 | Relevant regressions pass | Recorded regression runs |
 | Statement and branch coverage for the selected modules | Coverage reports with a fixed module scope |
+| Diff coverage: the agent's tests execute every production line and branch the attempt changed | `diff-coverage.json` per attempt with triage of uncovered lines (D41) |
 | A mutation analysis with survivor triage for every slice, on the module it changes | mutmut results from CI and triage records |
 | TDD claims backed by raw evidence | Recorder output and source snapshots for every RED and GREEN |
 | GitHub Issues and PRs, final report with a Test Strategy Document, presentation and demo | Repository, `doc/`, slides |

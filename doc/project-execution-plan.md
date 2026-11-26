@@ -55,6 +55,7 @@ These are candidates, not claims of existing defects. Confirm NoteGenius's frame
 - Each required behavior has a traceable test with a checked oracle; explain every remaining gap or explicit scope decision.
 - Relevant regressions pass, and every baseline failure has a recorded disposition.
 - Statement and branch coverage are reported for the selected modules using a consistent measurement scope.
+- Every formal slice reports diff coverage of the attempt's production changes by the agent-only suite, with each uncovered changed line or branch triaged (D41).
 - Every formal slice has a mutation analysis of the module it changes, with survivor triage (D34).
 - TDD process claims are supported by raw execution evidence and source snapshots.
 - GitHub evidence, the final report, and reproducible demo materials are ready by December 22.
@@ -91,7 +92,7 @@ The [official ECC repository](https://github.com/affaan-m/ECC) is the source to 
 
 ### Per-slice procedure
 
-Each formal slice runs in `NoteGenius-refactored` (D07) on one branch with one PR (D34). Every attempt follows the order fixed in D33:
+Each formal slice runs in `NoteGenius-refactored` (D07) on one branch with one PR (D34). Every attempt follows the order fixed in D33 and revised in D45:
 
 1. Create an Issue in `NoteGenius-refactored` defining the risk, scope, and acceptance criteria.
 2. Have the human author or approve the specification and independently prepare the reference requirements and oracles before implementation.
@@ -99,13 +100,14 @@ Each formal slice runs in `NoteGenius-refactored` (D07) on one branch with one P
 4. Give the implementation agent only the approved specification, the command sheet, the implementation prompt, and allowed code/context. Keep hidden references outside its readable workspace; an ignored file is still readable. The student writes the implementation prompt for formal slices; for setup and pilots, the operator assistant drafts it, and the student approves it before launch (D15).
 5. Run an authorized TDD attempt under the RED gate (D16, D22): tests for every requirement first, a recorded RED for each test before any implementation change, then implementation for the requirements with a valid RED. Capture test changes before implementation, the behavior-related RED failures, GREEN output, refactoring, and regression output. The agent commits coherent green states locally and never pushes (D30).
 6. Freeze the attempt before exposing reference gaps or feedback. The frozen candidate is the agent's last commit, identified by its SHA; the run manifest records the start commit and the frozen candidate (D33).
-7. Run the TDD-evidence check locally. Commit its result `tdd-check.json` and the approved specification under `review-input/<slice>/<attempt>/`, push the branch, and open the PR on the first attempt or update it on later ones (D30, D33).
-8. CI runs regression, statement and branch coverage, mutation testing of the changed module, and both LLM reviews, which post one comment each to the PR (D31, D32). Download the CI results and review transcripts into the attempt's evidence folder.
-9. Evaluate the frozen candidate against the hidden reference locally: reference tests, requirement mapping, and decision-rule evaluation. These results never enter CI or the review inputs (D29).
-10. The human reviews the PR, comments on it, and records acceptance, rejection, or partial acceptance of each LLM finding. Copy every review and human comment into the attempt's `human-review.md`.
-11. The human decides: approve and merge the PR into `main` (CI reruns tests, coverage, and mutation on `main`), or explicitly authorize another attempt on the same branch and PR. Preserve initial and revised results separately.
+7. Run the TDD-evidence check locally (D33).
+8. Evaluate the frozen candidate against the hidden reference locally, before the push (D45): reference example tests, properties (D41), agent-only coverage, and diff coverage. These results never enter CI, the review inputs, or the branch (D29). A failing result never stops or changes the push.
+9. Commit the TDD-evidence result `tdd-check.json` and the approved specification under `review-input/<slice>/<attempt>/`, push the branch, and open the PR on the first attempt or update it on later ones (D30, D33). As soon as the PR opens, the operator pipeline posts one attempt-summary comment with the local results; until the reference is released it holds counts only (D45).
+10. CI runs regression, statement and branch coverage, mutation testing of the changed module, and both LLM reviews, which post one comment each to the PR (D31, D32). Download the CI results and review transcripts into the attempt's evidence folder, check that each reviewer used only `Read` on packet files, and update the attempt-summary comment with the CI results, the review verdicts, and the requirement mapping and decision-rule evaluation, which the operator completes while CI runs (D45).
+11. The human reviews the PR, comments on it, and records acceptance, rejection, or partial acceptance of each LLM finding. Copy every review and human comment into the attempt's `human-review.md`.
+12. The human decides: approve and merge the PR into `main` (CI reruns tests, coverage, and mutation on `main`), or explicitly authorize another attempt on the same branch and PR. The attempt-summary comment records the decision. Preserve initial and revised results separately.
 
-Human gates sit before the run (steps 1–4 and the launch authorization in step 5) and after it (the dispositions in step 10 and the decision in step 11). Between the launch and the human decision, steps 5–9 run without further approval: implementation, freeze, TDD-evidence check, push and PR, CI with both LLM reviews, and the local hidden-reference evaluation (D25). The run stops early only on a failure: a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check. The reviewer prompt is fixed in the guide (Procedure I) and needs no per-run approval. Attempt and mutation time limits are set in D28.
+Human gates sit before the run (steps 1–4 and the launch authorization in step 5) and after it (the dispositions in step 11 and the decision in step 12). Between the launch and the human decision, steps 5–10 run without further approval: implementation, freeze, TDD-evidence check, local hidden-reference evaluation, push and PR with the summary comment, and CI with both LLM reviews (D25, D45). The run stops early only on a failure: a session error or timeout, a configuration-hash mismatch, or a failed RED-gate check. The reviewer prompt is fixed in the guide (Procedure I) and needs no per-run approval. Attempt and mutation time limits are set in D28.
 
 If an agent helps prepare hidden references, use a separate context that does not later implement the slice; the human must validate the reference. Mark any exposure of the reference or feedback to the implementation agent and qualify subsequent completeness results accordingly.
 
@@ -120,7 +122,9 @@ Pilots debug the procedure or verify a change to the procedure or its tools (D24
 | Are decisions represented? | Valid condition/action rows mapped to tests; document infeasible rules and exclusions. |
 | Are requirements covered? | Count a requirement only when a test exercises the behavior and asserts its correct observable outcome. Preserve first-pass and post-feedback coverage separately. |
 | Is code exercised? | Report statement and branch counts for a fixed module set; distinguish agent tests from combined agent/reference suites if both are run. |
+| Did the agent's tests drive every changed line? | Report diff coverage: statements and branches the attempt changed, executed by the agent-only suite (D41). Expect 100% under the RED gate; triage each uncovered line or branch as untested code, unreachable or defensive code, or a refactor-only change. |
 | Do tests detect faults? | Run mutation checks against the frozen agent-generated suite. Report killed, survived, invalid, timed-out, and excluded/equivalent mutants with reasons; disclose uncertainty in equivalence classification. |
+| Is the implementation correct beyond the chosen examples? | From the first slice whose reference includes Hypothesis properties (D41; S1 uses example tests only), report example and property results separately and keep each shrunk counterexample. Triage counterexamples in behavior the specification leaves undefined as specification gaps. |
 | Did quality improve? | Compare baseline and final behavior on the same relevant modules and evaluation cases; separate added code from existing-code coverage changes. |
 | Did changes pass automated gates? | Every CI run on the slice branch, with the result for each frozen candidate marked (D34). |
 | What did humans contribute? | Record oracle checks, additional findings, specification changes, revision triggers, and approximate review effort. |
