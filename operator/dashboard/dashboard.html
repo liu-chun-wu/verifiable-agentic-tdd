@@ -152,6 +152,7 @@ td .test { display: block; font-family: var(--mono); font-size: 11px; color: var
 .panel table td.num, .panel table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .panel tr.hl td { background: var(--accent-bg); }
 .panel tr.total td { font-weight: 700; }
+.panel hr.split { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
 .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; }
 .kv .k { color: var(--soft); }
 .kv .v { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
@@ -327,6 +328,12 @@ function buildEvents() {
   if (f) {
     if (f.tdd_check) add(f.tdd_check.t, "checks", "TDD-evidence check: RED gate " + (f.tdd_check.verdict || "?"), f.tdd_check.verdict === "pass" ? "green" : "red", "tddcheck");
     if (f.publish && f.publish.t) add(f.publish.t, "operator", f.publish.url ? "Pushed with the TDD-result commit; PR " + f.publish.url.replace(/.*\/pull\//, "#") : "TDD-result commit created (not pushed)", "human", "publish");
+    // D45: attempt-summary comment versions and the review isolation check.
+    ((f.summary_comment && f.summary_comment.versions) || []).forEach((v, i) => {
+      if (v.t) add(v.t, "operator", (i ? "Summary comment updated" : "Summary comment posted") + " (stage " + v.stage + ")", "human", "summary" + i);
+    });
+    if (f.isolation && f.isolation.t) add(f.isolation.t + 0.001, "checks", "Review isolation check: " + (f.isolation.pass ? "Read only, packet only" : "failed (finding)"),
+      f.isolation.pass ? "green" : "red", "isolation");
     if (f.ci) {
       (f.ci.jobs || []).forEach((j) => {
         if (j.start) add(j.start, "ci", "CI job started: " + j.name, "accent", "job+" + j.name);
@@ -390,7 +397,7 @@ function render() {
       ((rs === "done" || rs === "failed") && r.result ? (r.result.turns != null ? "<span>Turns <b>" + r.result.turns + "</b></span>" : "") + "<span>Cost <b>" + money(r.result.cost_usd) + "</b></span>" : "") +
       (data.live && rs === "running" && r.last ? "<span>Last activity <b>" + ago(c - r.last) + " ago</b></span>" : "") +
       (rs === "done" && report ? "<span><b>" + esc(report.file) + "</b></span>" : "") +
-      (r && r.url ? '<span><a class="ext" href="' + esc(r.url) + '" target="_blank" rel="noopener">CI job ›</a></span>' : "") + "</div>");
+      (r && r.url ? '<span><a class="ext" href="' + esc(r.url) + '" target="_blank" rel="noopener">CI job ›</a></span>' : "") + "</div>" + isolationHtml(name, c));
   });
   $("lanes").innerHTML = html;
 
@@ -443,6 +450,14 @@ function render() {
     " · read-only view; the raw records are the evidence.";
 }
 
+// D45 rule 4: the reviewer used only Read on packet files (review-isolation.json).
+function isolationHtml(name, c) {
+  const iso = data.formal && data.formal.isolation, r = iso && iso.reviewers && iso.reviewers[name];
+  if (!r || !at(iso.t)) return "";
+  return '<div class="sub">' + (r.pass ? '<span class="v-green">Isolation: Read only, packet only ✓</span>'
+    : '<span class="v-red">Isolation check failed' + (r.outside.length ? ": read " + esc(r.outside.join(", ")) : "") + " (finding, D45)</span>") + "</div>";
+}
+
 function laneCard(title, role, state, phase, sub, extra) {
   return '<div class="card lane"><div class="top"><div><div class="title">' + esc(title) + '</div><div class="role">' + esc(role) + '</div></div>' +
     '<span class="badge b-' + state + '">' + state + '</span></div><div class="phase">' + esc(phase) + '</div><div class="sub">' + esc(sub || "") + "</div>" + extra + "</div>";
@@ -486,18 +501,26 @@ function renderPanels() {
   const p = data.panels || {}, formal = data.layout === "formal";
   // Hidden answer check
   const r = p.reference;
-  $("p-reference").innerHTML = !r || later(r.t) ? wait(formal ? "Runs locally after the push; never in CI (D11, D29)." : "Runs after the freeze.")
+  $("p-reference").innerHTML = !r || later(r.t) ? wait(!formal ? "Runs after the freeze." : NG.isD45(data)
+      ? "Runs locally after the TDD check, before the push; never in CI (D11, D29, D45)." : "Runs locally after the push; never in CI (D11, D29).")
     : (() => {
       const row = (label, x, failGood) => x ? '<span class="k">' + label + '</span><span class="v ' + (failGood ? (x.failed ? "v-green" : "v-amber") : (x.failed ? "v-red" : "v-green")) + '">' +
         (failGood ? x.failed + " of " + (x.passed + x.failed) + " fail" : x.passed + " of " + (x.passed + x.failed) + " pass") + "</span>" : "";
-      const ok = r.candidate && !r.candidate.failed;
+      const ok = r.candidate && !r.candidate.failed, pr = r.properties, kind = pr ? "examples" : "tests";
+      // Property rows (D41): "hold" on the agent's code, "fail" on the original code is the expected detection.
+      const prow = (label, x, failGood) => x ? '<span class="k">' + label + '</span><span class="v ' + (failGood ? (x.failed ? "v-green" : "v-amber") : (x.failed ? "v-red" : "v-green")) + '">' +
+        (failGood ? x.failed + " of " + (x.passed + x.failed) + " fail" : x.passed + " of " + (x.passed + x.failed) + " hold") + "</span>" : "";
       return '<div class="lead"><span class="big ' + (ok ? "v-green" : "v-red") + '">' + (r.candidate ? r.candidate.passed + "/" + (r.candidate.passed + r.candidate.failed) : "–") +
-        '</span><span class="cap">hidden reference tests pass on the agent\'s code</span></div><div class="kv">' +
-        row("Hidden reference on the agent's code", r.candidate, false) +
-        row("Hidden reference on the original code", r.original, true) +
-        row("Agent's tests on the original code", r.agent_on_original, true) + "</div>" +
+        '</span><span class="cap">hidden reference ' + kind + ' pass on the agent\'s code</span></div><div class="kv">' +
+        row("Hidden reference " + (pr ? "examples " : "") + "on the agent's code", r.candidate, false) +
+        row("Hidden reference " + (pr ? "examples " : "") + "on the original code", r.original, true) +
+        row("Agent's tests on the original code", r.agent_on_original, true) +
+        (pr ? prow("Properties on the agent's code", pr.candidate, false) + prow("Properties on the original code", pr.original, true) : "") + "</div>" +
         '<div class="note">Failures on the original code show that the tests detect the defect. The hidden tests were written by the human and never shown to the agent' +
-        (formal ? "; only these counts leave the local evaluation." : ".") + "</div>";
+        (formal ? "; only these counts leave the local evaluation." : ".") +
+        (pr ? " Each property is checked on " + (pr.max_examples || "?") + " generated inputs per run with a fixed seed" +
+          (pr.repeat_identical === false ? '; <span class="v-red">the repeat run differed</span>' : pr.repeat_identical ? "; the repeat run was identical" : "") +
+          ". Counterexamples stay in the private records (D41)." : "") + "</div>";
     })();
   // Requirement check
   const q = p.requirements;
@@ -521,7 +544,17 @@ function renderPanels() {
       const rows = names.map((n) => '<tr class="' + (n === target ? "hl" : "") + '"><td>' + esc(n.replace("app01/", "")) + (n === target ? " ★" : "") + "</td>" +
         (a ? cells(find(a, n)) : "") + (f ? cells(find(f, n)) : "") + "</tr>").join("");
       const tot = '<tr class="total"><td>Total</td>' + (a ? cells(a.total) : "") + (f ? cells(f.total) : "") + "</tr>";
-      return "<table><thead>" + head + "</thead><tbody>" + rows + tot + "</tbody></table>" +
+      // Diff coverage (D41): the agent's tests over the production lines the attempt changed; no threshold.
+      const d = cv.diff, full = d && d.covered === d.stmts && d.covered_branches === d.branches;
+      const dpart = !d ? "" : '<div class="lead"><span class="big ' + (full ? "v-green" : "v-amber") + '">' + frac(d.covered, d.stmts) +
+        '</span><span class="cap">changed statements run by the agent\'s tests</span></div><div class="kv"><span class="k">Changed branches</span><span class="v ' +
+        (d.covered_branches === d.branches ? "v-green" : "v-amber") + '">' + (d.branches ? frac(d.covered_branches, d.branches) + " (" + pct(d.covered_branches, d.branches) + ")" : "N/A") + "</span>" +
+        (d.uncovered.length ? '<span class="k">Uncovered</span><span class="v">' + d.uncovered.map((u) => esc(u.path.replace("app01/", "")) +
+          (u.lines.length ? " line" + (u.lines.length > 1 ? "s " : " ") + u.lines.join(", ") : "") +
+          (u.branches.length ? (u.lines.length ? "; " : " ") + "branch" + (u.branches.length > 1 ? "es " : " ") + u.branches.map((b) => b[0] + "→" + (b[1] < 0 ? "exit" : b[1])).join(", ") : "")).join("; ") + "</span>" : "") +
+        (d.unmeasured.length ? '<span class="k">Not measured</span><span class="v">' + esc(d.unmeasured.join(", ")) + "</span>" : "") +
+        '</div><div class="note">Expected 100% under the RED gate; each uncovered changed line is triaged in human-review.md (D41).</div><hr class="split">';
+      return dpart + "<table><thead>" + head + "</thead><tbody>" + rows + tot + "</tbody></table>" +
         '<div class="note">' + (target ? "★ module the attempt changed. " : "") + "Statement and branch counts are reported separately. Supporting evidence with no threshold (D10).</div>";
     })();
   // Mutation
@@ -554,7 +587,8 @@ function renderPanels() {
 
 function ciHtml(c) {
   const f = data.formal || {}, pub = f.publish;
-  if (!pub || !at(pub.t)) return wait("The operator pipeline pushes after the TDD-evidence check and opens the PR (D30).");
+  if (!pub || !at(pub.t)) return wait(NG.isD45(data) ? "The operator pipeline pushes after the TDD-evidence check and the local hidden-reference evaluation, opens the PR, and posts the summary comment (D30, D45)."
+    : "The operator pipeline pushes after the TDD-evidence check and opens the PR (D30).");
   if (!pub.url) return wait("TDD-result commit created; not pushed (rehearsal or --no-push).");
   const pr = f.pr, ci = f.ci;
   const status = (x) => x.status !== "completed" ? '<span class="rc run">' + esc(x.status.replace("_", " ")) + "</span>"
@@ -562,7 +596,14 @@ function ciHtml(c) {
   let html = '<div class="kv"><span class="k">Pull request</span><span class="v"><a class="ext" href="' + esc(pub.url) + '" target="_blank" rel="noopener">' +
     esc(pub.url.replace(/.*\/pull\//, "#")) + "</a>" + (pr ? " · " + (pr.merged ? "merged" : esc(pr.state)) : "") + "</span>" +
     '<span class="k">Branch</span><span class="v">' + esc(pub.branch || "–") + "</span>" +
-    '<span class="k">Candidate · TDD-result commit</span><span class="v">' + esc((pub.candidate || "").slice(0, 8)) + " · " + esc((pub.result_commit || "").slice(0, 8)) + "</span></div>";
+    '<span class="k">Candidate · TDD-result commit</span><span class="v">' + esc((pub.candidate || "").slice(0, 8)) + " · " + esc((pub.result_commit || "").slice(0, 8)) + "</span>";
+  const sc = f.summary_comment;  // D45 attempt-summary comment: link and latest stage
+  if (sc && at(sc.t)) {
+    const seen = (sc.versions || []).filter((v) => at(v.t)), last = seen[seen.length - 1];
+    html += '<span class="k">Summary comment</span><span class="v"><a class="ext" href="' + esc(sc.url) + '" target="_blank" rel="noopener">open ›</a>' +
+      (last ? " · stage " + esc(last.stage) : "") + "</span>";
+  }
+  html += "</div>";
   if (ci && at(ci.start)) {
     html += '<ul class="jobs"><li><b>CI run <a class="ext" href="' + esc(ci.url) + '" target="_blank" rel="noopener">' + ci.id + "</a></b>" + status(ci) + "</li>" +
       (ci.jobs || []).filter((j) => j.start && at(j.start)).map((j) => "<li><span>" + esc(j.name) + "</span>" + (j.end && !at(j.end) ? '<span class="rc run">in progress</span>' : status(j)) + "</li>").join("") + "</ul>";

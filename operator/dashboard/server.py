@@ -344,6 +344,21 @@ def read_coverage(path):
     return {"modules": modules, "total": total}
 
 
+def read_diff_coverage(path):
+    """Diff coverage of the attempt's production changes by the agent-only suite (D41), or None."""
+    data = cached(path, read_json)
+    if not data or "totals" not in data:
+        return None
+    t = data["totals"]
+    return {"stmts": t.get("changed_statements", 0), "covered": t.get("covered_changed_statements", 0),
+            "branches": t.get("changed_branches", 0), "covered_branches": t.get("covered_changed_branches", 0),
+            "uncovered": [{"path": name, "lines": f.get("uncovered_changed_lines") or [],
+                           "branches": f.get("uncovered_changed_branches") or []}
+                          for name, f in sorted((data.get("files") or {}).items())
+                          if f.get("uncovered_changed_lines") or f.get("uncovered_changed_branches")],
+            "unmeasured": data.get("unmeasured_production_files") or []}
+
+
 def read_status_counts(summary_path):
     text = cached(summary_path, read_text) or ""
     counts = {}
@@ -381,6 +396,19 @@ def read_panels(attempt_dir, manifest, checks, formal):
         reference["t"] = file_time(summary_path)
     if not any(reference[k] for k in ("candidate", "original", "agent_on_original")):
         reference = None
+    # Property tests of the hidden reference (D41): counts only; counterexamples stay private (D11).
+    props = (summary or {}).get("properties")
+    if reference is not None and props:
+        runs = props.get("runs") or {}
+        def prop_run(pattern):
+            run = next((v for k, v in runs.items() if re.search(pattern, k)), None)
+            return run and {"passed": run.get("passed", 0), "failed": run.get("failed", 0) + run.get("error", 0) + run.get("errors", 0),
+                            "exit": run.get("exit_code")}
+        reference["properties"] = {"candidate": prop_run(r"properties-on-candidate"),
+                                   "original": prop_run(r"properties-on-(baseline|upstream)"),
+                                   "max_examples": (props.get("settings") or {}).get("max_examples"),
+                                   "repeat_identical": props.get("repeat_identical"),
+                                   "counterexamples": props.get("counterexample_count")}
 
     # Requirement check: the human reference requirements mapped to agent tests (G2).
     requirements = None
@@ -404,6 +432,8 @@ def read_panels(attempt_dir, manifest, checks, formal):
     coverage["t"] = (run and (run["finished"] or run["started"])) or file_time(agent_path)
     if not coverage["agent"] and not coverage["full"]:
         coverage = None
+    else:
+        coverage["diff"] = read_diff_coverage(os.path.join(ev, "diff-coverage.json"))
 
     # Mutation: triaged result from the manifest, raw status counts, and the D37 split when present.
     analysis = manifest.get("mutation_analysis") or {}
@@ -478,7 +508,20 @@ def comment_report(body):
 
 def read_formal(attempt_dir):
     """Formal-attempt state: TDD-evidence check, publish record, GitHub PR and CI."""
-    out = {"tdd_check": None, "publish": None, "pr": None, "ci": None, "comments": {}, "offline": OFFLINE}
+    out = {"tdd_check": None, "publish": None, "pr": None, "ci": None, "comments": {}, "offline": OFFLINE,
+           "summary_comment": None, "isolation": None}
+    # D45: the attempt-summary comment (from the kept versions, so offline replays show it too) and the
+    # isolation check of the review transcripts.
+    rec = cached(os.path.join(attempt_dir, "pr-summary", "record.json"), read_json)
+    if rec and rec.get("versions"):
+        out["summary_comment"] = {"url": rec.get("url"), "t": parse_time(rec.get("created_at")),
+                                  "versions": [{"stage": v.get("stage"), "t": parse_time(v.get("posted_at"))} for v in rec["versions"]]}
+    iso = cached(os.path.join(attempt_dir, "review-isolation.json"), read_json)
+    if iso:
+        iso_path = os.path.join(attempt_dir, "review-isolation.json")
+        out["isolation"] = {"t": file_time(iso_path), "pass": iso.get("pass"),
+                            "reviewers": {n: {"pass": r.get("pass"), "outside": r.get("reads_outside_packet") or [],
+                                              "calls": r.get("tool_calls")} for n, r in (iso.get("reviewers") or {}).items()}}
     check_path = os.path.join(attempt_dir, "tdd-check.json")
     check = cached(check_path, read_json)
     if check:
@@ -520,6 +563,10 @@ def read_formal(attempt_dir):
     comments = gh_api("repos/%s/issues/%s/comments?per_page=100" % (repo, number)) or []
     for c in comments:
         body = c.get("body") or ""
+        if body.startswith("<!-- ngtdd-attempt-summary"):  # D45 summary, never a review comment
+            if out["summary_comment"] is None:
+                out["summary_comment"] = {"url": c.get("html_url"), "t": parse_time(c.get("created_at")), "versions": []}
+            continue
         for reviewer in REVIEWERS:
             if body.startswith("**%s**" % reviewer) and (not sha or sha in body.splitlines()[0]):
                 out["comments"][reviewer] = {"t": parse_time(c.get("created_at")), "url": c.get("html_url"),
@@ -548,7 +595,8 @@ def build_state(key, attempt_dir, records_dir):
     manifest = cached(os.path.join(attempt_dir, "run-manifest.json"), read_json) or {}
     # Formal layout for formal slices and for pilots that run the formal workflow (manifest "workflow": "formal").
     pilot_named = key.startswith("pilot/") or str(manifest.get("attempt_id") or "").startswith("pilot")
-    formal_flow = manifest.get("workflow") == "formal" or os.path.exists(os.path.join(attempt_dir, "publish-record.json"))
+    workflow = str(manifest.get("workflow") or "")
+    formal_flow = workflow.startswith("formal") or os.path.exists(os.path.join(attempt_dir, "publish-record.json"))
     layout = "formal" if (formal_flow or not pilot_named) else "pilot"
     formal = read_formal(attempt_dir) if layout == "formal" else None
     impl = read_session(os.path.join(attempt_dir, "transcript.jsonl"))
@@ -613,6 +661,13 @@ def build_state(key, attempt_dir, records_dir):
             sess["result"] = {"ok": False, "subtype": "ended without a final result (stopped, timed out or crashed)",
                               "turns": None, "cost_usd": None, "duration_s": sess["end"] - sess["start"]}
 
+    # D45 isolation check: shown once both reviews have ended (its file is written after them, so its
+    # modification time would hide it in replays).
+    if formal and formal.get("isolation"):
+        ends = [sess["end"] for sess in reviews.values() if sess and sess.get("end")]
+        if ends:
+            formal["isolation"]["t"] = max(ends)
+
     # Live: the attempt is not frozen yet, or a session (for example a reviewer) is still running.
     running = [n for n, sess in [("implementation", impl)] + list(reviews.items())
                if sess and sess["start"] and not sess["end"]]
@@ -626,11 +681,14 @@ def build_state(key, attempt_dir, records_dir):
     if formal:
         times += [t for t in [(formal["tdd_check"] or {}).get("t"), (formal["publish"] or {}).get("t"),
                               ((formal.get("ci") or {}).get("end")), (formal.get("pr") or {}).get("merged_t")] if t]
+        sc = formal.get("summary_comment") or {}
+        times += [t for t in [sc.get("t")] + [v.get("t") for v in sc.get("versions") or []] if t]  # D45
     times += [t for t in [((panels.get("reference") or {}).get("t")), ((panels.get("requirements") or {}).get("t"))] if t]
 
     return {
         "key": key,
         "layout": layout,
+        "workflow": workflow or None,  # "formal-d45": evaluation before the push, summary comment (D45)
         "latest": max(times) if times else None,
         "attempt": {
             "dir": os.path.relpath(attempt_dir),

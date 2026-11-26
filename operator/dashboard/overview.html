@@ -166,10 +166,15 @@ function row(d) {
     const verdict = REVIEWERS.map((n) => s[n] && s[n].report && s[n].report.verdict).find(Boolean);
     const cost = [impl].concat(REVIEWERS.map((n) => s[n])).reduce((t, x) => t + ((x && x.result && x.result.cost_usd) || 0), 0);
     const parts = [];
-    if (ref) parts.push("Reference <b>" + ref.counts.passed + "/" + (ref.counts.passed + ref.counts.failed) + "</b>");
+    const rc = ref ? ref.counts : (d.panels && d.panels.reference && d.panels.reference.candidate);  // private runs: summary counts
+    if (rc) parts.push("Reference <b>" + rc.passed + "/" + (rc.passed + rc.failed) + "</b>");
     if (m) parts.push("Mutation <b>" + esc(m.score) + "</b>");
     const cov = d.panels && d.panels.coverage && (d.panels.coverage.agent || d.panels.coverage.full);
     if (cov) parts.push("Coverage <b>" + cov.total.covered + "/" + cov.total.stmts + "</b> stmts, <b>" + cov.total.covered_branches + "/" + cov.total.branches + "</b> branches");
+    const pr = d.panels && d.panels.reference && d.panels.reference.properties;
+    if (pr && pr.candidate) parts.push("Properties <b>" + pr.candidate.passed + "/" + (pr.candidate.passed + pr.candidate.failed) + "</b>");
+    const dc = d.panels && d.panels.coverage && d.panels.coverage.diff;
+    if (dc) parts.push("Changed code <b>" + dc.covered + "/" + dc.stmts + "</b> stmts, <b>" + dc.covered_branches + "/" + dc.branches + "</b> branches");
     const req = d.panels && d.panels.requirements;
     if (req) parts.push("Requirements <b>" + req.mandatory.covered + "/" + req.mandatory.total + "</b>");
     const ci = d.formal && d.formal.ci;

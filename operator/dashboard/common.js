@@ -34,7 +34,12 @@ const NG = (() => {
   const FORMAL_STAGES = [["Specify", "Human"], ["Agentic TDD", "ECC skill, local commits"], ["Freeze", "Operator"],
     ["TDD check", "Project check"], ["Push & PR", "Operator pipeline"], ["CI", "Tests, mutation, ECC reviews"],
     ["Hidden answers", "Project check, local"], ["Decide & merge", "Human"]];
-  const stagesFor = (data) => (data.layout === "formal" ? FORMAL_STAGES : STAGES);
+  // D45: the hidden-reference evaluation runs before the push; the PR carries the attempt-summary comment.
+  const D45_STAGES = [["Specify", "Human"], ["Agentic TDD", "ECC skill, local commits"], ["Freeze", "Operator"],
+    ["TDD check", "Project check"], ["Hidden answers", "Project check, local"], ["Push & PR", "Operator pipeline, summary"],
+    ["CI", "Tests, mutation, ECC reviews"], ["Decide & merge", "Human"]];
+  const isD45 = (data) => data.layout === "formal" && data.workflow === "formal-d45";
+  const stagesFor = (data) => (data.layout !== "formal" ? STAGES : isD45(data) ? D45_STAGES : FORMAL_STAGES);
   const REVIEWERS = ["code-reviewer", "pr-test-analyzer"];
   const REVIEWER_TITLES = { "code-reviewer": "Code reviewer", "pr-test-analyzer": "Test-quality reviewer" };
   const reviewerTitle = (name) => REVIEWER_TITLES[name] || name;
@@ -108,17 +113,26 @@ const NG = (() => {
     const ref = data.panels && data.panels.reference;
     const refDone = ref && ref.t != null && at(ref.t, c);
     const dec = data.decision, decided = dec && !dec.pending && at(dec.t, c);
-    return [
+    const head = [
       data.attempt.specification || implSt !== "waiting" ? "done" : "active",
       implSt === "waiting" ? (frozen || data.records.some((r) => at(r.started, c)) ? (frozen ? "done" : "active") : "pending")
         : implSt === "running" ? "active" : implSt === "failed" ? "fail" : "done",
       frozen ? "done" : implSt === "done" || implSt === "failed" ? "active" : "pending",
       check ? (check.verdict === "pass" ? "done" : "fail") : frozen ? "active" : "pending",
-      pub ? "done" : check && check.verdict === "pass" ? "active" : "pending",
+    ];
+    const passed = check && check.verdict === "pass";
+    if (isD45(data)) return head.concat([
+      refDone ? "done" : passed ? "active" : "pending",
+      pub ? "done" : refDone ? "active" : "pending",
+      ciEnd ? (ci.conclusion === "success" ? "done" : "fail") : ciStart || pub ? "active" : "pending",
+      decided ? "done" : ciEnd || (dec && at(dec.t, c)) ? "wait" : "pending",
+    ]);
+    return head.concat([
+      pub ? "done" : passed ? "active" : "pending",
       ciEnd ? (ci.conclusion === "success" ? "done" : "fail") : ciStart ? "active" : pub ? "active" : "pending",
       refDone ? "done" : pub ? "active" : "pending",
       decided ? "done" : ciEnd || refDone || (dec && at(dec.t, c)) ? "wait" : "pending",
-    ];
+    ]);
   }
 
   // One of: done, active, wait (awaiting the human), pending — per workflow step.
@@ -173,6 +187,6 @@ const NG = (() => {
   const findEval = (data, re) => data.evaluation.find((e) => re.test(e.name));
   const attemptTitle = (data) => [data.attempt.slice, data.attempt.id].filter(Boolean).join(" · ");
 
-  return { esc, pad, clock, day, dur, ago, money, at, STAGES, FORMAL_STAGES, stagesFor, REVIEWERS, reviewerTitle, reviewerRole,
+  return { esc, pad, clock, day, dur, ago, money, at, STAGES, FORMAL_STAGES, D45_STAGES, isD45, stagesFor, REVIEWERS, reviewerTitle, reviewerRole,
     evalName, liveNow, visibleRecords, sessionState, implPhase, reviewerPhase, stageStates, currentStage, gateCheck, findEval, attemptTitle };
 })();
