@@ -1,0 +1,16 @@
+{
+  "target": "app01/serializers.py",
+  "changed_functions": [
+    "TagSerializer.validate_name"
+  ],
+  "changed": {
+    "killed": 14,
+    "survived": 4
+  },
+  "other": {
+    "no tests": 42
+  },
+  "changed_killed_of_total": "14/18",
+  "note": "Score before equivalence triage. Triage survivors of changed functions; mutants of other functions are outside the attempt's scope.",
+  "unmatched_mutants": []
+}

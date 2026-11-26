@@ -1,0 +1,142 @@
+{
+  "slice_id": "pilot",
+  "attempt_id": "pilot-05",
+  "workflow": "formal",
+  "stage": "first-pass",
+  "status": "decided: accepted as verification of the D41 additions; PR #7 and Issue #6 closed unmerged (D44)",
+  "purpose": "Formal-workflow pilot with the D41 additions (D43): Hypothesis properties in the hidden reference, diff coverage, reference mutation check; same specification as pilot-03 and pilot-04",
+  "specification_version": "PILOT-03 v1",
+  "specification_sha256": "150d2ba00abde50fab890a778e057a47ae77b72b4d77034dc574753b1310a9dc",
+  "reference_sha256": "5f739a85a206565afd46aada0fc7e0ea1db8de610291240e74a5c4d4ca2478bc",
+  "reference_test_sha256": "1c53f495ca6c77c4ec930b944132428add61423f60fb0c610de2eb4ac55ae483",
+  "property_reference": "operator/released-references/pilot-05/ (released 2026-11-26, D47)",
+  "property_reference_sha256": "0c58511b7bf91f81d79ffbefef013844c19fced8eacf4242b500070a79851720",
+  "property_test_sha256": "ed980fc436dbe95aae375eeedd6315d28575fe8674c858ef113273c7d3efe348",
+  "evaluator_lock_sha256": "1e17df268a56221ad59d3cd03deadf27a5077f1ff35f3b0d87510bc5f57382c9",
+  "starting_revision": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "branch": "slice-pilot-05-tag-duplicates",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "operator_settings_sha256": "63d420814791006f8b9ea1d3a94a50c4687676f27bfc2561e27620b33bcdbe06",
+  "prompt": "operator/prompts/pilot-05.txt (drafted by the operator assistant from pilot-04, approved by the student before launch, D43)",
+  "prompt_sha256": "204803ce6827df7e3fb3ac7a17a47f38ab8b57c8c96e9ad256631f2945108882",
+  "command_sheet_sha256": "a64cff8be7c65313e82b3bc796686902e6a21bd03619c7079f649af35114105a",
+  "authorization_record": "operator/decisions.md D43",
+  "reference_exposure": "not exposed: references unreadable to the agent (D11), no GitHub access (D30)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "candidate_revision_or_snapshot": "b480c0d48842c0432f567b26702e74773c8c048f",
+  "tdd_result_commit": "36d40a9e43771f7d704398ac5c725bc38abd883f",
+  "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/7",
+  "runtime": "Claude Code 2.1.330",
+  "issue_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/issues/6",
+  "started_at": "2026-11-25T14:52:41Z",
+  "finished_at": "2026-11-25T14:56:43Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.42,
+  "num_turns": 65,
+  "permission_denials": [
+    "one compound Bash command (cd, ls -R, grep, head, cat) not on the allow list; the agent used other tools instead"
+  ],
+  "stderr": "empty; deleted per the retention policy",
+  "freeze": {
+    "record": "freeze-record.json",
+    "start_sha": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+    "candidate_sha": "b480c0d48842c0432f567b26702e74773c8c048f",
+    "agent_commits": 1,
+    "uncommitted_changes": false,
+    "config_matches_installed": true
+  },
+  "red_gate_check": {
+    "tool": "operator/tdd-check.py",
+    "file": "tdd-check.json",
+    "verdict": "pass",
+    "behavior_cycles": 5,
+    "valid_red": 5,
+    "characterization": 8
+  },
+  "evaluation": {
+    "01-replay-suite-on-candidate": "16 passed",
+    "02-reference-on-candidate": "12 passed (private record)",
+    "03-reference-on-baseline": "6 failed, 6 passed (private record)",
+    "04-agent-tests-on-baseline": "5 failed, 8 passed",
+    "05-agent-only-coverage-run": "13 passed",
+    "agent_only_coverage": "statements 142/256, branches 7/52 (evaluation/05-agent-only-coverage-report.txt)",
+    "diff_coverage": "statements 8/8, branches 4/4 (evaluation/diff-coverage.json)",
+    "properties": "candidate 3/3 hold, baseline 3/3 fail, repeat identical, 3 counterexamples (evaluation/reference-summary.json; counterexamples private)",
+    "property_run_seconds": {
+      "02p": 4.1,
+      "03p": 2.6,
+      "02p-repeat": 3.6,
+      "03p-repeat": 2.5
+    }
+  },
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1 (CI run 45639726618)",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/pilot_05",
+    "generated": 60,
+    "in_changed_code": 18,
+    "killed": 14,
+    "equivalent": 4,
+    "real_survivors": 0,
+    "no_tests_outside_scope": 42,
+    "score": "14/14",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "reference_mutation_check": {
+    "decision": "D43 (T6)",
+    "target": "TagSerializer.validate_name",
+    "examples": "killed #1-#14, survived #15-#18 (2 s)",
+    "properties": "killed #1-#14, survived #15-#18 (9 s)",
+    "agent_tests": "killed #1-#14, survived #15-#18 (CI)",
+    "result": "identical kill sets; the 4 survivors change only the message text (equivalent)",
+    "records": "evaluation/08-mutation-examples, evaluation/08-mutation-properties (moved on release, D47)"
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "6/6",
+    "all": "11/12",
+    "missing": [
+      "REF-03 (optional)"
+    ]
+  },
+  "ci": {
+    "run": "ci/run-45639726618.json",
+    "conclusion": "success",
+    "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/7"
+  },
+  "reviews": {
+    "code-reviewer": "APPROVE; Q-01 (concurrency), N-01 (PUT trimmed case), N-02 (raw logs not in packet)",
+    "pr-test-analyzer": "no critical or important gaps; F1-F7",
+    "comments_verified_equal_to_files": true
+  },
+  "human_review": "human-review.md (decided by the student, 2026-11-26)",
+  "decision_record": "operator/decisions.md D44",
+  "pr_summary": {
+    "record": "pr-summary/record.json",
+    "versions": [
+      "01-ci.md",
+      "02-decision.md"
+    ],
+    "note": "posted after the run to try the D45 tools (plan R2); pilot-05 itself ran in the D33 order"
+  },
+  "review_isolation": {
+    "file": "review-isolation.json",
+    "pass": true
+  },
+  "private_records": "moved on release (D47) from operator/references/evaluations/pilot-05/ to evaluation/: runs 02, 03, 02p, 03p (with -repeat), counterexamples.json, reference-runs-snapshots.tar.gz, 08-mutation-examples, 08-mutation-properties; verified by hash"
+}

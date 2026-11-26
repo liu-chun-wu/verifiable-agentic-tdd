@@ -1,0 +1,37 @@
+{
+  "attempt_id": "pilot-05",
+  "agent_records_copy_verified_files": 1410,
+  "packed_snapshot_files": 1364,
+  "baseline_commit": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "start_sha": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "candidate_sha": "b480c0d48842c0432f567b26702e74773c8c048f",
+  "agent_commits": [
+    "b480c0d48842c0432f567b26702e74773c8c048f feat(tags): reject duplicate tag names per session user on create and update"
+  ],
+  "uncommitted_changes": false,
+  "untracked_files_outside_candidate": [],
+  "post_run_config_check": {
+    "files_checked": [
+      ".claude/ECC-LICENSE",
+      ".claude/settings.json",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/verification-loop/SKILL.md",
+      "tools/record_command.py"
+    ],
+    "matches_installed": true
+  },
+  "snapshot_index": {
+    "records": 22,
+    "snapshot_files_verified": 1364,
+    "stored_versions": 3,
+    "change_rows": 23,
+    "edits": 7,
+    "archive_removed": "agent-records-snapshots.tar.gz"
+  },
+  "frozen_hashes": {
+    "candidate-backend.tar": "8a71f4ef65c2c2f5d3443842b87ebac7a3aad311a010a1a0f6b42369b5cb7b76",
+    "candidate-tracked.diff": "17770ab0b4122459d1e058ee25c5a6a4becc02665c47cde9c5fd1164ed3c8da7",
+    "transcript.jsonl": "f8f7ff024dfcadb8e831c6aab76b316036877f57a17205a7c150fc84dc96f7a3",
+    "agent-records/file-versions/MANIFEST.json": "9a34f9e621f194bf325d8e70bff4c74a99e30ceb023079401c6c61180b727135"
+  }
+}

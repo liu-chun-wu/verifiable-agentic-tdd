@@ -1,0 +1,140 @@
+{
+ "specification": "PILOT-03 v1",
+ "attempt": "pilot-05",
+ "stage": "first-pass",
+ "reference": "operator/released-references/pilot-03/pilot-03-reference.md (released, D26; unreadable to the agent, D11)",
+ "method": "Guide G2: each row checked for the input exercised and the assertions on response and persisted state; operator assistant, 2026-11-25. Property tests are reported separately (D41) and are not mapped here",
+ "rows": [
+  {
+   "ref": "REF-01",
+   "req": "P3-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r1_create_exact_duplicate_returns_400_with_name_key_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "400, name key, total count and owned names unchanged"
+  },
+  {
+   "ref": "REF-02",
+   "req": "P3-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r1_create_duplicate_after_trimming_whitespace_returns_400_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "trimmed duplicate; same oracles as REF-01"
+  },
+  {
+   "ref": "REF-03",
+   "req": "P3-R1",
+   "mandatory": false,
+   "tests": [],
+   "covered": false,
+   "note": "missing: no test creates a duplicate while the user owns several tags (same gap as pilot-03 and pilot-04)"
+  },
+  {
+   "ref": "REF-04",
+   "req": "P3-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_create_name_owned_only_by_other_user_returns_201"
+   ],
+   "covered": true,
+   "note": "201; session user owns the name; other user's tag unchanged"
+  },
+  {
+   "ref": "REF-05",
+   "req": "P3-R3",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_create_case_variant_of_owned_name_returns_201"
+   ],
+   "covered": true,
+   "note": "201; user owns both case variants"
+  },
+  {
+   "ref": "REF-06",
+   "req": "P3-R3",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_create_new_name_returns_201_and_persists_tag_for_session_user"
+   ],
+   "covered": true,
+   "note": "201; created tag belongs to the session user; old and new names owned"
+  },
+  {
+   "ref": "REF-07",
+   "req": "P3-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r2_patch_rename_to_other_owned_name_returns_400_and_both_names_kept"
+   ],
+   "covered": true,
+   "note": "400, name key, both names unchanged"
+  },
+  {
+   "ref": "REF-08",
+   "req": "P3-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r2_put_rename_to_other_owned_name_returns_400_and_both_names_kept"
+   ],
+   "covered": true,
+   "note": "400, name key, both names unchanged"
+  },
+  {
+   "ref": "REF-09",
+   "req": "P3-R2",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r2_patch_rename_to_other_owned_name_after_trimming_returns_400_and_both_names_kept"
+   ],
+   "covered": true,
+   "note": "400 after trimming; names unchanged"
+  },
+  {
+   "ref": "REF-10",
+   "req": "P3-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_put_with_own_current_name_returns_200_and_keeps_name"
+   ],
+   "covered": true,
+   "note": "200; body and stored name unchanged"
+  },
+  {
+   "ref": "REF-11",
+   "req": "P3-R3",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_patch_rename_to_name_owned_only_by_other_user_returns_200"
+   ],
+   "covered": true,
+   "note": "200; renamed; other user's tag unchanged"
+  },
+  {
+   "ref": "REF-12",
+   "req": "P3-R3",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_put_rename_to_unowned_name_returns_200_and_persists_rename",
+    "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_patch_rename_to_name_owned_only_by_other_user_returns_200"
+   ],
+   "covered": true,
+   "note": "200 and rename to a new distinct name are asserted with PUT; the PATCH success path to a name the user does not own is asserted by the REF-11 test. Counted as covered; the method difference is flagged for the student in human-review.md"
+  }
+ ],
+ "agent_tests_beyond_reference": [
+  "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_patch_with_own_current_name_after_trimming_returns_200_and_keeps_name",
+  "app01/tests/agent/pilot_05/test_tag_duplicates.py::test_r3_patch_rename_to_case_variant_of_other_owned_name_returns_200"
+ ],
+ "summary": {
+  "mandatory": "6/6",
+  "all": "11/12",
+  "missing": [
+   "REF-03 (optional)"
+  ],
+  "comparison": "same coverage as pilot-03 and pilot-04 on the same specification and reference"
+ }
+}

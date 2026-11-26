@@ -1,0 +1,46 @@
+{
+  "decision": "D45 rule 4",
+  "reviewers": {
+    "code-reviewer": {
+      "transcript": "review-code-reviewer.jsonl",
+      "session_cwd": "/home/runner/work/_temp/review",
+      "tools": [
+        "Read"
+      ],
+      "mcp_servers": [],
+      "tool_calls": {
+        "Read": 24
+      },
+      "read_paths": 24,
+      "own_configuration_reads": [],
+      "reads_outside_packet": [],
+      "checks": {
+        "tools_read_only": true,
+        "calls_read_only": true,
+        "reads_inside_packet": true
+      },
+      "pass": true
+    },
+    "pr-test-analyzer": {
+      "transcript": "review-pr-test-analyzer.jsonl",
+      "session_cwd": "/home/runner/work/_temp/review",
+      "tools": [
+        "Read"
+      ],
+      "mcp_servers": [],
+      "tool_calls": {
+        "Read": 34
+      },
+      "read_paths": 34,
+      "own_configuration_reads": [],
+      "reads_outside_packet": [],
+      "checks": {
+        "tools_read_only": true,
+        "calls_read_only": true,
+        "reads_inside_packet": true
+      },
+      "pass": true
+    }
+  },
+  "pass": true
+}

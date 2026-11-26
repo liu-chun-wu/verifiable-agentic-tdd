@@ -1,0 +1,16 @@
+{
+  "base": "77d8c74ed5618d5feb51c3a4e5b693ac18c6d778",
+  "base_kind": "git commit",
+  "base_prefix": "backend/",
+  "versions": {
+    "74ceec60a279f8bcad103d32bbbf34663c3ceaa9babfd97b5182604aefb7fe5a": [
+      "app01/serializers.py"
+    ],
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+      "app01/tests/agent/pilot_05/__init__.py"
+    ],
+    "c343001b88c5b72f538fef367e125b8bc842a5cc78d0fe660d4d04978622ba4d": [
+      "app01/tests/agent/pilot_05/test_tag_duplicates.py"
+    ]
+  }
+}

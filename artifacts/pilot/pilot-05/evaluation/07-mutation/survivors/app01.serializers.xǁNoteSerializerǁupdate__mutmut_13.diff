@@ -1,0 +1,12 @@
+# app01.serializers.xǁNoteSerializerǁupdate__mutmut_13: no tests
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -3,7 +3,7 @@
+     for attr, value in validated_data.items():
+         setattr(instance, attr, value)
+     instance.save()
+-    if tag_names is not None:
++    if tag_names is None:
+         instance.note_tags.all().delete()
+         for name in tag_names:
+             tag, _ = Tag.objects.get_or_create(user=instance.user, name=name)

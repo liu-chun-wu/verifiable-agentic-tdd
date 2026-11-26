@@ -1,0 +1,11 @@
+# app01.serializers.xǁNoteSerializerǁcreate__mutmut_10: no tests
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -1,6 +1,6 @@
+ def create(self, validated_data):
+     tag_names = validated_data.pop('tag_names', [])
+-    user = validated_data['user']
++    user = validated_data['USER']
+     note = Note.objects.create(**validated_data)
+     for name in tag_names:
+         tag, _ = Tag.objects.get_or_create(user=user, name=name)

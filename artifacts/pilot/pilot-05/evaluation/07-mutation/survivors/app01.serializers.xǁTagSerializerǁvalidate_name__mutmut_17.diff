@@ -1,0 +1,10 @@
+# app01.serializers.xǁTagSerializerǁvalidate_name__mutmut_17: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -5,5 +5,5 @@
+     if self.instance is not None:
+         duplicates = duplicates.exclude(pk=self.instance.pk)
+     if duplicates.exists():
+-        raise serializers.ValidationError('You already have a tag with this name.')
++        raise serializers.ValidationError('you already have a tag with this name.')
+     return value

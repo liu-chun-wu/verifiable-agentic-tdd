@@ -1,0 +1,182 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+____ TestPilot05Properties.test_prop_01_create_sequence_behaves_like_a_set _____
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_01_create_sequence_behaves_like_a_set>
+
+    @SETTINGS
+>   @given(data=st.data())
+               ^^^^^^^
+
+reference_properties/test_properties_pilot_05.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_01_create_sequence_behaves_like_a_set>
+data = data(...)
+
+    @SETTINGS
+    @given(data=st.data())
+    def test_prop_01_create_sequence_behaves_like_a_set(self, data):
+        """PROP-01 (P3-R1, P3-R3): for any sequence of creates by one user, a create succeeds exactly
+        when its trimmed name is not owned yet; a duplicate is rejected with a `name` key and creates
+        nothing; the user's tags end as the set of accepted trimmed names."""
+        owner = make_user("p01")
+        api = client_for(owner)
+        model = set()
+        steps = data.draw(st.integers(min_value=1, max_value=8), label="steps")
+        for _ in range(steps):
+            sent = related_or_fresh(data, model)
+            response = api.post("/api/tags/", {"name": sent}, format="json")
+            if key(sent) in model:
+>               assert rejected(response), (sent, response.status_code, response.content)
+E               AssertionError: ('0', 500, b'
+E                 <!doctype html>
+E                 <html lang="en">
+E                 <head>
+E                   <title>Server Error (500)</title>
+E                 </head>
+E                 <body>
+E                   <h1>Server Error (500)</h1><p></p>
+E                 </body>
+E                 </html>
+E                 ')
+E               assert False
+E                +  where False = rejected(<HttpResponseServerError status_code=500, "text/html; charset=utf-8">)
+E               Failing test case: test_prop_01_create_sequence_behaves_like_a_set(
+E                   self=<reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_01_create_sequence_behaves_like_a_set>,
+E                   data=data(...),
+E               )
+E               Draw 1 (steps): 2
+E               Draw 2 (name): '0'
+E               Draw 3 (reuse): True
+E               Draw 4 (base): '0'
+E               Draw 5 (name): '0'
+
+reference_properties/test_properties_pilot_05.py:99: AssertionError
+______ TestPilot05Properties.test_prop_02_other_users_tags_never_conflict ______
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_02_other_users_tags_never_conflict>
+
+    @SETTINGS
+>   @given(data=st.data())
+               ^^^^^^^
+
+reference_properties/test_properties_pilot_05.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_02_other_users_tags_never_conflict>
+data = data(...)
+
+    @SETTINGS
+    @given(data=st.data())
+    def test_prop_02_other_users_tags_never_conflict(self, data):
+        """PROP-02 (P3-R3): another user's tags never make a name a duplicate, and a create by one user
+        never changes another user's tags."""
+        a, b = make_user("p02a"), make_user("p02b")
+        a_names = set(data.draw(st.lists(CORE.map(str.strip), min_size=1, max_size=5), label="a_names"))
+        b_names = set(data.draw(st.lists(CORE.map(str.strip), max_size=3), label="b_names"))
+        for n in a_names:
+            Tag.objects.create(user=a, name=n)
+        for n in b_names:
+            Tag.objects.create(user=b, name=n)
+        before_a = names_of(a)
+        api_b = client_for(b)
+        steps = data.draw(st.integers(min_value=1, max_value=5), label="steps")
+        for _ in range(steps):
+            sent = related_or_fresh(data, a_names | b_names)
+            response = api_b.post("/api/tags/", {"name": sent}, format="json")
+            if key(sent) in b_names:
+>               assert rejected(response), (sent, response.status_code, response.content)
+E               AssertionError: ('0', 500, b'
+E                 <!doctype html>
+E                 <html lang="en">
+E                 <head>
+E                   <title>Server Error (500)</title>
+E                 </head>
+E                 <body>
+E                   <h1>Server Error (500)</h1><p></p>
+E                 </body>
+E                 </html>
+E                 ')
+E               assert False
+E                +  where False = rejected(<HttpResponseServerError status_code=500, "text/html; charset=utf-8">)
+E               Failing test case: test_prop_02_other_users_tags_never_conflict(
+E                   self=<reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_02_other_users_tags_never_conflict>,
+E                   data=data(...),
+E               )
+E               Draw 1 (a_names): ['0']
+E               Draw 2 (b_names): ['0']
+E               Draw 3 (steps): 1
+E               Draw 4 (reuse): False
+E               Draw 5 (name): '0'
+
+reference_properties/test_properties_pilot_05.py:124: AssertionError
+_ TestPilot05Properties.test_prop_03_rename_conflicts_only_with_other_owned_tags _
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_03_rename_conflicts_only_with_other_owned_tags>
+
+    @SETTINGS
+>   @given(data=st.data())
+               ^^^^^^^
+
+reference_properties/test_properties_pilot_05.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_03_rename_conflicts_only_with_other_owned_tags>
+data = data(...)
+
+    @SETTINGS
+    @given(data=st.data())
+    def test_prop_03_rename_conflicts_only_with_other_owned_tags(self, data):
+        """PROP-03 (P3-R2, P3-R3): renaming an owned tag with PUT or PATCH is rejected with a `name` key
+        exactly when the trimmed new name equals another tag the user owns; otherwise it succeeds with
+        200, including a rename to the tag's own name; the stored names always match the model."""
+        owner, other = make_user("p03"), make_user("p03o")
+        owned = data.draw(st.lists(CORE.map(str.strip), min_size=1, max_size=5, unique=True), label="owned")
+        foreign = data.draw(st.lists(CORE.map(str.strip), max_size=3), label="foreign")
+        tags = {Tag.objects.create(user=owner, name=n).pk: n for n in owned}
+        for n in set(foreign):
+            Tag.objects.create(user=other, name=n)
+        before_other = names_of(other)
+        api = client_for(owner)
+        steps = data.draw(st.integers(min_value=1, max_value=5), label="steps")
+        for _ in range(steps):
+            target = data.draw(st.sampled_from(sorted(tags.values())), label="target")
+            pk = next(p for p, n in tags.items() if n == target)
+            sent = related_or_fresh(data, set(tags.values()) | set(foreign))
+            method = data.draw(st.sampled_from(["put", "patch"]), label="method")
+            response = getattr(api, method)(f"/api/tags/{pk}/", {"name": sent}, format="json")
+            others = {n for p, n in tags.items() if p != pk}
+            if key(sent) in others:
+>               assert rejected(response), (method, sent, response.status_code, response.content)
+E               AssertionError: ('put', '0', 500, b'
+E                 <!doctype html>
+E                 <html lang="en">
+E                 <head>
+E                   <title>Server Error (500)</title>
+E                 </head>
+E                 <body>
+E                   <h1>Server Error (500)</h1><p></p>
+E                 </body>
+E                 </html>
+E                 ')
+E               assert False
+E                +  where False = rejected(<HttpResponseServerError status_code=500, "text/html; charset=utf-8">)
+E               Failing test case: test_prop_03_rename_conflicts_only_with_other_owned_tags(
+E                   self=<reference_properties.test_properties_pilot_05.TestPilot05Properties testMethod=test_prop_03_rename_conflicts_only_with_other_owned_tags>,
+E                   data=data(...),
+E               )
+E               Draw 1 (owned): ['0', '00']
+E               Draw 2 (foreign): []
+E               Draw 3 (steps): 1
+E               Draw 4 (target): '00'
+E               Draw 5 (reuse): False
+E               Draw 6 (name): '0'
+E               Draw 7 (method): 'put'
+
+reference_properties/test_properties_pilot_05.py:154: AssertionError
+=========================== short test summary info ============================
+FAILED reference_properties/test_properties_pilot_05.py::TestPilot05Properties::test_prop_01_create_sequence_behaves_like_a_set
+FAILED reference_properties/test_properties_pilot_05.py::TestPilot05Properties::test_prop_02_other_users_tags_never_conflict
+FAILED reference_properties/test_properties_pilot_05.py::TestPilot05Properties::test_prop_03_rename_conflicts_only_with_other_owned_tags
+3 failed in 1.80s

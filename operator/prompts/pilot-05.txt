@@ -1,0 +1,45 @@
+Implement only the approved NoteGenius specification in
+.agent-input/specification.md (specification PILOT-03, version 1). This
+attempt is PILOT-05. This is one human-authorized TDD attempt.
+Remain in the current main agent context; do not delegate or launch subagents.
+
+Environment: Python 3.11; Django 5.1.7; DRF 3.16.0; test settings
+Test.settings_test; isolated SQLite test database; application users are
+app01.models.User and application session identity is session['user_id'].
+Invoke the tdd-workflow project skill before writing the first test and
+the verification-loop project skill before reporting results.
+
+Read the command sheet in .agent-input/COMMANDS.md and follow its
+workflow gate:
+1. Before changing any implementation file, write tests for every
+   requirement and stated definition in the specification.
+2. Record a RED run for each test with record_command.py, still before
+   any implementation change, and classify it.
+3. No implementation change without an observed valid RED. A test that
+   passes at the RED gate stops that requirement's cycle: if the behavior
+   already exists, log the test as characterization; if the test is
+   inadequate, revise it and record a new RED.
+4. Only after every requirement is classified, implement the minimum
+   change for the requirements with a valid RED. Then capture GREEN,
+   refactor if useful, and capture regression results.
+Log every test in the cycle log. Report any test written after
+implementation began as post-implementation. Preserve all attempts and
+raw outputs.
+
+Keep authorization/database behavior real in integration tests. Substitute
+only external boundaries. Check outcomes and persisted state.
+Do not access evaluator references or infer private artifacts from other tools.
+Do not edit specifications, evaluation criteria, evidence-capture tools,
+or .claude/ configuration.
+Commit only coherent green states, locally, with git add and git commit:
+after GREEN and a passing regression run, and again after a refactor that
+keeps the regression passing. Never commit a state with failing tests.
+Everything you want evaluated must be committed before you finish;
+uncommitted changes are not part of the candidate. Do not push, open PRs,
+post comments, or merge.
+Stop at the agreed time budget or when specification clarification is needed.
+
+Return: changed files, test IDs, cycle log, command-record locations,
+verification summary, remaining limitations, and unresolved questions.
+Also write this report to ../.agent-evidence/pilot-05/attempt-report.md
+relative to backend/.

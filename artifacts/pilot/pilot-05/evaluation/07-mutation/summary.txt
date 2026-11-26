@@ -1,0 +1,15 @@
+config review-input/pilot-05/attempt-01/mutation.json; target app01/serializers.py; tests app01/tests/agent/pilot_05/
+mutmut 3.8.1
+target sha256 74ceec60a279f8bcad103d32bbbf34663c3ceaa9babfd97b5182604aefb7fe5a
+== unmutated run
+13 passed, 1 warning in 0.89s
+elapsed_seconds 4
+== status counts
+     14 killed
+     42 no tests
+      4 survived
+== mutants by scope (before equivalence triage)
+changed functions: TagSerializer.validate_name
+changed: killed 14, survived 4
+other: no tests 42
+changed functions killed: 14/18

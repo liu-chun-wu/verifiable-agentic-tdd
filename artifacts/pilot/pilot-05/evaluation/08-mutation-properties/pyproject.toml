@@ -1,0 +1,7 @@
+[tool.mutmut]
+source_paths = ["app01/"]
+only_mutate = ["app01/serializers.py"]
+do_not_mutate = ["app01/tests/*", "app01/migrations/*"]
+also_copy = ["Test/", "pytest.ini", "conftest.py", "manage.py", "reference_properties/"]
+pytest_add_cli_args_test_selection = ["reference_properties"]
+use_git_change_detection = false

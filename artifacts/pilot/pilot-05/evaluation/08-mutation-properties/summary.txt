@@ -1,0 +1,10 @@
+mutmut 3.8.1; target app01/serializers.py; tests reference_properties
+added tests test_properties_pilot_05.py sha256 ed980fc436dbe95aae375eeedd6315d28575fe8674c858ef113273c7d3efe348; python /home/jeffery/ngtdd-workspace/evaluator/.venv
+target sha256 74ceec60a279f8bcad103d32bbbf34663c3ceaa9babfd97b5182604aefb7fe5a
+== unmutated run
+3 passed in 2.74s
+elapsed_seconds 9
+== status counts
+killed: 14
+no tests: 42
+survived: 4

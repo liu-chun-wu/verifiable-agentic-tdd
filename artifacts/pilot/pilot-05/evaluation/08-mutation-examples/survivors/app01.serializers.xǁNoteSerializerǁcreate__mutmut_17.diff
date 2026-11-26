@@ -1,0 +1,10 @@
+# app01.serializers.xǁNoteSerializerǁcreate__mutmut_17: no tests
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -4,5 +4,5 @@
+     note = Note.objects.create(**validated_data)
+     for name in tag_names:
+         tag, _ = Tag.objects.get_or_create(user=user, name=name)
+-        NoteTag.objects.create(note=note, tag=tag)
++        NoteTag.objects.create(note=None, tag=tag)
+     return note
