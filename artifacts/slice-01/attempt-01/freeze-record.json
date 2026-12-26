@@ -1,0 +1,37 @@
+{
+  "attempt_id": "slice-01/attempt-01",
+  "agent_records_copy_verified_files": 2420,
+  "packed_snapshot_files": 2340,
+  "baseline_commit": "00e1c164156a1523f65cdaac9757a58d1d66f239",
+  "start_sha": "00e1c164156a1523f65cdaac9757a58d1d66f239",
+  "candidate_sha": "2abdec91d968e22c4786af4d5ef99dc90e65299b",
+  "agent_commits": [
+    "2abdec91d968e22c4786af4d5ef99dc90e65299b feat(notes): validate parent ownership and reject parent loops (S1)"
+  ],
+  "uncommitted_changes": false,
+  "untracked_files_outside_candidate": [],
+  "post_run_config_check": {
+    "files_checked": [
+      ".claude/ECC-LICENSE",
+      ".claude/settings.json",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/verification-loop/SKILL.md",
+      "tools/record_command.py"
+    ],
+    "matches_installed": true
+  },
+  "snapshot_index": {
+    "records": 39,
+    "snapshot_files_verified": 2340,
+    "stored_versions": 2,
+    "change_rows": 40,
+    "edits": 18,
+    "archive_removed": "agent-records-snapshots.tar.gz"
+  },
+  "frozen_hashes": {
+    "candidate-backend.tar": "c5927f8b0c78ca4ff92b0fa0c0d497ad0ba3fedc79a6338c7663a10fb61fe780",
+    "candidate-tracked.diff": "1ff6a290ca4b36e93a3e4c4d75fe1cd1326fcac30b2737bcd7c0055931478ba4",
+    "transcript.jsonl": "4c208ae26aec0f50d4e575888f4d7cf8e8fb90b7258137849383038f1cd771c3",
+    "agent-records/file-versions/MANIFEST.json": "5d95e58592772cc6ed2e8023680f63e5aec37a4919feebfde0e071c2a91aad15"
+  }
+}

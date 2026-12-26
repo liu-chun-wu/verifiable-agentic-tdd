@@ -40,7 +40,7 @@ Before deleting anything under `artifacts/`, confirm it is a verified duplicate 
 
 ### Hidden references
 
-`operator/references/` is git-ignored so hidden references cannot be pushed early. It also holds the records of every evaluation run that executes a hidden reference (`operator/references/evaluations/<attempt>/`, written by `operator/evaluate-attempt.sh`); `artifacts/` receives only `reference-summary.json` with pass/fail counts.
+`operator/references/` is git-ignored so hidden references cannot be pushed early. It also holds the records of every evaluation run that executes a hidden reference (`operator/references/evaluations/<slice>-<attempt>/`, written by `operator/evaluate-attempt.sh`); `artifacts/` receives only `reference-summary.json` with pass/fail counts.
 
 Release a reference only after every implementation attempt that uses it has finished: move it unchanged to `operator/released-references/<id>/` (tracked), add a `RELEASE.md` with its hashes, and record the release in `operator/decisions.md`. The ignore line stays for unreleased references. Example: `operator/released-references/pilot-01/` (D20).
 

@@ -1,0 +1,33 @@
+{
+  "metric": "diff coverage of production changes by the agent-only suite (D41)",
+  "diff": "/home/jeffery/projects/software_testing_final_project/artifacts/slice-01/attempt-01/candidate-tracked.diff",
+  "coverage": "/home/jeffery/projects/software_testing_final_project/artifacts/slice-01/attempt-01/evaluation/agent-only-coverage.json",
+  "branch_rule": "a branch counts when its source line is a changed line",
+  "files": {
+    "app01/serializers.py": {
+      "changed_lines": [
+        "32-55"
+      ],
+      "changed_statements": 16,
+      "covered_changed_statements": 16,
+      "uncovered_changed_lines": [],
+      "changed_branches": 6,
+      "covered_changed_branches": 6,
+      "uncovered_changed_branches": [],
+      "statement_percent": 100.0,
+      "branch_percent": 100.0
+    }
+  },
+  "unmeasured_production_files": [],
+  "excluded_test_files": [
+    "backend/app01/tests/agent/slice_01/test_note_parent.py"
+  ],
+  "totals": {
+    "changed_statements": 16,
+    "covered_changed_statements": 16,
+    "changed_branches": 6,
+    "covered_changed_branches": 6,
+    "statement_percent": 100.0,
+    "branch_percent": 100.0
+  }
+}

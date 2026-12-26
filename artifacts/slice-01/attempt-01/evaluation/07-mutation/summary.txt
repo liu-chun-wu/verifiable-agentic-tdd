@@ -1,0 +1,14 @@
+config review-input/slice-01/attempt-01/mutation.json; target app01/serializers.py; tests app01/tests/agent/slice_01/
+mutmut 3.8.1
+target sha256 8006481a06ba6f600ae08cc456b04114af6d29da2b39469f072b34a7d6c6e35e
+== unmutated run
+25 passed, 1 warning in 1.11s
+elapsed_seconds 9
+== status counts
+     58 killed
+     14 survived
+== mutants by scope (before equivalence triage)
+changed functions: NoteSerializer.get_fields, NoteSerializer.validate_parent
+changed: killed 24, survived 6
+other: killed 34, survived 8
+changed functions killed: 24/30

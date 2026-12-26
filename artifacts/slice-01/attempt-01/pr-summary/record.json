@@ -1,0 +1,32 @@
+{
+  "decision": "D45",
+  "comment_id": 8091198063,
+  "url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/12#issuecomment-8091198063",
+  "created_at": "2026-12-26T10:51:43Z",
+  "versions": [
+    {
+      "file": "01-open.md",
+      "stage": "open",
+      "posted_at": "2026-12-26T10:51:43Z",
+      "sha256": "72c84221f75fc4adc201924c876495dd1d052b141441def39ebc6185e839fceb"
+    },
+    {
+      "file": "02-ci.md",
+      "stage": "ci",
+      "posted_at": "2026-12-26T10:56:35Z",
+      "sha256": "d919ee6f0b48f1f4597e589ce31879f8faf1dcf53561b4fb6c59a9e2a777e8c0"
+    },
+    {
+      "file": "03-ci.md",
+      "stage": "ci",
+      "posted_at": "2026-12-26T10:57:31Z",
+      "sha256": "aeba36fea3e3e5a0c1c9ddda49f50ab131bb02f97e422c6afe8f5b8d567d229d"
+    },
+    {
+      "file": "04-decision.md",
+      "stage": "decision",
+      "posted_at": "2026-12-26T12:06:39Z",
+      "sha256": "d4aabc97c71c3741477b272eede83e11336fb2b4b5f6375b51eb611c841de466"
+    }
+  ]
+}

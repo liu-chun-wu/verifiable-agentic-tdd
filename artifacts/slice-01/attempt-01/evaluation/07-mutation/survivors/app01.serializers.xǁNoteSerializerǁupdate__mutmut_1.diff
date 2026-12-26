@@ -1,0 +1,10 @@
+# app01.serializers.xǁNoteSerializerǁupdate__mutmut_1: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -1,5 +1,5 @@
+ def update(self, instance, validated_data):
+-    tag_names = validated_data.pop('tag_names', None)
++    tag_names = None
+     for attr, value in validated_data.items():
+         setattr(instance, attr, value)
+     instance.save()

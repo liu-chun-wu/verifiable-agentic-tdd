@@ -1,0 +1,672 @@
+{
+  "tool": "operator/tdd-check.py",
+  "generated_at": "2026-12-26T10:51:26.980687+00:00",
+  "slice_id": "slice-01",
+  "attempt_id": "attempt-01",
+  "start_sha": "00e1c164156a1523f65cdaac9757a58d1d66f239",
+  "candidate_sha": "2abdec91d968e22c4786af4d5ef99dc90e65299b",
+  "records": 39,
+  "red_records": 25,
+  "green_records": 10,
+  "implementation_files_changed": [
+    "app01/serializers.py"
+  ],
+  "test_counts": {
+    "characterization/already-green": 15,
+    "behavior-development/valid-behavioral-failure": 10
+  },
+  "red_observation": {
+    "behavior_cycles": 10,
+    "valid_red": 10
+  },
+  "checks": {
+    "red_runs_on_start_implementation": true,
+    "red_before_first_implementation_change": true,
+    "tests_unchanged_after_implementation_began": true,
+    "log_consistent_with_exit_codes": true,
+    "valid_red_has_green": true,
+    "no_behavior_test_green_at_red_gate": true,
+    "regression_after_last_green": true,
+    "every_red_record_logged": true,
+    "candidate_matches_last_record": true,
+    "output_logs_match_recorded_hashes": true
+  },
+  "timeline": {
+    "last_red": {
+      "name": "preserved-01-red",
+      "started_at": "2026-12-26T10:47:52.557826+00:00",
+      "finished_at": "2026-12-26T10:47:53.503990+00:00"
+    },
+    "first_record_with_changed_implementation": {
+      "name": "R3-01-green",
+      "started_at": "2026-12-26T10:48:56.225402+00:00",
+      "files": [
+        "app01/serializers.py"
+      ]
+    },
+    "first_green": {
+      "name": "R3-01-green",
+      "started_at": "2026-12-26T10:48:56.225402+00:00"
+    }
+  },
+  "tests": [
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r1_create_without_parent_key_returns_201_with_null_parent",
+      "requirement_ids": [
+        "S1-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:19.816927+00:00",
+      "red_finished_at": "2026-12-26T10:47:20.768855+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r1_create_with_null_parent_returns_201_with_null_parent",
+      "requirement_ids": [
+        "S1-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:20.964124+00:00",
+      "red_finished_at": "2026-12-26T10:47:21.919000+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r1_put_with_null_parent_removes_parent",
+      "requirement_ids": [
+        "S1-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:22.107411+00:00",
+      "red_finished_at": "2026-12-26T10:47:23.060621+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r1_patch_with_null_parent_removes_parent",
+      "requirement_ids": [
+        "S1-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:23.227424+00:00",
+      "red_finished_at": "2026-12-26T10:47:24.125762+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r1_patch_without_parent_key_leaves_parent_unchanged",
+      "requirement_ids": [
+        "S1-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-05-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:24.305000+00:00",
+      "red_finished_at": "2026-12-26T10:47:25.248949+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_def_patch_without_parent_key_does_not_check_stored_cross_user_parent",
+      "requirement_ids": [
+        "S1-R1",
+        "S1-definition-no-parent-key"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-06-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:27.112373+00:00",
+      "red_finished_at": "2026-12-26T10:47:28.078302+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_def_put_without_parent_key_does_not_check_stored_loop",
+      "requirement_ids": [
+        "S1-R1",
+        "S1-definition-no-parent-key"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-07-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:28.222997+00:00",
+      "red_finished_at": "2026-12-26T10:47:29.185498+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r2_create_with_own_parent_stores_parent",
+      "requirement_ids": [
+        "S1-R2"
+      ],
+      "kind": "characterization",
+      "red_record": "R2-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:29.337509+00:00",
+      "red_finished_at": "2026-12-26T10:47:30.303811+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r2_put_with_own_parent_stores_parent",
+      "requirement_ids": [
+        "S1-R2"
+      ],
+      "kind": "characterization",
+      "red_record": "R2-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:30.509653+00:00",
+      "red_finished_at": "2026-12-26T10:47:31.488657+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r2_patch_with_own_parent_stores_parent",
+      "requirement_ids": [
+        "S1-R2"
+      ],
+      "kind": "characterization",
+      "red_record": "R2-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:31.635759+00:00",
+      "red_finished_at": "2026-12-26T10:47:32.591363+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r2_patch_move_under_sibling_or_ancestor_is_not_a_loop",
+      "requirement_ids": [
+        "S1-R2",
+        "S1-R6"
+      ],
+      "kind": "characterization",
+      "red_record": "R2-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:32.756262+00:00",
+      "red_finished_at": "2026-12-26T10:47:33.743166+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r3_create_with_other_users_parent_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S1-R3"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R3-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R3-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:35.533787+00:00",
+      "red_finished_at": "2026-12-26T10:47:36.545139+00:00",
+      "green_started_at": "2026-12-26T10:48:56.225402+00:00",
+      "green_finished_at": "2026-12-26T10:48:57.167850+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 201 == 400",
+        "E        +  where 201 = <Response status_code=201, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_create_with_other_users_parent_returns_400_and_creates_nothing",
+        "1 failed, 1 warning in 0.44s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r3_put_with_other_users_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R3",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R3-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R3-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:36.757382+00:00",
+      "red_finished_at": "2026-12-26T10:47:37.784619+00:00",
+      "green_started_at": "2026-12-26T10:48:57.356939+00:00",
+      "green_finished_at": "2026-12-26T10:48:58.282669+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_put_with_other_users_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.44s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R3",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R3-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R3-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:37.928623+00:00",
+      "red_finished_at": "2026-12-26T10:47:38.948970+00:00",
+      "green_started_at": "2026-12-26T10:48:58.484818+00:00",
+      "green_finished_at": "2026-12-26T10:48:59.421752+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.45s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_with_missing_parent_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S1-R4"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:39.109601+00:00",
+      "red_finished_at": "2026-12-26T10:47:40.089106+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r4_put_with_missing_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R4",
+        "S1-definition-unchanged"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:40.271403+00:00",
+      "red_finished_at": "2026-12-26T10:47:41.213410+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r4_patch_with_missing_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R4",
+        "S1-definition-unchanged"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:41.398785+00:00",
+      "red_finished_at": "2026-12-26T10:47:42.344689+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable",
+      "requirement_ids": [
+        "S1-R4",
+        "S1-R3"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-04-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-04-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:44.378873+00:00",
+      "red_finished_at": "2026-12-26T10:47:45.356221+00:00",
+      "green_started_at": "2026-12-26T10:48:59.602092+00:00",
+      "green_finished_at": "2026-12-26T10:49:00.521426+00:00",
+      "red_excerpt": [
+        ">       assert cross.status_code == absent.status_code == 400",
+        "E       assert 201 == 400",
+        "E        +  where 201 = <Response status_code=201, \"application/json\">.status_code",
+        "E        +  and   400 = <Response status_code=400, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable",
+      "requirement_ids": [
+        "S1-R4",
+        "S1-R3"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-05-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-05-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:45.551229+00:00",
+      "red_finished_at": "2026-12-26T10:47:46.538444+00:00",
+      "green_started_at": "2026-12-26T10:49:00.661142+00:00",
+      "green_finished_at": "2026-12-26T10:49:01.620744+00:00",
+      "red_excerpt": [
+        ">       assert cross.status_code == absent.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "E        +  and   400 = <Response status_code=400, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable",
+        "1 failed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R5",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:46.715319+00:00",
+      "red_finished_at": "2026-12-26T10:47:47.704488+00:00",
+      "green_started_at": "2026-12-26T10:49:03.522776+00:00",
+      "green_finished_at": "2026-12-26T10:49:04.482459+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R5",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:47.883402+00:00",
+      "red_finished_at": "2026-12-26T10:47:48.884223+00:00",
+      "green_started_at": "2026-12-26T10:49:04.641257+00:00",
+      "green_finished_at": "2026-12-26T10:49:05.621350+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.42s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R6",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R6-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R6-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:49.051999+00:00",
+      "red_finished_at": "2026-12-26T10:47:50.051950+00:00",
+      "green_started_at": "2026-12-26T10:49:05.791053+00:00",
+      "green_finished_at": "2026-12-26T10:49:06.759990+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R6",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R6-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R6-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:50.221581+00:00",
+      "red_finished_at": "2026-12-26T10:47:51.216269+00:00",
+      "green_started_at": "2026-12-26T10:49:06.937649+00:00",
+      "green_finished_at": "2026-12-26T10:49:07.914364+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S1-R6",
+        "S1-definition-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R6-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R6-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T10:47:51.414065+00:00",
+      "red_finished_at": "2026-12-26T10:47:52.403612+00:00",
+      "green_started_at": "2026-12-26T10:49:08.077728+00:00",
+      "green_finished_at": "2026-12-26T10:49:09.063478+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_01/test_note_parent.py::test_preserved_delete_parent_clears_children_parent",
+      "requirement_ids": [
+        "S1-preserved-on-delete"
+      ],
+      "kind": "characterization",
+      "red_record": "preserved-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T10:47:52.557826+00:00",
+      "red_finished_at": "2026-12-26T10:47:53.503990+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ],
+      "green_excerpt": null
+    }
+  ],
+  "other_records": [
+    {
+      "name": "regression-01",
+      "kind": "regression",
+      "exit_code": 0,
+      "started_at": "2026-12-26T10:49:09.214202+00:00",
+      "finished_at": "2026-12-26T10:49:10.382035+00:00",
+      "excerpt": [
+        "28 passed, 1 warning in 0.59s"
+      ]
+    },
+    {
+      "name": "verify-check",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T10:49:18.747907+00:00",
+      "finished_at": "2026-12-26T10:49:19.352614+00:00",
+      "excerpt": []
+    },
+    {
+      "name": "verify-coverage-run",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T10:49:19.536392+00:00",
+      "finished_at": "2026-12-26T10:49:21.251648+00:00",
+      "excerpt": [
+        "28 passed, 1 warning in 0.94s"
+      ]
+    },
+    {
+      "name": "verify-coverage-report",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T10:49:22.664399+00:00",
+      "finished_at": "2026-12-26T10:49:22.742971+00:00",
+      "excerpt": []
+    }
+  ],
+  "verdict": {
+    "red_gate": "pass",
+    "failures": []
+  }
+}

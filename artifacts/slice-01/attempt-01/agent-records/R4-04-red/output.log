@@ -1,0 +1,36 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable _
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x73fcbde683d0>
+
+    @pytest.mark.django_db
+    def test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        missing = unused_note_id()
+    
+        cross = owner_client.post(NOTES_URL, create_payload(owner, parent=foreign.pk), format="json")
+        absent = owner_client.post(NOTES_URL, create_payload(owner, parent=missing), format="json")
+    
+>       assert cross.status_code == absent.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:404: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+=============================== warnings summary ===============================
+app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable
+1 failed, 1 warning in 0.43s

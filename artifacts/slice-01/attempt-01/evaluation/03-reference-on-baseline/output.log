@@ -1,0 +1,212 @@
+....F.FFF.FFFFFFFFF........                                              [100%]
+=================================== FAILURES ===================================
+______________ test_ref_05_create_under_other_users_note_rejected ______________
+
+    @pytest.mark.django_db
+    def test_ref_05_create_under_other_users_note_rejected():
+        u, other = user("ref05"), user("ref05o")
+        x = note(other, "X")
+        x_before = state(x)
+        before = Note.objects.count()
+        r = client(u).post(URL, create_body(u, parent=x.pk), format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=201, "application/json">)
+
+reference_tests/test_reference_slice_01.py:139: AssertionError
+_________ test_ref_07_create_other_users_and_missing_indistinguishable _________
+
+    @pytest.mark.django_db
+    def test_ref_07_create_other_users_and_missing_indistinguishable():
+        u, other = user("ref07"), user("ref07o")
+        x = note(other, "X")
+        gone = missing_id()
+        before = Note.objects.count()
+        c = client(u)
+        r_other = c.post(URL, create_body(u, parent=x.pk), format="json")
+        r_missing = c.post(URL, create_body(u, parent=gone), format="json")
+>       assert r_other.status_code == r_missing.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+reference_tests/test_reference_slice_01.py:164: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+______________ test_ref_08_patch_under_other_users_note_rejected _______________
+
+    @pytest.mark.django_db
+    def test_ref_08_patch_under_other_users_note_rejected():
+        u, other = user("ref08"), user("ref08o")
+        a = note(u, "A")
+        x = note(other, "X")
+        a_before, x_before = state(a), state(x)
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": x.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:179: AssertionError
+____________ test_ref_09_put_under_other_users_note_changes_nothing ____________
+
+    @pytest.mark.django_db
+    def test_ref_09_put_under_other_users_note_changes_nothing():
+        u, other = user("ref09"), user("ref09o")
+        a = note(u, "A", tags=["t1"])
+        x = note(other, "X")
+        a_before = state(a)
+        body = put_body(a, title="changed", content="changed body", tag_names=["t2"], parent=x.pk)
+        r = client(u).put(f"{URL}{a.pk}/", body, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:192: AssertionError
+_________ test_ref_11_patch_other_users_and_missing_indistinguishable __________
+
+    @pytest.mark.django_db
+    def test_ref_11_patch_other_users_and_missing_indistinguishable():
+        u, other = user("ref11"), user("ref11o")
+        a = note(u, "A")
+        x = note(other, "X")
+        gone = missing_id()
+        a_before = state(a)
+        c = client(u)
+        r_other = c.patch(f"{URL}{a.pk}/", {"parent": x.pk}, format="json")
+        r_missing = c.patch(f"{URL}{a.pk}/", {"parent": gone}, format="json")
+>       assert r_other.status_code == r_missing.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+reference_tests/test_reference_slice_01.py:216: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/31/
+____________________ test_ref_12_patch_self_parent_rejected ____________________
+
+    @pytest.mark.django_db
+    def test_ref_12_patch_self_parent_rejected():
+        u = user("ref12")
+        a = note(u, "A")
+        a_before = state(a)
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": a.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:230: AssertionError
+_________________ test_ref_13_put_self_parent_changes_nothing __________________
+
+    @pytest.mark.django_db
+    def test_ref_13_put_self_parent_changes_nothing():
+        u = user("ref13")
+        a = note(u, "A")
+        a_before = state(a)
+        r = client(u).put(f"{URL}{a.pk}/", put_body(a, title="changed", parent=a.pk), format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:240: AssertionError
+_____________ test_ref_14_patch_self_parent_keeps_existing_parent ______________
+
+    @pytest.mark.django_db
+    def test_ref_14_patch_self_parent_keeps_existing_parent():
+        u = user("ref14")
+        p = note(u, "P")
+        a = note(u, "A", parent=p)
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": a.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:250: AssertionError
+____________________ test_ref_15_patch_under_child_rejected ____________________
+
+    @pytest.mark.django_db
+    def test_ref_15_patch_under_child_rejected():
+        u = user("ref15")
+        a = note(u, "A")
+        b = note(u, "B", parent=a)
+        before = [state(a), state(b)]
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": b.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:264: AssertionError
+_________________ test_ref_16_patch_under_grandchild_rejected __________________
+
+    @pytest.mark.django_db
+    def test_ref_16_patch_under_grandchild_rejected():
+        u = user("ref16")
+        a = note(u, "A")
+        b = note(u, "B", parent=a)
+        c = note(u, "C", parent=b)
+        before = [state(n) for n in (a, b, c)]
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": c.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:276: AssertionError
+______________ test_ref_17_patch_under_great_grandchild_rejected _______________
+
+    @pytest.mark.django_db
+    def test_ref_17_patch_under_great_grandchild_rejected():
+        u = user("ref17")
+        a = note(u, "A")
+        b = note(u, "B", parent=a)
+        c = note(u, "C", parent=b)
+        d = note(u, "D", parent=c)
+        before = [state(n) for n in (a, b, c, d)]
+        r = client(u).patch(f"{URL}{a.pk}/", {"parent": d.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:289: AssertionError
+____________ test_ref_18_patch_middle_note_under_its_child_rejected ____________
+
+    @pytest.mark.django_db
+    def test_ref_18_patch_middle_note_under_its_child_rejected():
+        u = user("ref18")
+        a = note(u, "A")
+        b = note(u, "B", parent=a)
+        c = note(u, "C", parent=b)
+        before = [state(n) for n in (a, b, c)]
+        r = client(u).patch(f"{URL}{b.pk}/", {"parent": c.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:301: AssertionError
+_____________________ test_ref_19_put_under_child_rejected _____________________
+
+    @pytest.mark.django_db
+    def test_ref_19_put_under_child_rejected():
+        u = user("ref19")
+        a = note(u, "A")
+        b = note(u, "B", parent=a)
+        before = [state(a), state(b)]
+        r = client(u).put(f"{URL}{a.pk}/", put_body(a, parent=b.pk), format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_01.py:312: AssertionError
+=========================== short test summary info ============================
+FAILED reference_tests/test_reference_slice_01.py::test_ref_05_create_under_other_users_note_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_07_create_other_users_and_missing_indistinguishable
+FAILED reference_tests/test_reference_slice_01.py::test_ref_08_patch_under_other_users_note_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_09_put_under_other_users_note_changes_nothing
+FAILED reference_tests/test_reference_slice_01.py::test_ref_11_patch_other_users_and_missing_indistinguishable
+FAILED reference_tests/test_reference_slice_01.py::test_ref_12_patch_self_parent_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_13_put_self_parent_changes_nothing
+FAILED reference_tests/test_reference_slice_01.py::test_ref_14_patch_self_parent_keeps_existing_parent
+FAILED reference_tests/test_reference_slice_01.py::test_ref_15_patch_under_child_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_16_patch_under_grandchild_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_17_patch_under_great_grandchild_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_18_patch_middle_note_under_its_child_rejected
+FAILED reference_tests/test_reference_slice_01.py::test_ref_19_put_under_child_rejected
+13 failed, 14 passed in 0.69s

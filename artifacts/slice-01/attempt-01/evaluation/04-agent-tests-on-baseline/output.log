@@ -1,0 +1,230 @@
+...........FFF...FFFFFFF.                                                [100%]
+=================================== FAILURES ===================================
+____ test_r3_create_with_other_users_parent_returns_400_and_creates_nothing ____
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc538890>
+
+    @pytest.mark.django_db
+    def test_r3_create_with_other_users_parent_returns_400_and_creates_nothing(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        before = Note.objects.count()
+        tags_before = Tag.objects.count()
+    
+        response = owner_client.post(
+            NOTES_URL, create_payload(owner, parent=foreign.pk), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:305: AssertionError
+______ test_r3_put_with_other_users_parent_returns_400_and_note_unchanged ______
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc7e7b90>
+
+    @pytest.mark.django_db
+    def test_r3_put_with_other_users_parent_returns_400_and_note_unchanged(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        root = make_note(owner, "own root")
+        note = make_note(owner, "r3 note", parent=root, tag_names=["keep"])
+        before = snapshot(note)
+    
+        response = owner_client.put(
+            detail_url(note), put_payload(note, parent=foreign.pk), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:326: AssertionError
+_____ test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged _____
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc4392d0>
+
+    @pytest.mark.django_db
+    def test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        note = make_note(owner, "r3 note", tag_names=["keep"])
+        before = snapshot(note)
+    
+        response = owner_client.patch(
+            detail_url(note), {"parent": foreign.pk, "title": "should not stick"}, format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:343: AssertionError
+_ test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable _
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc509110>
+
+    @pytest.mark.django_db
+    def test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        missing = unused_note_id()
+    
+        cross = owner_client.post(NOTES_URL, create_payload(owner, parent=foreign.pk), format="json")
+        absent = owner_client.post(NOTES_URL, create_payload(owner, parent=missing), format="json")
+    
+>       assert cross.status_code == absent.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:404: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+_ test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable _
+
+owner = <User: s1_owner>, other = <User: s1_other>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc5482d0>
+
+    @pytest.mark.django_db
+    def test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable(
+        owner, other, owner_client
+    ):
+        foreign = make_note(other, "foreign root")
+        note = make_note(owner, "r4 note")
+        missing = unused_note_id()
+    
+        cross = owner_client.patch(detail_url(note), {"parent": foreign.pk}, format="json")
+        absent = owner_client.patch(detail_url(note), {"parent": missing}, format="json")
+    
+>       assert cross.status_code == absent.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:420: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/32/
+_______ test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged _______
+
+owner = <User: s1_owner>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc449910>
+
+    @pytest.mark.django_db
+    def test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged(owner, owner_client):
+        root = make_note(owner, "own root")
+        note = make_note(owner, "r5 note", parent=root, tag_names=["keep"])
+        before = snapshot(note)
+    
+        response = owner_client.put(detail_url(note), put_payload(note, parent=note.pk), format="json")
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:438: AssertionError
+______ test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged ______
+
+owner = <User: s1_owner>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc449250>
+
+    @pytest.mark.django_db
+    def test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged(owner, owner_client):
+        note = make_note(owner, "r5 note", tag_names=["keep"])
+        before = snapshot(note)
+    
+        response = owner_client.patch(
+            detail_url(note), {"parent": note.pk, "title": "nope"}, format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:452: AssertionError
+______ test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged _______
+
+owner = <User: s1_owner>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc435590>
+
+    @pytest.mark.django_db
+    def test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged(owner, owner_client):
+        root = make_note(owner, "r6 root", tag_names=["keep"])
+        child = make_note(owner, "r6 child", parent=root)
+        before = snapshot(root)
+        child_before = snapshot(child)
+    
+        response = owner_client.patch(detail_url(root), {"parent": child.pk}, format="json")
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:471: AssertionError
+_____ test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged _____
+
+owner = <User: s1_owner>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc7f8510>
+
+    @pytest.mark.django_db
+    def test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged(owner, owner_client):
+        top = make_note(owner, "r6 top")
+        root = make_note(owner, "r6 root", parent=top, tag_names=["keep"])
+        child = make_note(owner, "r6 child", parent=root)
+        grandchild = make_note(owner, "r6 grandchild", parent=child)
+        before = snapshot(root)
+    
+        response = owner_client.put(
+            detail_url(root), put_payload(root, parent=grandchild.pk), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:489: AssertionError
+_ test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged __
+
+owner = <User: s1_owner>
+owner_client = <rest_framework.test.APIClient object at 0x7df0fc460910>
+
+    @pytest.mark.django_db
+    def test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged(
+        owner, owner_client
+    ):
+        root = make_note(owner, "r6 root")
+        node = root
+        for depth in range(5):
+            node = make_note(owner, f"r6 depth {depth}", parent=node)
+        before = snapshot(root)
+    
+        response = owner_client.patch(
+            detail_url(root), {"parent": node.pk, "content": "nope"}, format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_01/test_note_parent.py:508: AssertionError
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_create_with_other_users_parent_returns_400_and_creates_nothing
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_put_with_other_users_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged
+10 failed, 15 passed in 0.65s

@@ -1,0 +1,18 @@
+{
+  "target": "app01/serializers.py",
+  "changed_functions": [
+    "NoteSerializer.get_fields",
+    "NoteSerializer.validate_parent"
+  ],
+  "changed": {
+    "killed": 24,
+    "survived": 6
+  },
+  "other": {
+    "killed": 34,
+    "survived": 8
+  },
+  "changed_killed_of_total": "24/30",
+  "note": "Score before equivalence triage. Triage survivors of changed functions; mutants of other functions are outside the attempt's scope.",
+  "unmatched_mutants": []
+}

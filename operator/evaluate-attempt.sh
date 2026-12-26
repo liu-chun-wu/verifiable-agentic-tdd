@@ -10,7 +10,8 @@
 #                        counterexamples go to the private counterexamples.json, and reference-summary.json
 #                        gains a "properties" section with counts only. Without the flag nothing changes.
 #
-# Hidden-reference runs (02, 03) are recorded in the git-ignored operator/references/evaluations/<attempt>/,
+# Hidden-reference runs (02, 03) are recorded in the git-ignored operator/references/evaluations/<name>/
+# (<slice>-<attempt> for formal attempts, the pilot folder name for pilots),
 # so reference source never enters artifacts/. ARTIFACT_DIR/evaluation/ receives runs 01, 04, 05,
 # diff-coverage.json (D41), and reference-summary.json (exit codes and pass/fail counts only). Snapshots are packed or slimmed
 # per the CLAUDE.md retention policy.
@@ -24,7 +25,10 @@ EPY=~/ngtdd-workspace/evaluator/.venv/bin/python
 [ -z "$PROPS" ] || "$EPY" -c "import hypothesis" || { echo "evaluator environment lacks Hypothesis: $EPY"; exit 1; }
 P=~/projects/software_testing_final_project
 PY=~/ngtdd-workspace/NoteGenius/.venv/bin/python
-EV="$ATT/evaluation"; PRIV="$P/operator/references/evaluations/$(basename "$ATT")"
+# Private-record name: pilot folders keep their own name (pilot-05); formal attempts get
+# <slice>-<attempt> (slice-01-attempt-01), so attempt-01 of different slices cannot collide.
+NAME=$(basename "$ATT"); case "$NAME" in attempt-*) NAME="$(basename "$(dirname "$ATT")")-$NAME";; esac
+EV="$ATT/evaluation"; PRIV="$P/operator/references/evaluations/$NAME"
 test ! -e "$EV"; test ! -e "$PRIV"; mkdir -p "$EV" "$PRIV"
 git -C "$P" check-ignore -q "$PRIV" || { echo "refusing: $PRIV is not git-ignored"; exit 1; }
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT

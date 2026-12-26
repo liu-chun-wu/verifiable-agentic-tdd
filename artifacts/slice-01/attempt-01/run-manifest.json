@@ -1,0 +1,129 @@
+{
+  "slice_id": "slice-01",
+  "attempt_id": "attempt-01",
+  "workflow": "formal-d45",
+  "stage": "first-pass",
+  "status": "decided: accepted with known limitations L1-L4; PR #12 merged into main as 3f40927 (D50)",
+  "purpose": "S1 first formal slice: parent-note validation on note create and update (D49)",
+  "specification_version": "S1 v1",
+  "specification_sha256": "700dee62fb72c21b8c3c6be8dba4d338eb850adafe1c70a4411a85ab727a7776",
+  "reference_sha256": "1a9e000cbc73b184f10d28238824d45bbc16de6b04bd1b1205fc38ce2600359a",
+  "reference_test_sha256": "ef8ddf4a9dfcbb5c4540d1562df030dd1be730df0d39947accc317d328685458",
+  "reference_frozen_at": "2026-12-26 (before launch; files made read-only)",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "operator_settings_sha256": "63d420814791006f8b9ea1d3a94a50c4687676f27bfc2561e27620b33bcdbe06",
+  "reference_exposure": "not exposed: references unreadable to the agent (D11), no GitHub access (D30)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "starting_revision": "00e1c164156a1523f65cdaac9757a58d1d66f239",
+  "branch": "slice-01-parent-validation",
+  "prompt": "operator/prompts/slice-01-attempt-01.txt (drafted by the operator assistant from pilot-06, approved by the student before launch, D49)",
+  "prompt_sha256": "31a1584637ea0320b4498ea561c0497ee38b7393892a6d5cbf8622c2e55f9a02",
+  "command_sheet_sha256": "0db747992da7f6b92b14198abf60367b099528c2775f2aef28ff4be2ce947c5d",
+  "installed_config": "installed-config.sha256 (identical to pilot-06)",
+  "authorization_record": "operator/decisions.md D49",
+  "issue_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/issues/11",
+  "runtime": "Claude Code 2.1.358",
+  "candidate_revision_or_snapshot": "2abdec91d968e22c4786af4d5ef99dc90e65299b",
+  "tdd_result_commit": "d4527d2187f146c46d55633ea51b38835bddc95d",
+  "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/12",
+  "started_at": "2026-12-26T10:45:48Z",
+  "finished_at": "2026-12-26T10:51:02Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 1.91,
+  "num_turns": 85,
+  "permission_denials": [
+    "four compound Bash commands not on the allow list (a shell loop recording all 25 RED runs at once, a verification-output scan, an inline Python script that filled the cycle log, and a cycle-log validity check); the agent used allowed single commands and the Edit tool instead; details in transcript.jsonl"
+  ],
+  "stderr": "stderr.txt: the Claude Code 2.1.358 sandbox notice that sandboxed commands cannot read SSH and cloud credentials by default; no error",
+  "reviews": {
+    "comments_verified_equal_to_files": true,
+    "comment_urls": {
+      "code-reviewer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/12#issuecomment-8091257940",
+      "pr-test-analyzer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/12#issuecomment-8091267315"
+    },
+    "code-reviewer": "APPROVE; CR-01 (low, untested visited-set guard), CR-02 (low, PUT tag result unchecked); Q1 concurrency, Q2 batched implementation",
+    "pr-test-analyzer": "no critical findings; F1 important (untested visited-set guard), F2-F8 nice-to-have, info or questions"
+  },
+  "ci": {
+    "run": "ci/run-51937223102.json",
+    "conclusion": "success",
+    "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/12"
+  },
+  "red_gate_check": {
+    "tool": "operator/tdd-check.py",
+    "file": "tdd-check.json",
+    "verdict": "pass",
+    "behavior_cycles": 10,
+    "valid_red": 10,
+    "characterization": 15,
+    "post_implementation": 0,
+    "timeline": "last RED 10:47:53Z; first record with changed implementation R3-01-green 10:48:56Z"
+  },
+  "evaluation": {
+    "order": "before the push (D45): evaluation finished before publish at 10:51:41Z",
+    "01-replay-suite-on-candidate": "28 passed",
+    "02-reference-on-candidate": "27 passed (private record)",
+    "03-reference-on-baseline": "13 failed, 14 passed (private record)",
+    "04-agent-tests-on-baseline": "10 failed, 15 passed",
+    "05-agent-only-coverage-run": "25 passed",
+    "agent_only_coverage": "statements 171/264, branches 18/54 (fixed scope)",
+    "diff_coverage": "statements 16/16, branches 6/6 (evaluation/diff-coverage.json)"
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "18/19",
+    "all": "25/27",
+    "missing": [
+      "REF-21 (mandatory): no test moves a note under its grandparent",
+      "REF-04 (optional): no test creates a note under a nested own note"
+    ]
+  },
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1 (CI run 51937223102)",
+    "target": "app01/serializers.py",
+    "killing_suite": "app01/tests/agent/slice_01",
+    "generated": 72,
+    "in_changed_code": 30,
+    "killed": 24,
+    "equivalent": 5,
+    "real_survivors": 1,
+    "outside_scope": {
+      "killed": 34,
+      "survived": 8
+    },
+    "score": "24/25",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "review_isolation": {
+    "file": "review-isolation.json",
+    "pass": true,
+    "reads": {
+      "code-reviewer": 38,
+      "pr-test-analyzer": 38
+    }
+  },
+  "human_review": "human-review.md (decided by the student, 2026-12-26)",
+  "decision_record": "operator/decisions.md D50",
+  "merge": {
+    "merge_commit": "3f409272a3733345f1323feb75945ce65551b63b",
+    "merged_at": "2026-12-26T12:14:40Z",
+    "merged_by": "student",
+    "method": "merge commit (parents 00e1c16, d4527d2)"
+  },
+  "reference_release": "operator/released-references/slice-01/ (D50)"
+}

@@ -1,0 +1,287 @@
+{
+ "specification": "S1 v1",
+ "attempt": "slice-01/attempt-01",
+ "stage": "first-pass",
+ "reference": "operator/references/slice-01/slice-01-reference.md (unreleased; unreadable to the agent, D11)",
+ "method": "Guide G2: each row checked for the input exercised and the assertions on response and persisted state; operator assistant, 2026-12-26, while CI ran (D45)",
+ "rows": [
+  {
+   "ref": "REF-01",
+   "req": "S1-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r1_create_without_parent_key_returns_201_with_null_parent"
+   ],
+   "covered": true,
+   "note": "201; parent null in response and database; owner is the session user"
+  },
+  {
+   "ref": "REF-02",
+   "req": "S1-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r1_create_with_null_parent_returns_201_with_null_parent"
+   ],
+   "covered": true,
+   "note": "201; parent null in response and database"
+  },
+  {
+   "ref": "REF-03",
+   "req": "S1-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r2_create_with_own_parent_stores_parent"
+   ],
+   "covered": true,
+   "note": "201; parent stored; owner is the session user"
+  },
+  {
+   "ref": "REF-04",
+   "req": "S1-R2",
+   "mandatory": false,
+   "tests": [],
+   "covered": false,
+   "note": "missing: no test creates a note under an own note that itself has a parent"
+  },
+  {
+   "ref": "REF-05",
+   "req": "S1-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r3_create_with_other_users_parent_returns_400_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "400, parent key; note and tag counts unchanged; the other user's note gains no child"
+  },
+  {
+   "ref": "REF-06",
+   "req": "S1-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_with_missing_parent_returns_400_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "400, parent key; note count unchanged"
+  },
+  {
+   "ref": "REF-07",
+   "req": "S1-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r4_create_missing_and_cross_user_parent_responses_are_indistinguishable"
+   ],
+   "covered": true,
+   "note": "both 400; same keys; bodies equal after masking the submitted id (same masking as the reference); counts asserted in REF-05/REF-06 tests"
+  },
+  {
+   "ref": "REF-08",
+   "req": "S1-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r3_patch_with_other_users_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "400, parent key; full snapshot unchanged, also with a title in the same request; the other user's note is not re-checked"
+  },
+  {
+   "ref": "REF-09",
+   "req": "S1-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r3_put_with_other_users_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "PUT with new title, content and tags; 400; full snapshot including tag links unchanged"
+  },
+  {
+   "ref": "REF-10",
+   "req": "S1-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r4_patch_with_missing_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "400, parent key; snapshot unchanged"
+  },
+  {
+   "ref": "REF-11",
+   "req": "S1-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r4_update_missing_and_cross_user_parent_responses_are_indistinguishable"
+   ],
+   "covered": true,
+   "note": "PATCH; both 400; bodies equal after masking"
+  },
+  {
+   "ref": "REF-12",
+   "req": "S1-R5",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r5_patch_with_own_id_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "top-level note; 400; snapshot unchanged"
+  },
+  {
+   "ref": "REF-13",
+   "req": "S1-R5",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "PUT with other valid fields; 400; snapshot unchanged"
+  },
+  {
+   "ref": "REF-14",
+   "req": "S1-R5",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r5_put_with_own_id_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "the note already has a parent and keeps it (PUT instead of PATCH)"
+  },
+  {
+   "ref": "REF-15",
+   "req": "S1-R6",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_child_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "loop length 2; both notes unchanged"
+  },
+  {
+   "ref": "REF-16",
+   "req": "S1-R6",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "loop length 3 (PUT instead of PATCH); updated note unchanged"
+  },
+  {
+   "ref": "REF-17",
+   "req": "S1-R6",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r6_patch_with_deep_descendant_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "loop length 6, beyond the reference's 4; updated note unchanged"
+  },
+  {
+   "ref": "REF-18",
+   "req": "S1-R6",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "the updated note has its own parent, so it is a middle note"
+  },
+  {
+   "ref": "REF-19",
+   "req": "S1-R6",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r6_put_with_grandchild_as_parent_returns_400_and_note_unchanged"
+   ],
+   "covered": true,
+   "note": "descendant on PUT"
+  },
+  {
+   "ref": "REF-20",
+   "req": "S1-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r2_patch_move_under_sibling_or_ancestor_is_not_a_loop"
+   ],
+   "covered": true,
+   "note": "moves a grandchild under its parent's sibling (an own non-descendant in the same tree); same partition as the sibling row"
+  },
+  {
+   "ref": "REF-21",
+   "req": "S1-R2",
+   "mandatory": true,
+   "tests": [],
+   "covered": false,
+   "note": "missing: the agent's ancestor case moves a note under its current parent (distance 1); no test moves a note under a grandparent"
+  },
+  {
+   "ref": "REF-22",
+   "req": "S1-R2",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r2_put_with_own_parent_stores_parent"
+   ],
+   "covered": true,
+   "note": "PUT under an unrelated own note; 200; stored"
+  },
+  {
+   "ref": "REF-23",
+   "req": "S1-R2",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r2_patch_move_under_sibling_or_ancestor_is_not_a_loop"
+   ],
+   "covered": true,
+   "note": "second request sets the current parent again; 200"
+  },
+  {
+   "ref": "REF-24",
+   "req": "S1-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r1_patch_with_null_parent_removes_parent",
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r1_put_with_null_parent_removes_parent"
+   ],
+   "covered": true,
+   "note": "PATCH and PUT with null; 200; parent cleared"
+  },
+  {
+   "ref": "REF-25",
+   "req": "S1-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_r1_patch_without_parent_key_leaves_parent_unchanged"
+   ],
+   "covered": true,
+   "note": "200; parent kept; title changed"
+  },
+  {
+   "ref": "REF-26",
+   "req": "S1-R1",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_def_patch_without_parent_key_does_not_check_stored_cross_user_parent"
+   ],
+   "covered": true,
+   "note": "stored cross-user parent kept; title changed"
+  },
+  {
+   "ref": "REF-27",
+   "req": "preserved",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_01/test_note_parent.py::test_preserved_delete_parent_clears_children_parent"
+   ],
+   "covered": true,
+   "note": "204; child keeps existing with parent null"
+  }
+ ],
+ "agent_tests_beyond_reference": [
+  "app01/tests/agent/slice_01/test_note_parent.py::test_def_put_without_parent_key_does_not_check_stored_loop: a PUT without a parent key on a note inside a stored loop succeeds (specification definition on requests without parent; the stored loop itself is out of scope)"
+ ],
+ "summary": {
+  "mandatory": "18/19",
+  "all": "25/27",
+  "missing": [
+   "REF-04 (optional)",
+   "REF-21 (mandatory)"
+  ]
+ }
+}
