@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_37: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -18,7 +18,7 @@
+     # ➤ 檢查密碼長度
+     if not password or len(password) < 6:
+         error_dict[
+-            'password'] = "Password must be at least 6 characters long."
++            'password'] = "password must be at least 6 characters long."
+ 
+     # ➤ 如果有任何錯誤，直接回傳
+     if error_dict:

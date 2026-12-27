@@ -1,0 +1,621 @@
+{
+  "tool": "operator/tdd-check.py",
+  "generated_at": "2026-12-26T12:34:29.767925+00:00",
+  "slice_id": "slice-02",
+  "attempt_id": "attempt-01",
+  "start_sha": "3f409272a3733345f1323feb75945ce65551b63b",
+  "candidate_sha": "a61e5cf24cb822f1bb61cd336a2e4a52d18ec41a",
+  "records": 36,
+  "red_records": 22,
+  "green_records": 10,
+  "implementation_files_changed": [
+    "app01/views.py"
+  ],
+  "test_counts": {
+    "characterization/already-green": 12,
+    "behavior-development/valid-behavioral-failure": 10
+  },
+  "red_observation": {
+    "behavior_cycles": 10,
+    "valid_red": 10
+  },
+  "checks": {
+    "red_runs_on_start_implementation": true,
+    "red_before_first_implementation_change": true,
+    "tests_unchanged_after_implementation_began": true,
+    "log_consistent_with_exit_codes": true,
+    "valid_red_has_green": true,
+    "no_behavior_test_green_at_red_gate": true,
+    "regression_after_last_green": true,
+    "every_red_record_logged": true,
+    "candidate_matches_last_record": true,
+    "output_logs_match_recorded_hashes": true
+  },
+  "timeline": {
+    "last_red": {
+      "name": "PRES-02-red",
+      "started_at": "2026-12-26T12:30:48.417479+00:00",
+      "finished_at": "2026-12-26T12:30:49.266240+00:00"
+    },
+    "first_record_with_changed_implementation": {
+      "name": "R2-01-green",
+      "started_at": "2026-12-26T12:31:35.245419+00:00",
+      "files": [
+        "app01/views.py"
+      ]
+    },
+    "first_green": {
+      "name": "R2-01-green",
+      "started_at": "2026-12-26T12:31:35.245419+00:00"
+    }
+  },
+  "tests": [
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes",
+      "requirement_ids": [
+        "S2-R1",
+        "S2-DEF-changes-nothing"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:17.498870+00:00",
+      "red_finished_at": "2026-12-26T12:30:18.432794+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "6 passed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images",
+      "requirement_ids": [
+        "S2-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:23.034103+00:00",
+      "red_finished_at": "2026-12-26T12:30:23.986585+00:00",
+      "green_started_at": "2026-12-26T12:31:35.245419+00:00",
+      "green_finished_at": "2026-12-26T12:31:36.116805+00:00",
+      "red_excerpt": [
+        ">       assert sorted(item[\"id\"] for item in body) == sorted(img.pk for img in own_images)",
+        "E       assert [1, 2, 3, 4] == [1, 2, 3]",
+        "E         ",
+        "E         Left contains one more item: 4",
+        "E         Use -v to get more diff",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images",
+        "1 failed, 1 warning in 0.44s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images",
+      "requirement_ids": [
+        "S2-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:24.171837+00:00",
+      "red_finished_at": "2026-12-26T12:30:25.121931+00:00",
+      "green_started_at": "2026-12-26T12:31:36.335771+00:00",
+      "green_finished_at": "2026-12-26T12:31:37.203540+00:00",
+      "red_excerpt": [
+        ">       assert response.json() == []",
+        "E       AssertionError: assert [{'id': 1, 'i...:24.790252Z'}] == []",
+        "E         ",
+        "E         Left contains one more item: {'id': 1, 'image': 'http://testserver/media/note_images/foreign.png', 'uploaded_at': '2026-12-26T12:30:24.790252Z'}",
+        "E         Use -v to get more diff",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images",
+        "1 failed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.36s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_retrieve_returns_200_with_image",
+      "requirement_ids": [
+        "S2-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:25.290573+00:00",
+      "red_finished_at": "2026-12-26T12:30:26.251079+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_put_returns_200_and_stores_new_file",
+      "requirement_ids": [
+        "S2-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:26.449622+00:00",
+      "red_finished_at": "2026-12-26T12:30:27.362080+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_patch_returns_200_and_stores_new_file",
+      "requirement_ids": [
+        "S2-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:27.534699+00:00",
+      "red_finished_at": "2026-12-26T12:30:28.483562+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_patch_without_image_returns_200_and_keeps_image",
+      "requirement_ids": [
+        "S2-R3",
+        "S2-DEF-image-unchanged"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:28.626413+00:00",
+      "red_finished_at": "2026-12-26T12:30:29.540870+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_delete_returns_204_and_removes_image",
+      "requirement_ids": [
+        "S2-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-05-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:29.722690+00:00",
+      "red_finished_at": "2026-12-26T12:30:30.584645+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_retrieve_other_users_image_returns_404",
+      "requirement_ids": [
+        "S2-R4",
+        "S2-DEF-image-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:32.421554+00:00",
+      "red_finished_at": "2026-12-26T12:30:33.351723+00:00",
+      "green_started_at": "2026-12-26T12:31:37.368823+00:00",
+      "green_finished_at": "2026-12-26T12:31:38.209238+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_retrieve_other_users_image_returns_404",
+        "1 failed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.34s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged",
+      "requirement_ids": [
+        "S2-R4",
+        "S2-DEF-image-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:33.522429+00:00",
+      "red_finished_at": "2026-12-26T12:30:34.457562+00:00",
+      "green_started_at": "2026-12-26T12:31:38.405243+00:00",
+      "green_finished_at": "2026-12-26T12:31:39.247915+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.35s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_patch_other_users_image_returns_404_and_image_unchanged",
+      "requirement_ids": [
+        "S2-R4",
+        "S2-DEF-image-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:34.635670+00:00",
+      "red_finished_at": "2026-12-26T12:30:35.638571+00:00",
+      "green_started_at": "2026-12-26T12:31:39.476077+00:00",
+      "green_finished_at": "2026-12-26T12:31:40.329621+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_patch_other_users_image_returns_404_and_image_unchanged",
+        "1 failed, 1 warning in 0.45s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_delete_other_users_image_returns_404_and_image_unchanged",
+      "requirement_ids": [
+        "S2-R4",
+        "S2-DEF-image-unchanged"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R4-04-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R4-04-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:35.783093+00:00",
+      "red_finished_at": "2026-12-26T12:30:36.688710+00:00",
+      "green_started_at": "2026-12-26T12:31:40.513232+00:00",
+      "green_finished_at": "2026-12-26T12:31:41.387759+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 404",
+        "E       assert 204 == 404",
+        "E        +  where 204 = <Response status_code=204>.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_delete_other_users_image_returns_404_and_image_unchanged",
+        "1 failed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_retrieve_other_users_image_matches_missing_image",
+      "requirement_ids": [
+        "S2-R5",
+        "S2-DEF-404-body"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:36.887174+00:00",
+      "red_finished_at": "2026-12-26T12:30:37.782230+00:00",
+      "green_started_at": "2026-12-26T12:31:41.599154+00:00",
+      "green_finished_at": "2026-12-26T12:31:42.458692+00:00",
+      "red_excerpt": [
+        ">       _assert_indistinguishable(cross, absent)",
+        ">       assert cross.status_code == absent.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "E        +  and   404 = <Response status_code=404, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_retrieve_other_users_image_matches_missing_image",
+        "1 failed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_put_other_users_image_matches_missing_image",
+      "requirement_ids": [
+        "S2-R5",
+        "S2-DEF-404-body"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:37.957152+00:00",
+      "red_finished_at": "2026-12-26T12:30:38.937276+00:00",
+      "green_started_at": "2026-12-26T12:31:42.671800+00:00",
+      "green_finished_at": "2026-12-26T12:31:43.534374+00:00",
+      "red_excerpt": [
+        ">       _assert_indistinguishable(cross, absent)",
+        ">       assert cross.status_code == absent.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "E        +  and   404 = <Response status_code=404, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_put_other_users_image_matches_missing_image",
+        "1 failed, 1 warning in 0.47s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.37s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_patch_other_users_image_matches_missing_image",
+      "requirement_ids": [
+        "S2-R5",
+        "S2-DEF-404-body"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:39.131189+00:00",
+      "red_finished_at": "2026-12-26T12:30:40.062483+00:00",
+      "green_started_at": "2026-12-26T12:31:43.699345+00:00",
+      "green_finished_at": "2026-12-26T12:31:44.554941+00:00",
+      "red_excerpt": [
+        ">       _assert_indistinguishable(cross, absent)",
+        ">       assert cross.status_code == absent.status_code == 404",
+        "E       assert 200 == 404",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "E        +  and   404 = <Response status_code=404, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_patch_other_users_image_matches_missing_image",
+        "1 failed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.36s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image",
+      "requirement_ids": [
+        "S2-R5",
+        "S2-DEF-404-body"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-04-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-04-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-26T12:30:40.224098+00:00",
+      "red_finished_at": "2026-12-26T12:30:41.140027+00:00",
+      "green_started_at": "2026-12-26T12:31:44.710333+00:00",
+      "green_finished_at": "2026-12-26T12:31:45.564864+00:00",
+      "red_excerpt": [
+        ">       _assert_indistinguishable(cross, absent)",
+        ">       assert cross.status_code == absent.status_code == 404",
+        "E       assert 204 == 404",
+        "E        +  where 204 = <Response status_code=204>.status_code",
+        "E        +  and   404 = <Response status_code=404, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image",
+        "1 failed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.36s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_own_note_returns_201_and_attaches_image",
+      "requirement_ids": [
+        "S2-R6"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:42.952950+00:00",
+      "red_finished_at": "2026-12-26T12:30:43.867894+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_other_users_note_returns_404_and_creates_nothing",
+      "requirement_ids": [
+        "S2-R6",
+        "S2-DEF-changes-nothing"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:44.048930+00:00",
+      "red_finished_at": "2026-12-26T12:30:44.978931+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_missing_note_returns_404_and_creates_nothing",
+      "requirement_ids": [
+        "S2-R6",
+        "S2-DEF-changes-nothing"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:45.155173+00:00",
+      "red_finished_at": "2026-12-26T12:30:46.053888+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_without_note_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S2-R6",
+        "S2-DEF-changes-nothing"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:46.260511+00:00",
+      "red_finished_at": "2026-12-26T12:30:47.148454+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_preserved_note_response_images_field_lists_note_images",
+      "requirement_ids": [
+        "S2-PRESERVED-images-field"
+      ],
+      "kind": "characterization",
+      "red_record": "PRES-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:47.333256+00:00",
+      "red_finished_at": "2026-12-26T12:30:48.238451+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_02/test_note_image_access.py::test_preserved_deleting_note_deletes_its_images",
+      "requirement_ids": [
+        "S2-PRESERVED-cascade"
+      ],
+      "kind": "characterization",
+      "red_record": "PRES-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-26T12:30:48.417479+00:00",
+      "red_finished_at": "2026-12-26T12:30:49.266240+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.35s"
+      ],
+      "green_excerpt": null
+    }
+  ],
+  "other_records": [
+    {
+      "name": "regression-01",
+      "kind": "regression",
+      "exit_code": 0,
+      "started_at": "2026-12-26T12:31:47.387272+00:00",
+      "finished_at": "2026-12-26T12:31:48.578844+00:00",
+      "excerpt": [
+        "55 passed, 1 warning in 0.68s"
+      ]
+    },
+    {
+      "name": "verify-check",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T12:31:59.224808+00:00",
+      "finished_at": "2026-12-26T12:31:59.766978+00:00",
+      "excerpt": []
+    },
+    {
+      "name": "verify-coverage-run",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T12:32:00.176221+00:00",
+      "finished_at": "2026-12-26T12:32:01.988073+00:00",
+      "excerpt": [
+        "55 passed, 1 warning in 1.12s"
+      ]
+    },
+    {
+      "name": "verify-coverage-report",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-26T12:32:03.611560+00:00",
+      "finished_at": "2026-12-26T12:32:03.683041+00:00",
+      "excerpt": []
+    }
+  ],
+  "verdict": {
+    "red_gate": "pass",
+    "failures": []
+  }
+}

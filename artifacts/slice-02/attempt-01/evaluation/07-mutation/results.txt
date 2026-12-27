@@ -1,0 +1,149 @@
+    app01.views.xǁUserViewSetǁcreate__mutmut_1: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_2: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_3: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_4: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_5: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_6: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_7: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_8: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_9: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_10: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_11: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_12: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_13: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_14: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_15: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_16: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_17: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_18: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_19: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_20: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_21: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_22: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_23: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_24: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_25: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_26: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_27: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_28: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_29: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_30: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_31: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_32: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_33: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_34: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_35: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_36: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_37: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_38: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_39: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_40: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_41: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_42: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_43: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_44: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_45: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_46: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_47: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_48: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_49: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_50: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_51: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_52: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_53: no tests
+    app01.views.xǁUserViewSetǁcreate__mutmut_54: no tests
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_1: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_2: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_3: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_4: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_5: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_6: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_7: killed
+    app01.views.xǁNoteViewSetǁget_queryset__mutmut_8: killed
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_1: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_2: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_3: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_4: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_5: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_6: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_7: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_8: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_9: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_10: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_11: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_12: no tests
+    app01.views.xǁNoteViewSetǁperform_create__mutmut_13: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_1: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_2: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_3: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_4: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_5: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_6: no tests
+    app01.views.xǁNoteViewSetǁperform_update__mutmut_7: no tests
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_1: killed
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_2: killed
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_3: killed
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_4: killed
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_5: killed
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_6: survived
+    app01.views.xǁNoteViewSetǁperform_destroy__mutmut_7: survived
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_1: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_2: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_3: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_4: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_5: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_6: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_7: no tests
+    app01.views.xǁTagViewSetǁget_queryset__mutmut_8: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_1: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_2: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_3: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_4: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_5: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_6: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_7: no tests
+    app01.views.xǁTagViewSetǁperform_create__mutmut_8: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_1: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_2: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_3: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_4: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_5: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_6: no tests
+    app01.views.xǁTagViewSetǁperform_update__mutmut_7: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_1: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_2: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_3: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_4: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_5: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_6: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_7: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_8: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_9: no tests
+    app01.views.xǁTagViewSetǁperform_destroy__mutmut_10: no tests
+    app01.views.xǁNoteImageViewSetǁget_queryset__mutmut_1: killed
+    app01.views.xǁNoteImageViewSetǁget_queryset__mutmut_2: killed
+    app01.views.xǁNoteImageViewSetǁget_queryset__mutmut_3: killed
+    app01.views.xǁNoteImageViewSetǁget_queryset__mutmut_4: killed
+    app01.views.xǁNoteImageViewSetǁget_queryset__mutmut_5: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_1: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_2: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_3: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_4: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_5: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_6: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_7: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_8: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_9: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_10: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_11: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_12: survived
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_13: survived
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_14: survived
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_15: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_16: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_17: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_18: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_19: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_20: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_21: killed
+    app01.views.xǁNoteImageViewSetǁperform_create__mutmut_22: killed

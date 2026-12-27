@@ -1,0 +1,15 @@
+--- a/backend/app01/views.py
++++ b/backend/app01/views.py
+@@ -201,6 +201,12 @@
+     parser_classes = [MultiPartParser, FormParser]
+     permission_classes = [IsSessionAuthenticated]  # ✅ 使用自訂 session 權限檢查
+ 
++    def get_queryset(self):
++        # S2-R2/R4/R5: only images whose note the session user owns are
++        # visible. Another user's image then 404s exactly like a missing id.
++        user_id = self.request.session.get('user_id')
++        return NoteImage.objects.filter(note__user_id=user_id)
++
+     def perform_create(self, serializer):
+         user_id = self.request.session.get('user_id')
+         note_id = self.request.data.get('note')

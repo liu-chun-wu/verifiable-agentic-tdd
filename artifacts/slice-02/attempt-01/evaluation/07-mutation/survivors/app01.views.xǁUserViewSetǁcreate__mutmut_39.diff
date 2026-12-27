@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_39: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -22,7 +22,7 @@
+ 
+     # ➤ 如果有任何錯誤，直接回傳
+     if error_dict:
+-        raise ValidationError(error_dict)
++        raise ValidationError(None)
+ 
+     # ✅ 全部通過才進行序列化與儲存
+     serializer = self.get_serializer(data=data)

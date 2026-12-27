@@ -1,0 +1,12 @@
+# app01.views.xǁNoteViewSetǁperform_create__mutmut_6: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -1,7 +1,7 @@
+ def perform_create(self, serializer):
+     user_id = self.request.session.get('user_id')
+     if not user_id:
+-        raise ValidationError("使用者未登入")
++        raise ValidationError(None)
+     user = get_object_or_404(User, id=user_id)
+     serializer.save(
+         user=user)  # ✅ 改為傳 user instance，搭配 NoteSerializer 裡的 user 欄位

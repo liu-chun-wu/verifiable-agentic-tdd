@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_17: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -9,7 +9,7 @@
+ 
+     # ➤ 檢查 username 是否重複
+     if username and User.objects.filter(username=username).exists():
+-        error_dict['username'] = '帳號已存在，請使用其他帳號名稱。'
++        error_dict['username'] = None
+ 
+     # ➤ 檢查 email 是否重複
+     if email and User.objects.filter(email=email).exists():

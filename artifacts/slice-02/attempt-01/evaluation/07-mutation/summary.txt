@@ -1,0 +1,15 @@
+config review-input/slice-02/attempt-01/mutation.json; target app01/views.py; tests app01/tests/agent/slice_02/
+mutmut 3.8.1
+target sha256 156c6e64f314b3179dc54499a2b5f69c90ed9f2c32ca9fa40b59ea010fb504bc
+== unmutated run
+27 passed, 1 warning in 1.65s
+elapsed_seconds 8
+== status counts
+     37 killed
+    107 no tests
+      5 survived
+== mutants by scope (before equivalence triage)
+changed functions: NoteImageViewSet.get_queryset
+changed: killed 5
+other: killed 32, no tests 107, survived 5
+changed functions killed: 5/5

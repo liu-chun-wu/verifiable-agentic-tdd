@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_23: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -13,7 +13,7 @@
+ 
+     # ➤ 檢查 email 是否重複
+     if email and User.objects.filter(email=email).exists():
+-        error_dict['email'] = 'Email 已存在，請使用其他 Email。'
++        error_dict['email'] = None
+ 
+     # ➤ 檢查密碼長度
+     if not password or len(password) < 6:

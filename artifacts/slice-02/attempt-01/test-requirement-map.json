@@ -1,0 +1,297 @@
+{
+ "specification": "S2 v1",
+ "attempt": "slice-02/attempt-01",
+ "stage": "first-pass",
+ "reference": "operator/references/slice-02/slice-02-reference.md (unreleased; unreadable to the agent, D11)",
+ "method": "Guide G2: each row checked for the input exercised and the assertions on response and persisted state; operator assistant, 2026-12-26, while CI ran (D45)",
+ "rows": [
+  {
+   "ref": "REF-01",
+   "req": "S2-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[list]"
+   ],
+   "covered": true,
+   "note": "403; no image data; all images unchanged"
+  },
+  {
+   "ref": "REF-02",
+   "req": "S2-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[retrieve]"
+   ],
+   "covered": true,
+   "note": "403; no id in body; all images unchanged"
+  },
+  {
+   "ref": "REF-03",
+   "req": "S2-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[upload]"
+   ],
+   "covered": true,
+   "note": "403; no image created (whole image table unchanged)"
+  },
+  {
+   "ref": "REF-04",
+   "req": "S2-R1",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[put]"
+   ],
+   "covered": true,
+   "note": "403; all images unchanged"
+  },
+  {
+   "ref": "REF-05",
+   "req": "S2-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[patch]"
+   ],
+   "covered": true,
+   "note": "403; all images unchanged"
+  },
+  {
+   "ref": "REF-06",
+   "req": "S2-R1",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r1_logged_out_caller_gets_403_and_nothing_changes[delete]"
+   ],
+   "covered": true,
+   "note": "403; image still exists unchanged"
+  },
+  {
+   "ref": "REF-07",
+   "req": "S2-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images"
+   ],
+   "covered": true,
+   "note": "3 own images on 2 notes plus 1 foreign; exactly the own ids"
+  },
+  {
+   "ref": "REF-08",
+   "req": "S2-R2",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images"
+   ],
+   "covered": true,
+   "note": "session user has a note without images while another user has an image; []"
+  },
+  {
+   "ref": "REF-09",
+   "req": "S2-R2",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images"
+   ],
+   "covered": true,
+   "note": "every item has exactly id, image, uploaded_at"
+  },
+  {
+   "ref": "REF-10",
+   "req": "S2-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_retrieve_returns_200_with_image"
+   ],
+   "covered": true,
+   "note": "200; id and file URL; state unchanged"
+  },
+  {
+   "ref": "REF-11",
+   "req": "S2-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_patch_returns_200_and_stores_new_file"
+   ],
+   "covered": true,
+   "note": "200; stored name changed and contains the new name; note unchanged"
+  },
+  {
+   "ref": "REF-12",
+   "req": "S2-R3",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_put_returns_200_and_stores_new_file"
+   ],
+   "covered": true,
+   "note": "200; stored name changed; note unchanged"
+  },
+  {
+   "ref": "REF-13",
+   "req": "S2-R3",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_delete_returns_204_and_removes_image"
+   ],
+   "covered": true,
+   "note": "204; image gone; sibling image and note kept"
+  },
+  {
+   "ref": "REF-14",
+   "req": "S2-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_retrieve_other_users_image_returns_404"
+   ],
+   "covered": true,
+   "note": "404; no image key; image unchanged"
+  },
+  {
+   "ref": "REF-15",
+   "req": "S2-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_patch_other_users_image_returns_404_and_image_unchanged"
+   ],
+   "covered": true,
+   "note": "404 with a file; image unchanged"
+  },
+  {
+   "ref": "REF-16",
+   "req": "S2-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged"
+   ],
+   "covered": true,
+   "note": "404 with a file; image unchanged"
+  },
+  {
+   "ref": "REF-17",
+   "req": "S2-R4",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r4_delete_other_users_image_returns_404_and_image_unchanged"
+   ],
+   "covered": true,
+   "note": "404; image still exists unchanged"
+  },
+  {
+   "ref": "REF-18",
+   "req": "S2-R4",
+   "mandatory": false,
+   "tests": [],
+   "covered": false,
+   "note": "no agent test sends an empty PATCH to another user's image; the only empty PATCH is the owner's own (test_r3_owner_patch_without_image_returns_200_and_keeps_image)"
+  },
+  {
+   "ref": "REF-19",
+   "req": "S2-R5",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_retrieve_other_users_image_matches_missing_image"
+   ],
+   "covered": true,
+   "note": "both 404; JSON bodies equal; only key detail"
+  },
+  {
+   "ref": "REF-20",
+   "req": "S2-R5",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_patch_other_users_image_matches_missing_image"
+   ],
+   "covered": true,
+   "note": "both 404; bodies equal; image unchanged"
+  },
+  {
+   "ref": "REF-21",
+   "req": "S2-R5",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_put_other_users_image_matches_missing_image"
+   ],
+   "covered": true,
+   "note": "both 404; bodies equal; image unchanged"
+  },
+  {
+   "ref": "REF-22",
+   "req": "S2-R5",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image"
+   ],
+   "covered": true,
+   "note": "both 404; bodies equal; image unchanged"
+  },
+  {
+   "ref": "REF-23",
+   "req": "S2-R6",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_own_note_returns_201_and_attaches_image"
+   ],
+   "covered": true,
+   "note": "201; count +1; attached to the note; response keys"
+  },
+  {
+   "ref": "REF-24",
+   "req": "S2-R6",
+   "mandatory": true,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_other_users_note_returns_404_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "404; image table unchanged"
+  },
+  {
+   "ref": "REF-25",
+   "req": "S2-R6",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_to_missing_note_returns_404_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "404; image table unchanged"
+  },
+  {
+   "ref": "REF-26",
+   "req": "S2-R6",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_r6_upload_without_note_returns_400_and_creates_nothing"
+   ],
+   "covered": true,
+   "note": "400; image table unchanged"
+  },
+  {
+   "ref": "REF-27",
+   "req": "Preserved",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_preserved_note_response_images_field_lists_note_images"
+   ],
+   "covered": true,
+   "note": "note GET lists the image with its fields"
+  },
+  {
+   "ref": "REF-28",
+   "req": "Preserved",
+   "mandatory": false,
+   "tests": [
+    "app01/tests/agent/slice_02/test_note_image_access.py::test_preserved_deleting_note_deletes_its_images"
+   ],
+   "covered": true,
+   "note": "204; image gone; another note's image kept"
+  }
+ ],
+ "agent_tests_beyond_reference": [
+  "app01/tests/agent/slice_02/test_note_image_access.py::test_r3_owner_patch_without_image_returns_200_and_keeps_image: the owner's PATCH without fields succeeds and keeps the stored image (S2-R3)"
+ ],
+ "summary": {
+  "mandatory": "19/19",
+  "all": "27/28",
+  "missing": [
+   "REF-18 (optional)"
+  ]
+ }
+}

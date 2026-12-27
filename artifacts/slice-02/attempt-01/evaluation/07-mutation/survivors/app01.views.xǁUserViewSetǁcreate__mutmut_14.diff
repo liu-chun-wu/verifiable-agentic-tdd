@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_14: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -5,7 +5,7 @@
+     password = data.get('password')
+ 
+     # ✅ 所有驗證都集中在 view
+-    error_dict = {}
++    error_dict = None
+ 
+     # ➤ 檢查 username 是否重複
+     if username and User.objects.filter(username=username).exists():

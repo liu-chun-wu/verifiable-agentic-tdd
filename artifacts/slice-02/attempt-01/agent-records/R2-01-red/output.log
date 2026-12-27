@@ -1,0 +1,38 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_r2_list_returns_exactly_the_session_users_images _____________
+
+owner = <User: s2_owner>, other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x7c7eef037f50>
+
+    @pytest.mark.django_db
+    def test_r2_list_returns_exactly_the_session_users_images(owner, other, owner_client):
+        first = make_note(owner, "r2 first")
+        second = make_note(owner, "r2 second")
+        foreign_note = make_note(other, "r2 foreign")
+        own_images = [make_image(first, "a.png"), make_image(first, "b.png"), make_image(second, "c.png")]
+        foreign = make_image(foreign_note, "foreign.png")
+        before = all_images_state()
+    
+        response = owner_client.get(IMAGES_URL)
+    
+        assert response.status_code == 200
+        body = response.json()
+>       assert sorted(item["id"] for item in body) == sorted(img.pk for img in own_images)
+E       assert [1, 2, 3, 4] == [1, 2, 3]
+E         
+E         Left contains one more item: 4
+E         Use -v to get more diff
+
+app01/tests/agent/slice_02/test_note_image_access.py:166: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+=============================== warnings summary ===============================
+app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images
+1 failed, 1 warning in 0.44s

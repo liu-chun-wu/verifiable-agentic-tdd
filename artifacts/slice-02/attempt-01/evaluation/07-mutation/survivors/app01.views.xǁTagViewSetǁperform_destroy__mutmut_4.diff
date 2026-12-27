@@ -1,0 +1,10 @@
+# app01.views.xǁTagViewSetǁperform_destroy__mutmut_4: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -1,5 +1,5 @@
+ def perform_destroy(self, instance):
+-    user_id = self.request.session.get('user_id')
++    user_id = self.request.session.get('USER_ID')
+     if instance.user_id != user_id:
+         raise ValidationError("無權限刪除此標籤")
+ 

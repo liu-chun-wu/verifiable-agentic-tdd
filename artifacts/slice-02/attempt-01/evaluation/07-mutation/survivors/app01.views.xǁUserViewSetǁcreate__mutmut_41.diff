@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_41: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -25,7 +25,7 @@
+         raise ValidationError(error_dict)
+ 
+     # ✅ 全部通過才進行序列化與儲存
+-    serializer = self.get_serializer(data=data)
++    serializer = self.get_serializer(data=None)
+ 
+     try:
+         serializer.is_valid(raise_exception=True)

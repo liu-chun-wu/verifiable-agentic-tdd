@@ -1,0 +1,34 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_r2_list_is_empty_when_session_user_has_no_images _____________
+
+owner = <User: s2_owner>, other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x73a955572550>
+
+    @pytest.mark.django_db
+    def test_r2_list_is_empty_when_session_user_has_no_images(owner, other, owner_client):
+        make_note(owner, "r2 imageless")
+        make_image(make_note(other, "r2 foreign"), "foreign.png")
+        assert NoteImage.objects.exists()
+    
+        response = owner_client.get(IMAGES_URL)
+    
+        assert response.status_code == 200
+>       assert response.json() == []
+E       AssertionError: assert [{'id': 1, 'i...:24.790252Z'}] == []
+E         
+E         Left contains one more item: {'id': 1, 'image': 'http://testserver/media/note_images/foreign.png', 'uploaded_at': '2026-12-26T12:30:24.790252Z'}
+E         Use -v to get more diff
+
+app01/tests/agent/slice_02/test_note_image_access.py:183: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+=============================== warnings summary ===============================
+app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images
+1 failed, 1 warning in 0.42s

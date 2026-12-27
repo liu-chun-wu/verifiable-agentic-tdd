@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_r4_put_other_users_image_returns_404_and_image_unchanged _________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x7d46fb837d90>
+
+    @pytest.mark.django_db
+    def test_r4_put_other_users_image_returns_404_and_image_unchanged(other, owner_client):
+        foreign = make_image(make_note(other, "r4 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+    
+        response = owner_client.put(
+            detail_url(foreign.pk), {"image": png_file("hijack.png")}, format="multipart"
+        )
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:296: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+=============================== warnings summary ===============================
+app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged
+1 failed, 1 warning in 0.43s

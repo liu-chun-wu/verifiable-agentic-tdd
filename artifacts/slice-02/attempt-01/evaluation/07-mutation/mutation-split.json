@@ -1,0 +1,17 @@
+{
+  "target": "app01/views.py",
+  "changed_functions": [
+    "NoteImageViewSet.get_queryset"
+  ],
+  "changed": {
+    "killed": 5
+  },
+  "other": {
+    "no tests": 107,
+    "killed": 32,
+    "survived": 5
+  },
+  "changed_killed_of_total": "5/5",
+  "note": "Score before equivalence triage. Triage survivors of changed functions; mutants of other functions are outside the attempt's scope.",
+  "unmatched_mutants": []
+}

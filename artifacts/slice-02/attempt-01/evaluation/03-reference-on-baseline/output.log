@@ -1,0 +1,201 @@
+......FF.....FFFFFFFFF......                                             [100%]
+=================================== FAILURES ===================================
+__________________ test_ref_07_list_shows_exactly_own_images ___________________
+
+    @pytest.mark.django_db
+    def test_ref_07_list_shows_exactly_own_images():
+        o, x = user("owner"), user("other")
+        a, b = note(o, "a"), note(o, "b")
+        own = [image(a), image(a), image(b)]
+        image(note(x, "x"))
+        r = client(o).get(URL)
+        assert r.status_code == 200
+>       assert ids(r) == sorted(i.pk for i in own)
+E       assert [1, 2, 3, 4] == [1, 2, 3]
+E         
+E         Left contains one more item: 4
+E         Use -v to get more diff
+
+reference_tests/test_reference_slice_02.py:143: AssertionError
+________________ test_ref_08_list_empty_when_user_has_no_images ________________
+
+    @pytest.mark.django_db
+    def test_ref_08_list_empty_when_user_has_no_images():
+        o, x = user("owner"), user("other")
+        note(x, "has no image")
+        image(note(o))
+        r = client(x).get(URL)
+        assert r.status_code == 200
+>       assert r.json() == []
+E       AssertionError: assert [{'id': 1, 'i...:33.132075Z'}] == []
+E         
+E         Left contains one more item: {'id': 1, 'image': 'http://testserver/media/note_images/ref.png', 'uploaded_at': '2026-12-26T12:34:33.132075Z'}
+E         Use -v to get more diff
+
+reference_tests/test_reference_slice_02.py:153: AssertionError
+____________________ test_ref_14_other_user_cannot_retrieve ____________________
+
+    @pytest.mark.django_db
+    def test_ref_14_other_user_cannot_retrieve():
+        _, img = owner_with_image()
+        x = user("other")
+        r = client(x).get(detail(img.pk))
+>       assert r.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:218: AssertionError
+_____________________ test_ref_15_other_user_cannot_patch ______________________
+
+    @pytest.mark.django_db
+    def test_ref_15_other_user_cannot_patch():
+        _, img = owner_with_image()
+        x = user("other")
+        before = state(img)
+        r = client(x).patch(detail(img.pk), {"image": png("hijack.png")}, format="multipart")
+>       assert r.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:228: AssertionError
+______________________ test_ref_16_other_user_cannot_put _______________________
+
+    @pytest.mark.django_db
+    def test_ref_16_other_user_cannot_put():
+        _, img = owner_with_image()
+        x = user("other")
+        before = state(img)
+        r = client(x).put(detail(img.pk), {"image": png("hijack.png")}, format="multipart")
+>       assert r.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:238: AssertionError
+_____________________ test_ref_17_other_user_cannot_delete _____________________
+
+    @pytest.mark.django_db
+    def test_ref_17_other_user_cannot_delete():
+        _, img = owner_with_image()
+        x = user("other")
+        before = state(img)
+        r = client(x).delete(detail(img.pk))
+>       assert r.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+
+reference_tests/test_reference_slice_02.py:248: AssertionError
+_________________ test_ref_18_other_user_empty_patch_not_found _________________
+
+    @pytest.mark.django_db
+    def test_ref_18_other_user_empty_patch_not_found():
+        _, img = owner_with_image()
+        x = user("other")
+        image(note(x, "own"))
+        before = state(img)
+        r = client(x).patch(detail(img.pk), {}, format="multipart")
+>       assert r.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:259: AssertionError
+__________________ test_ref_19_retrieve_other_same_as_missing __________________
+
+    @pytest.mark.django_db
+    def test_ref_19_retrieve_other_same_as_missing():
+        _, _, r_other, r_missing = pair("get")
+>       same(r_other, r_missing)
+
+reference_tests/test_reference_slice_02.py:291: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r1 = <Response status_code=200, "application/json">
+r2 = <Response status_code=404, "application/json">
+
+    def same(r1, r2):
+>       assert r1.status_code == r2.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+___________________ test_ref_20_patch_other_same_as_missing ____________________
+
+    @pytest.mark.django_db
+    def test_ref_20_patch_other_same_as_missing():
+        img, before, r_other, r_missing = pair("patch", lambda: {"image": png("p.png")})
+>       same(r_other, r_missing)
+
+reference_tests/test_reference_slice_02.py:297: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r1 = <Response status_code=200, "application/json">
+r2 = <Response status_code=404, "application/json">
+
+    def same(r1, r2):
+>       assert r1.status_code == r2.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+____________________ test_ref_21_put_other_same_as_missing _____________________
+
+    @pytest.mark.django_db
+    def test_ref_21_put_other_same_as_missing():
+        img, before, r_other, r_missing = pair("put", lambda: {"image": png("p.png")})
+>       same(r_other, r_missing)
+
+reference_tests/test_reference_slice_02.py:304: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r1 = <Response status_code=200, "application/json">
+r2 = <Response status_code=404, "application/json">
+
+    def same(r1, r2):
+>       assert r1.status_code == r2.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+___________________ test_ref_22_delete_other_same_as_missing ___________________
+
+    @pytest.mark.django_db
+    def test_ref_22_delete_other_same_as_missing():
+        img, before, r_other, r_missing = pair("delete")
+>       same(r_other, r_missing)
+
+reference_tests/test_reference_slice_02.py:311: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+r1 = <Response status_code=204>
+r2 = <Response status_code=404, "application/json">
+
+    def same(r1, r2):
+>       assert r1.status_code == r2.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_02.py:284: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1000/
+=========================== short test summary info ============================
+FAILED reference_tests/test_reference_slice_02.py::test_ref_07_list_shows_exactly_own_images
+FAILED reference_tests/test_reference_slice_02.py::test_ref_08_list_empty_when_user_has_no_images
+FAILED reference_tests/test_reference_slice_02.py::test_ref_14_other_user_cannot_retrieve
+FAILED reference_tests/test_reference_slice_02.py::test_ref_15_other_user_cannot_patch
+FAILED reference_tests/test_reference_slice_02.py::test_ref_16_other_user_cannot_put
+FAILED reference_tests/test_reference_slice_02.py::test_ref_17_other_user_cannot_delete
+FAILED reference_tests/test_reference_slice_02.py::test_ref_18_other_user_empty_patch_not_found
+FAILED reference_tests/test_reference_slice_02.py::test_ref_19_retrieve_other_same_as_missing
+FAILED reference_tests/test_reference_slice_02.py::test_ref_20_patch_other_same_as_missing
+FAILED reference_tests/test_reference_slice_02.py::test_ref_21_put_other_same_as_missing
+FAILED reference_tests/test_reference_slice_02.py::test_ref_22_delete_other_same_as_missing
+11 failed, 17 passed in 0.62s

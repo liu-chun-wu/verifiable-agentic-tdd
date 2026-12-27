@@ -1,0 +1,131 @@
+{
+  "slice_id": "slice-02",
+  "attempt_id": "attempt-01",
+  "workflow": "formal-d45",
+  "stage": "first-pass",
+  "status": "decided: accepted with known limitations L1-L2; PR #14 merged into main as 65fc21c (D52)",
+  "purpose": "S2 second formal slice: note-image access limited to the owner of the note (D51)",
+  "specification_version": "S2 v1",
+  "specification_sha256": "fd640441c46c2b906c3f671aba153436efbcf8e72b40ff7aa5967ae7fc3e1c17",
+  "reference_sha256": "eeaf7319dc2248db5e7f660182255ff243407f04665f367f892c8e79d76a84f8",
+  "reference_test_sha256": "e7b55cac428e61dcbc7fcfdaa8092ce166ea6272dd3080f644bddcba3d1a95b5",
+  "reference_frozen_at": "2026-12-26 (before launch; files made read-only)",
+  "ecc_revision": "3f14a103a8694e51c1df9a806217a6d0b5f7a6f7",
+  "tdd_workflow_adaptation": "revision 2 (D16)",
+  "model": "claude-opus-5-5",
+  "runtime_settings": {
+    "effort": "high",
+    "permission_mode": "acceptEdits",
+    "permission_prompts": "none",
+    "tools": "Bash,Read,Edit,Write,Skill",
+    "max_budget_usd": 30
+  },
+  "operator_settings_sha256": "63d420814791006f8b9ea1d3a94a50c4687676f27bfc2561e27620b33bcdbe06",
+  "reference_exposure": "not exposed: references unreadable to the agent (D11), no GitHub access (D30)",
+  "coverage_scope": [
+    "app01/models.py",
+    "app01/serializers.py",
+    "app01/views.py",
+    "app01/permissions.py"
+  ],
+  "time_limit_minutes": 90,
+  "starting_revision": "3f409272a3733345f1323feb75945ce65551b63b",
+  "branch": "slice-02-note-image-access",
+  "prompt": "operator/prompts/slice-02-attempt-01.txt (drafted by the operator assistant from S1 attempt-01, approved by the student before launch, D51)",
+  "prompt_sha256": "f5ea8be7d984be5e1386224531d44f2af87daa3e02f35b20184bcf9f5bd4281d",
+  "command_sheet_sha256": "2cb0e8a22decd02e6feff9f0b49ae68ff947fffaf6a95aea4d4b711dd15c15f2",
+  "installed_config": "installed-config.sha256 (identical to S1 attempt-01)",
+  "authorization_record": "operator/decisions.md D51",
+  "issue_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/issues/13",
+  "runtime": "Claude Code 2.1.358",
+  "candidate_revision_or_snapshot": "a61e5cf24cb822f1bb61cd336a2e4a52d18ec41a",
+  "tdd_result_commit": "f9788af0dd50417790151c7ff230d694d70dd122",
+  "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/14",
+  "reviews": {
+    "comments_verified_equal_to_files": true,
+    "comment_urls": {
+      "code-reviewer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/14#issuecomment-8093157798",
+      "pr-test-analyzer": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/14#issuecomment-8093174552"
+    },
+    "code-reviewer": "APPROVE; CR-01 (low, S2-R4 tests check bodies weakly), CR-02 (low, survivors folder also holds no-tests mutants), CR-03 (low, survivors outside the change are harmless); Q-01 media files served without an access check",
+    "pr-test-analyzer": "no critical or important findings; F-01 to F-10 nice-to-have, info, questions, or missing evidence (F-06 non-numeric note gives 500, pre-existing)"
+  },
+  "ci": {
+    "run": "ci/run-51948463237.json",
+    "conclusion": "success",
+    "pull_request_url": "https://github.com/liu-chun-wu/NoteGenius-refactored/pull/14"
+  },
+  "started_at": "2026-12-26T12:28:36Z",
+  "finished_at": "2026-12-26T12:34:07Z",
+  "exit_code": 0,
+  "agent_reported_cost_usd": 2.07,
+  "num_turns": 78,
+  "permission_denials": [
+    "one compound Bash command not on the allow list (cd, ls, cat pytest.ini, and a grep pipeline to explore the image code at the start); the agent used allowed single commands and the Read tool instead; details in transcript.jsonl"
+  ],
+  "stderr": "empty; the empty stderr.txt was deleted (retention policy)",
+  "red_gate_check": {
+    "tool": "operator/tdd-check.py",
+    "file": "tdd-check.json",
+    "verdict": "pass",
+    "behavior_cycles": 10,
+    "valid_red": 10,
+    "characterization": 12,
+    "post_implementation": 0,
+    "timeline": "last RED PRES-02-red 12:30:49Z; first record with changed implementation R2-01-green 12:31:35Z"
+  },
+  "evaluation": {
+    "order": "before the push (D45): evaluation finished before publish at 12:34:44Z",
+    "01-replay-suite-on-candidate": "55 passed",
+    "02-reference-on-candidate": "28 passed (private record)",
+    "03-reference-on-baseline": "11 failed, 17 passed (private record)",
+    "04-agent-tests-on-baseline": "10 failed, 17 passed",
+    "05-agent-only-coverage-run": "27 passed",
+    "agent_only_coverage": "statements 148/267, branches 4/54 (fixed scope)",
+    "diff_coverage": "statements 3/3, no changed branches (evaluation/diff-coverage.json)",
+    "private_records": "operator/references/evaluations/slice-02-attempt-01/ (first run with the D50 naming)"
+  },
+  "requirement_mapping": {
+    "file": "test-requirement-map.json",
+    "mandatory": "19/19",
+    "all": "27/28",
+    "missing": [
+      "REF-18 (optional): no test sends an empty PATCH to another user's image"
+    ]
+  },
+  "mutation_analysis": {
+    "tool": "mutmut 3.8.1 (CI run 51948463237)",
+    "target": "app01/views.py",
+    "killing_suite": "app01/tests/agent/slice_02",
+    "generated": 149,
+    "in_changed_code": 5,
+    "killed": 5,
+    "equivalent": 0,
+    "real_survivors": 0,
+    "outside_scope": {
+      "killed": 32,
+      "survived": 5,
+      "no_tests": 107
+    },
+    "score": "5/5",
+    "triage": "evaluation/07-mutation/triage.md"
+  },
+  "review_isolation": {
+    "file": "review-isolation.json",
+    "pass": true,
+    "reads": {
+      "code-reviewer": 26,
+      "pr-test-analyzer": 31
+    }
+  },
+  "human_review": "human-review.md (decided by the student, 2026-12-26)",
+  "decision_record": "operator/decisions.md D52",
+  "merge": {
+    "merge_commit": "65fc21c479642b97802b7f83bd2116880964e34f",
+    "merged_at": "2026-12-26T13:38:56Z",
+    "merged_by": "student",
+    "method": "merge commit (parents 3f40927, f9788af)",
+    "main_ci_run": "51955616876 (success)"
+  },
+  "reference_release": "operator/released-references/slice-02/ (D52)"
+}

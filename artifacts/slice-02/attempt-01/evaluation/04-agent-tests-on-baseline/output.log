@@ -1,0 +1,261 @@
+......FF.....FFFFFFFF......                                              [100%]
+=================================== FAILURES ===================================
+____________ test_r2_list_returns_exactly_the_session_users_images _____________
+
+owner = <User: s2_owner>, other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745e51850>
+
+    @pytest.mark.django_db
+    def test_r2_list_returns_exactly_the_session_users_images(owner, other, owner_client):
+        first = make_note(owner, "r2 first")
+        second = make_note(owner, "r2 second")
+        foreign_note = make_note(other, "r2 foreign")
+        own_images = [make_image(first, "a.png"), make_image(first, "b.png"), make_image(second, "c.png")]
+        foreign = make_image(foreign_note, "foreign.png")
+        before = all_images_state()
+    
+        response = owner_client.get(IMAGES_URL)
+    
+        assert response.status_code == 200
+        body = response.json()
+>       assert sorted(item["id"] for item in body) == sorted(img.pk for img in own_images)
+E       assert [1, 2, 3, 4] == [1, 2, 3]
+E         
+E         Left contains one more item: 4
+E         Use -v to get more diff
+
+app01/tests/agent/slice_02/test_note_image_access.py:166: AssertionError
+____________ test_r2_list_is_empty_when_session_user_has_no_images _____________
+
+owner = <User: s2_owner>, other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745d0d410>
+
+    @pytest.mark.django_db
+    def test_r2_list_is_empty_when_session_user_has_no_images(owner, other, owner_client):
+        make_note(owner, "r2 imageless")
+        make_image(make_note(other, "r2 foreign"), "foreign.png")
+        assert NoteImage.objects.exists()
+    
+        response = owner_client.get(IMAGES_URL)
+    
+        assert response.status_code == 200
+>       assert response.json() == []
+E       AssertionError: assert [{'id': 1, 'i...:34.348613Z'}] == []
+E         
+E         Left contains one more item: {'id': 1, 'image': 'http://testserver/media/note_images/foreign.png', 'uploaded_at': '2026-12-26T12:34:34.348613Z'}
+E         Use -v to get more diff
+
+app01/tests/agent/slice_02/test_note_image_access.py:183: AssertionError
+________________ test_r4_retrieve_other_users_image_returns_404 ________________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745d81410>
+
+    @pytest.mark.django_db
+    def test_r4_retrieve_other_users_image_returns_404(other, owner_client):
+        foreign = make_image(make_note(other, "r4 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+    
+        response = owner_client.get(detail_url(foreign.pk))
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:282: AssertionError
+________ test_r4_put_other_users_image_returns_404_and_image_unchanged _________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745d81210>
+
+    @pytest.mark.django_db
+    def test_r4_put_other_users_image_returns_404_and_image_unchanged(other, owner_client):
+        foreign = make_image(make_note(other, "r4 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+    
+        response = owner_client.put(
+            detail_url(foreign.pk), {"image": png_file("hijack.png")}, format="multipart"
+        )
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:296: AssertionError
+_______ test_r4_patch_other_users_image_returns_404_and_image_unchanged ________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745bb1c90>
+
+    @pytest.mark.django_db
+    def test_r4_patch_other_users_image_returns_404_and_image_unchanged(other, owner_client):
+        foreign = make_image(make_note(other, "r4 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+    
+        response = owner_client.patch(
+            detail_url(foreign.pk), {"image": png_file("hijack.png")}, format="multipart"
+        )
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:309: AssertionError
+_______ test_r4_delete_other_users_image_returns_404_and_image_unchanged _______
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745b98b90>
+
+    @pytest.mark.django_db
+    def test_r4_delete_other_users_image_returns_404_and_image_unchanged(other, owner_client):
+        foreign = make_image(make_note(other, "r4 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+    
+        response = owner_client.delete(detail_url(foreign.pk))
+    
+>       assert response.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:320: AssertionError
+___________ test_r5_retrieve_other_users_image_matches_missing_image ___________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745baa790>
+
+    @pytest.mark.django_db
+    def test_r5_retrieve_other_users_image_matches_missing_image(other, owner_client):
+        foreign = make_image(make_note(other, "r5 foreign"), "foreign.png")
+        missing = unused_image_id()
+    
+        cross = owner_client.get(detail_url(foreign.pk))
+        absent = owner_client.get(detail_url(missing))
+    
+>       _assert_indistinguishable(cross, absent)
+
+app01/tests/agent/slice_02/test_note_image_access.py:345: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cross = <Response status_code=200, "application/json">
+absent = <Response status_code=404, "application/json">
+
+    def _assert_indistinguishable(cross, absent):
+>       assert cross.status_code == absent.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:331: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+_____________ test_r5_put_other_users_image_matches_missing_image ______________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745da65d0>
+
+    @pytest.mark.django_db
+    def test_r5_put_other_users_image_matches_missing_image(other, owner_client):
+        foreign = make_image(make_note(other, "r5 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+        missing = unused_image_id()
+    
+        cross = owner_client.put(
+            detail_url(foreign.pk), {"image": png_file("x.png")}, format="multipart"
+        )
+        absent = owner_client.put(detail_url(missing), {"image": png_file("x.png")}, format="multipart")
+    
+>       _assert_indistinguishable(cross, absent)
+
+app01/tests/agent/slice_02/test_note_image_access.py:359: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cross = <Response status_code=200, "application/json">
+absent = <Response status_code=404, "application/json">
+
+    def _assert_indistinguishable(cross, absent):
+>       assert cross.status_code == absent.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:331: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+____________ test_r5_patch_other_users_image_matches_missing_image _____________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745da6050>
+
+    @pytest.mark.django_db
+    def test_r5_patch_other_users_image_matches_missing_image(other, owner_client):
+        foreign = make_image(make_note(other, "r5 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+        missing = unused_image_id()
+    
+        cross = owner_client.patch(
+            detail_url(foreign.pk), {"image": png_file("x.png")}, format="multipart"
+        )
+        absent = owner_client.patch(
+            detail_url(missing), {"image": png_file("x.png")}, format="multipart"
+        )
+    
+>       _assert_indistinguishable(cross, absent)
+
+app01/tests/agent/slice_02/test_note_image_access.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cross = <Response status_code=200, "application/json">
+absent = <Response status_code=404, "application/json">
+
+    def _assert_indistinguishable(cross, absent):
+>       assert cross.status_code == absent.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:331: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+____________ test_r5_delete_other_users_image_matches_missing_image ____________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x789745be7590>
+
+    @pytest.mark.django_db
+    def test_r5_delete_other_users_image_matches_missing_image(other, owner_client):
+        foreign = make_image(make_note(other, "r5 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+        missing = unused_image_id()
+    
+        cross = owner_client.delete(detail_url(foreign.pk))
+        absent = owner_client.delete(detail_url(missing))
+    
+>       _assert_indistinguishable(cross, absent)
+
+app01/tests/agent/slice_02/test_note_image_access.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cross = <Response status_code=204>
+absent = <Response status_code=404, "application/json">
+
+    def _assert_indistinguishable(cross, absent):
+>       assert cross.status_code == absent.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:331: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_returns_exactly_the_session_users_images
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r2_list_is_empty_when_session_user_has_no_images
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_retrieve_other_users_image_returns_404
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_put_other_users_image_returns_404_and_image_unchanged
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_patch_other_users_image_returns_404_and_image_unchanged
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r4_delete_other_users_image_returns_404_and_image_unchanged
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_retrieve_other_users_image_matches_missing_image
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_put_other_users_image_matches_missing_image
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_patch_other_users_image_matches_missing_image
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image
+10 failed, 17 passed in 0.64s

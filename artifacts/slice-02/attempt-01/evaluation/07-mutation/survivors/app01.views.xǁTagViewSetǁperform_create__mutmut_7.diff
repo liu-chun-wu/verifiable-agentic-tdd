@@ -1,0 +1,10 @@
+# app01.views.xǁTagViewSetǁperform_create__mutmut_7: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -1,5 +1,5 @@
+ def perform_create(self, serializer):
+     user_id = self.request.session.get('user_id')
+     if not user_id:
+-        raise ValidationError("使用者未登入")
++        raise ValidationError("XX使用者未登入XX")
+     serializer.save(user_id=user_id)

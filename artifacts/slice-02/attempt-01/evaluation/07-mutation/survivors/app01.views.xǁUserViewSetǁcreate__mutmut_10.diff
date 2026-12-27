@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_10: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -2,7 +2,7 @@
+     data = request.data
+     email = data.get('email')
+     username = data.get('username')
+-    password = data.get('password')
++    password = None
+ 
+     # ✅ 所有驗證都集中在 view
+     error_dict = {}

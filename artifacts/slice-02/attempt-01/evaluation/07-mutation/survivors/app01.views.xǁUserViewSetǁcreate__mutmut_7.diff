@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_7: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -1,7 +1,7 @@
+ def create(self, request, *args, **kwargs):
+     data = request.data
+     email = data.get('email')
+-    username = data.get('username')
++    username = data.get(None)
+     password = data.get('password')
+ 
+     # ✅ 所有驗證都集中在 view

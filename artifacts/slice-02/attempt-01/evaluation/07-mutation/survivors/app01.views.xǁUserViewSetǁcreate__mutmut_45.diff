@@ -1,0 +1,11 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_45: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -30,6 +30,6 @@
+     try:
+         serializer.is_valid(raise_exception=True)
+         self.perform_create(serializer)
+-        return Response(serializer.data, status=status.HTTP_201_CREATED)
++        return Response(None, status=status.HTTP_201_CREATED)
+     except IntegrityError:
+         raise ValidationError({"email": "帳號或 Email 已存在（資料庫層驗證）"})

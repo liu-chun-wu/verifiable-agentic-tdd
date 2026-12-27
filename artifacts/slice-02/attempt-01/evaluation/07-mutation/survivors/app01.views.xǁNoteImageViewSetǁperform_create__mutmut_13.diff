@@ -1,0 +1,11 @@
+# app01.views.xǁNoteImageViewSetǁperform_create__mutmut_13: survived
+--- app01/views.py
++++ app01/views.py
+@@ -2,6 +2,6 @@
+     user_id = self.request.session.get('user_id')
+     note_id = self.request.data.get('note')
+     if not user_id or not note_id:
+-        raise ValidationError("缺少使用者或筆記 ID")
++        raise ValidationError("XX缺少使用者或筆記 IDXX")
+     note = get_object_or_404(Note, id=note_id, user_id=user_id)
+     serializer.save(note=note)

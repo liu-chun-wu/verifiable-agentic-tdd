@@ -1,0 +1,44 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_r5_delete_other_users_image_matches_missing_image ____________
+
+other = <User: s2_other>
+owner_client = <rest_framework.test.APIClient object at 0x747beedda550>
+
+    @pytest.mark.django_db
+    def test_r5_delete_other_users_image_matches_missing_image(other, owner_client):
+        foreign = make_image(make_note(other, "r5 foreign"), "foreign.png")
+        before = image_state(foreign.pk)
+        missing = unused_image_id()
+    
+        cross = owner_client.delete(detail_url(foreign.pk))
+        absent = owner_client.delete(detail_url(missing))
+    
+>       _assert_indistinguishable(cross, absent)
+
+app01/tests/agent/slice_02/test_note_image_access.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cross = <Response status_code=204>
+absent = <Response status_code=404, "application/json">
+
+    def _assert_indistinguishable(cross, absent):
+>       assert cross.status_code == absent.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+app01/tests/agent/slice_02/test_note_image_access.py:331: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/note-images/1001/
+=============================== warnings summary ===============================
+app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_02/test_note_image_access.py::test_r5_delete_other_users_image_matches_missing_image
+1 failed, 1 warning in 0.41s

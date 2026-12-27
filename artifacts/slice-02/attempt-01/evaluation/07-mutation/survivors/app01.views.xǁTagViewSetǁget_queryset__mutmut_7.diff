@@ -1,0 +1,10 @@
+# app01.views.xǁTagViewSetǁget_queryset__mutmut_7: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -1,5 +1,5 @@
+ def get_queryset(self):
+     user_id = self.request.session.get('user_id')
+     if user_id:
+-        return Tag.objects.filter(user_id=user_id).order_by('name')
++        return Tag.objects.filter(user_id=user_id).order_by('XXnameXX')
+     return Tag.objects.none()

@@ -1,0 +1,9 @@
+# app01.views.xǁTagViewSetǁperform_create__mutmut_8: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -2,4 +2,4 @@
+     user_id = self.request.session.get('user_id')
+     if not user_id:
+         raise ValidationError("使用者未登入")
+-    serializer.save(user_id=user_id)
++    serializer.save(user_id=None)

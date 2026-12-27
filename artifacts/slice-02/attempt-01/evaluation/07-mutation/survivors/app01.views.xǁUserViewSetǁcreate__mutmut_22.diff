@@ -1,0 +1,12 @@
+# app01.views.xǁUserViewSetǁcreate__mutmut_22: no tests
+--- app01/views.py
++++ app01/views.py
+@@ -12,7 +12,7 @@
+         error_dict['username'] = '帳號已存在，請使用其他帳號名稱。'
+ 
+     # ➤ 檢查 email 是否重複
+-    if email and User.objects.filter(email=email).exists():
++    if email and User.objects.filter(email=None).exists():
+         error_dict['email'] = 'Email 已存在，請使用其他 Email。'
+ 
+     # ➤ 檢查密碼長度
