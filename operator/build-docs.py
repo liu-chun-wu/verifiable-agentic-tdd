@@ -143,7 +143,7 @@ def render_svgs(jobs):
         with open(page, "w", encoding="utf-8") as handle:
             handle.write(RENDER_PAGE.format(url=MERMAID_URL, jobs=payload, config=json.dumps(MERMAID_CONFIG)))
         result = subprocess.run(
-            [find_chrome(), "--headless=new", "--disable-gpu", "--user-data-dir=" + os.path.join(tmp, "profile"),
+            [find_chrome(), "--headless=new", "--disable-gpu", "--password-store=basic", "--user-data-dir=" + os.path.join(tmp, "profile"),
              "--virtual-time-budget=30000", "--dump-dom", "file://" + page],
             capture_output=True, text=True, timeout=RENDER_TIMEOUT,
         )
