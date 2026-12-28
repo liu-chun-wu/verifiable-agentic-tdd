@@ -123,11 +123,11 @@ Expected: `91 passed`. Coverage of the fixed scope, as in CI:
 
 ### 2. Run the released hidden references against `main`
 
-From `NoteGenius-refactored/backend`, with this repository cloned next to it as `software_testing_final_project`:
+From `NoteGenius-refactored/backend`, with this repository cloned next to it (`git clone https://github.com/liu-chun-wu/verifiable-agentic-tdd.git`):
 
 ```bash
 mkdir -p reference_tests && touch reference_tests/__init__.py
-cp ../../software_testing_final_project/operator/released-references/slice-0{1,2,3}/test_reference_slice_0*.py reference_tests/
+cp ../../verifiable-agentic-tdd/operator/released-references/slice-0{1,2,3}/test_reference_slice_0*.py reference_tests/
 ../.venv/bin/python -m pytest app01 reference_tests -q
 ```
 

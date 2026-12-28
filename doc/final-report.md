@@ -7,7 +7,7 @@
 | Team | Group 5 (single member) |
 | Member | 劉俊吾, student ID A151501 |
 | Category | Category 3: Test-Driven Development (own project), with the optional theme of AI-assisted software testing |
-| Project repository | <https://github.com/liu-chun-wu/software_testing_final_project> (plans, decisions, tools, evidence) |
+| Project repository | <https://github.com/liu-chun-wu/verifiable-agentic-tdd> (plans, decisions, tools, evidence) |
 | Implementation repository | <https://github.com/liu-chun-wu/NoteGenius-refactored> (code, Issues, pull requests, CI) |
 | Date | December 28, 2026 |
 
