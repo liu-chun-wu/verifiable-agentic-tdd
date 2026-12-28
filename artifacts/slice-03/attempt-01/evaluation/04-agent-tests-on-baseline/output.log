@@ -1,0 +1,179 @@
+.FF.F...FFF..FF.....................                                     [100%]
+=================================== FAILURES ===================================
+_______ test_r2_create_for_another_user_returns_400_and_creates_nothing ________
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a150c4d0>
+
+    @pytest.mark.django_db
+    def test_r2_create_for_another_user_returns_400_and_creates_nothing(owner, other, owner_client):
+        make_note(other, "s3 other's note", tag_names=["s3-others-tag"])
+        before = counts()
+    
+        response = owner_client.post(
+            NOTES_URL, create_payload(other.pk, tag_names=["s3-fresh-tag", "s3-others-tag"]), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:162: AssertionError
+_ test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing _
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1526650>
+
+    @pytest.mark.django_db
+    def test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing(
+        owner, other, owner_client
+    ):
+        # Definition: "another user" is any existing user other than the session user.
+        before = counts()
+    
+        response = owner_client.post(NOTES_URL, create_payload(other.pk), format="json")
+    
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:178: AssertionError
+______________ test_r2_r3_create_rejections_are_indistinguishable ______________
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a140fd10>
+
+    @pytest.mark.django_db
+    def test_r2_r3_create_rejections_are_indistinguishable(owner, other, owner_client):
+        missing = missing_user_id()
+        before = counts()
+    
+        for_other = owner_client.post(NOTES_URL, create_payload(other.pk), format="json")
+        for_missing = owner_client.post(NOTES_URL, create_payload(missing), format="json")
+    
+>       assert for_other.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:209: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+__________ test_r5_put_to_another_user_returns_400_and_note_unchanged __________
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1507ad0>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    def test_r5_put_to_another_user_returns_400_and_note_unchanged(
+        owner, other, owner_client, owned_note
+    ):
+        before = snapshot(owned_note)
+        tags_before = Tag.objects.count()
+    
+        response = owner_client.put(
+            detail_url(owned_note), change_payload(owner, user=other.pk), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:282: AssertionError
+_ test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged _
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1426f90>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    def test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged(
+        owner, other, owner_client, owned_note
+    ):
+        before = snapshot(owned_note)
+        tags_before = Tag.objects.count()
+    
+        response = owner_client.patch(
+            detail_url(owned_note), change_payload(owner, user=other.pk), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:300: AssertionError
+_ test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note _
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1591550>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    def test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note(
+        owner, other, owner_client, owned_note
+    ):
+        before = snapshot(owned_note)
+    
+        response = owner_client.patch(detail_url(owned_note), {"user": other.pk}, format="json")
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:315: AssertionError
+___________ test_r5_r6_update_rejections_are_indistinguishable[put] ____________
+
+method = 'put', owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1518a10>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("method", ["put", "patch"])
+    def test_r5_r6_update_rejections_are_indistinguishable(method, owner, other, owner_client, owned_note):
+        before = snapshot(owned_note)
+        missing = missing_user_id()
+        send = getattr(owner_client, method)
+    
+        to_other = send(detail_url(owned_note), change_payload(owner, user=other.pk), format="json")
+        to_missing = send(detail_url(owned_note), change_payload(owner, user=missing), format="json")
+    
+>       assert to_other.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:362: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/33/
+__________ test_r5_r6_update_rejections_are_indistinguishable[patch] ___________
+
+method = 'patch', owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x70b2a1533650>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("method", ["put", "patch"])
+    def test_r5_r6_update_rejections_are_indistinguishable(method, owner, other, owner_client, owned_note):
+        before = snapshot(owned_note)
+        missing = missing_user_id()
+        send = getattr(owner_client, method)
+    
+        to_other = send(detail_url(owned_note), change_payload(owner, user=other.pk), format="json")
+        to_missing = send(detail_url(owned_note), change_payload(owner, user=missing), format="json")
+    
+>       assert to_other.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:362: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/33/
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_put_to_another_user_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[put]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[patch]
+8 failed, 28 passed in 0.72s

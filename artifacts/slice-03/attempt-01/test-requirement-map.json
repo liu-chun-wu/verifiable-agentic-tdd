@@ -1,0 +1,239 @@
+{
+  "specification": "S3 v1",
+  "attempt": "slice-03/attempt-01",
+  "stage": "first-pass",
+  "reference": "operator/references/slice-03/slice-03-reference.md (unreleased; unreadable to the agent, D11)",
+  "method": "Guide G2: each row checked for the input exercised and the assertions on response and persisted state; operator assistant, 2026-12-27, while CI ran (D45)",
+  "rows": [
+    {
+      "ref": "REF-01",
+      "req": "S3-R1",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r1_create_with_own_user_id_returns_201_and_session_user_owns_note"
+      ],
+      "covered": true,
+      "note": "201; user is the owner; stored owner, title, and tag owned by the owner; one note added"
+    },
+    {
+      "ref": "REF-02",
+      "req": "S3-R2",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing",
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note, tag, and note-tag counts unchanged; no note for the other user"
+    },
+    {
+      "ref": "REF-03",
+      "req": "S3-R2",
+      "mandatory": false,
+      "tests": [],
+      "covered": false,
+      "note": "Not covered: every agent test uses one other user; no test names a third user's id. Optional row"
+    },
+    {
+      "ref": "REF-04",
+      "req": "S3-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r3_create_for_missing_user_returns_400_and_creates_nothing"
+      ],
+      "covered": true,
+      "note": "400 with a user key; counts unchanged"
+    },
+    {
+      "ref": "REF-05",
+      "req": "S3-R3",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable"
+      ],
+      "covered": true,
+      "note": "same status, same keys, same user messages after masking the submitted id; counts unchanged"
+    },
+    {
+      "ref": "REF-06",
+      "req": "S3-R4",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r4_patch_with_own_user_id_returns_200_stores_changes_and_keeps_owner"
+      ],
+      "covered": true,
+      "note": "PATCH with the own id (plus a title) returns 200 with user equal to the owner; stored state equals the old state apart from the title. Same partition (own id on PATCH); the reference sends the id alone"
+    },
+    {
+      "ref": "REF-07",
+      "req": "S3-R4",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r4_put_with_own_user_id_returns_200_stores_changes_and_keeps_owner"
+      ],
+      "covered": true,
+      "note": "200; owner kept; new title, content, parent, and tags stored"
+    },
+    {
+      "ref": "REF-08",
+      "req": "S3-R4",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r4_patch_without_user_key_keeps_owner"
+      ],
+      "covered": true,
+      "note": "200; user is the owner; stored state unchanged apart from content"
+    },
+    {
+      "ref": "REF-09",
+      "req": "S3-R5",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged; owner GET returns 200"
+    },
+    {
+      "ref": "REF-10",
+      "req": "S3-R5",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged although title, content, parent, and tags were also sent; tag count unchanged"
+    },
+    {
+      "ref": "REF-11",
+      "req": "S3-R5",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r5_put_to_another_user_returns_400_and_note_unchanged"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged including tag links; tag count unchanged; other user has no notes"
+    },
+    {
+      "ref": "REF-12",
+      "req": "S3-R5",
+      "mandatory": false,
+      "tests": [],
+      "covered": false,
+      "note": "Not covered through the API: the S3-R5 tests check in the database that the other user owns no notes, but no test reads the other user's list. Optional row"
+    },
+    {
+      "ref": "REF-13",
+      "req": "S3-R6",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r6_patch_with_missing_user_returns_400_and_note_unchanged"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged"
+    },
+    {
+      "ref": "REF-14",
+      "req": "S3-R6",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[patch]"
+      ],
+      "covered": true,
+      "note": "same status, keys, and masked messages; note unchanged"
+    },
+    {
+      "ref": "REF-15",
+      "req": "S3-R6",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r6_put_with_missing_user_returns_400_and_note_unchanged"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged"
+    },
+    {
+      "ref": "REF-16",
+      "req": "S3-R6",
+      "mandatory": true,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[put]"
+      ],
+      "covered": true,
+      "note": "same status, keys, and masked messages; note unchanged"
+    },
+    {
+      "ref": "REF-17",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_without_user_key_returns_400_and_creates_nothing"
+      ],
+      "covered": true,
+      "note": "400 with a user key; counts unchanged"
+    },
+    {
+      "ref": "REF-18",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_put_without_user_key_returns_400_and_note_unchanged"
+      ],
+      "covered": true,
+      "note": "400 with a user key; note unchanged"
+    },
+    {
+      "ref": "REF-19",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_update_with_null_or_non_integer_user_returns_400[None-patch]"
+      ],
+      "covered": true,
+      "note": "400; note unchanged"
+    },
+    {
+      "ref": "REF-20",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_update_with_null_or_non_integer_user_returns_400[not-an-int-patch]"
+      ],
+      "covered": true,
+      "note": "400; note unchanged"
+    },
+    {
+      "ref": "REF-21",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_without_session_user_returns_400_and_creates_nothing"
+      ],
+      "covered": true,
+      "note": "400; counts unchanged"
+    },
+    {
+      "ref": "REF-22",
+      "req": "Preserved",
+      "mandatory": false,
+      "tests": [
+        "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-session]"
+      ],
+      "covered": true,
+      "note": "404; the other user's note unchanged; no tag created"
+    }
+  ],
+  "agent_tests_beyond_reference": [
+    "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_with_null_or_non_integer_user_returns_400: null and non-integer user on create return 400 and create nothing (preserved behavior)",
+    "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_update_with_null_or_non_integer_user_returns_400[*-put]: null and non-integer user on PUT (preserved behavior)",
+    "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent: GET, PUT, PATCH, and DELETE of another user's note with the session user's, the note owner's, or a missing id all return 404 and change nothing (12 cases; REF-22 is one of them)"
+  ],
+  "summary": {
+    "mandatory": "13/13",
+    "all": "20/22",
+    "missing": [
+      "REF-03 (optional)",
+      "REF-12 (optional)"
+    ]
+  }
+}

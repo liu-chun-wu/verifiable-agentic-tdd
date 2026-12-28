@@ -1,0 +1,12 @@
+# app01.serializers.xǁNoteSerializerǁvalidate_parent__mutmut_7: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -5,7 +5,7 @@
+     if parent is None or self.instance is None:
+         return parent
+     node, visited = parent, set()
+-    while node is not None and node.pk not in visited:
++    while node is not None and node.pk in visited:
+         if node.pk == self.instance.pk:
+             raise serializers.ValidationError(
+                 'A note cannot be placed under itself or one of its descendants.')

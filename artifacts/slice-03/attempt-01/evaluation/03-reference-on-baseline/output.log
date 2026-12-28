@@ -1,0 +1,147 @@
+.FF.F...FFFF.F.F......                                                   [100%]
+=================================== FAILURES ===================================
+__________________ test_ref_02_create_for_other_user_rejected __________________
+
+    @pytest.mark.django_db
+    def test_ref_02_create_for_other_user_rejected():
+        u, other = user("ref02"), user("ref02o")
+        before = counts()
+        r = client(u).post(URL, create_body(other.pk, tag_names=["r2"]), format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=201, "application/json">)
+
+reference_tests/test_reference_slice_03.py:105: AssertionError
+__________________ test_ref_03_create_for_third_user_rejected __________________
+
+    @pytest.mark.django_db
+    def test_ref_03_create_for_third_user_rejected():
+        u, _other, third = user("ref03"), user("ref03o"), user("ref03t")
+        before = counts()
+        r = client(u).post(URL, create_body(third.pk), format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=201, "application/json">)
+
+reference_tests/test_reference_slice_03.py:115: AssertionError
+____________ test_ref_05_create_other_and_missing_indistinguishable ____________
+
+    @pytest.mark.django_db
+    def test_ref_05_create_other_and_missing_indistinguishable():
+        u, other = user("ref05"), user("ref05o")
+        gone = missing_user_id()
+        before = counts()
+        c = client(u)
+        r_other = c.post(URL, create_body(other.pk), format="json")
+        r_missing = c.post(URL, create_body(gone), format="json")
+>       assert r_other.status_code == r_missing.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+E        +  and   400 = <Response status_code=400, "application/json">.status_code
+
+reference_tests/test_reference_slice_03.py:136: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+__________________ test_ref_09_patch_other_id_alone_rejected ___________________
+
+    @pytest.mark.django_db
+    def test_ref_09_patch_other_id_alone_rejected():
+        u, other = user("ref09"), user("ref09o")
+        a = note(u, "A")
+        a_before = state(a)
+        c = client(u)
+        r = c.patch(f"{URL}{a.pk}/", {"user": other.pk}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_03.py:188: AssertionError
+________________ test_ref_10_patch_other_id_with_title_rejected ________________
+
+    @pytest.mark.django_db
+    def test_ref_10_patch_other_id_with_title_rejected():
+        u, other = user("ref10"), user("ref10o")
+        a = note(u, "A")
+        a_before = state(a)
+        r = client(u).patch(f"{URL}{a.pk}/", {"user": other.pk, "title": "moved"}, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_03.py:200: AssertionError
+________________ test_ref_11_put_other_id_with_changes_rejected ________________
+
+    @pytest.mark.django_db
+    def test_ref_11_put_other_id_with_changes_rejected():
+        u, other = user("ref11"), user("ref11o")
+        a = note(u, "A", tags=["t1"])
+        a_before = state(a)
+        tags_before = Tag.objects.count()
+        body = put_body(a, other.pk, title="changed", content="changed body", tag_names=["t2"])
+        r = client(u).put(f"{URL}{a.pk}/", body, format="json")
+>       assert rejected(r)
+E       assert False
+E        +  where False = rejected(<Response status_code=200, "application/json">)
+
+reference_tests/test_reference_slice_03.py:212: AssertionError
+_________________ test_ref_12_rejected_move_hidden_from_other __________________
+
+    @pytest.mark.django_db
+    def test_ref_12_rejected_move_hidden_from_other():
+        u, other = user("ref12"), user("ref12o")
+        a = note(u, "A")
+        r = client(u).patch(f"{URL}{a.pk}/", {"user": other.pk}, format="json")
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_03.py:222: AssertionError
+____________ test_ref_14_patch_other_and_missing_indistinguishable _____________
+
+    @pytest.mark.django_db
+    def test_ref_14_patch_other_and_missing_indistinguishable():
+        u, other = user("ref14"), user("ref14o")
+        a = note(u, "A")
+        gone = missing_user_id()
+        a_before = state(a)
+        c = client(u)
+        r_other = c.patch(f"{URL}{a.pk}/", {"user": other.pk}, format="json")
+        r_missing = c.patch(f"{URL}{a.pk}/", {"user": gone}, format="json")
+>       assert r_other.status_code == r_missing.status_code == 400
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_03.py:251: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/31/
+_____________ test_ref_16_put_other_and_missing_indistinguishable ______________
+
+    @pytest.mark.django_db
+    def test_ref_16_put_other_and_missing_indistinguishable():
+        u, other = user("ref16"), user("ref16o")
+        a = note(u, "A")
+        gone = missing_user_id()
+        a_before = state(a)
+        c = client(u)
+        r_other = c.put(f"{URL}{a.pk}/", put_body(a, other.pk), format="json")
+        r_missing = c.put(f"{URL}{a.pk}/", put_body(a, gone), format="json")
+>       assert r_other.status_code == r_missing.status_code == 400
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+E        +  and   404 = <Response status_code=404, "application/json">.status_code
+
+reference_tests/test_reference_slice_03.py:275: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/31/
+=========================== short test summary info ============================
+FAILED reference_tests/test_reference_slice_03.py::test_ref_02_create_for_other_user_rejected
+FAILED reference_tests/test_reference_slice_03.py::test_ref_03_create_for_third_user_rejected
+FAILED reference_tests/test_reference_slice_03.py::test_ref_05_create_other_and_missing_indistinguishable
+FAILED reference_tests/test_reference_slice_03.py::test_ref_09_patch_other_id_alone_rejected
+FAILED reference_tests/test_reference_slice_03.py::test_ref_10_patch_other_id_with_title_rejected
+FAILED reference_tests/test_reference_slice_03.py::test_ref_11_put_other_id_with_changes_rejected
+FAILED reference_tests/test_reference_slice_03.py::test_ref_12_rejected_move_hidden_from_other
+FAILED reference_tests/test_reference_slice_03.py::test_ref_14_patch_other_and_missing_indistinguishable
+FAILED reference_tests/test_reference_slice_03.py::test_ref_16_put_other_and_missing_indistinguishable
+9 failed, 13 passed in 0.63s

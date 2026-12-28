@@ -1,0 +1,545 @@
+{
+  "tool": "operator/tdd-check.py",
+  "generated_at": "2026-12-27T14:35:13.887335+00:00",
+  "slice_id": "slice-03",
+  "attempt_id": "attempt-01",
+  "start_sha": "65fc21c479642b97802b7f83bd2116880964e34f",
+  "candidate_sha": "a97350e215fa92962846cbe855477eb9642b8335",
+  "records": 31,
+  "red_records": 20,
+  "green_records": 7,
+  "implementation_files_changed": [
+    "app01/serializers.py"
+  ],
+  "test_counts": {
+    "characterization/already-green": 13,
+    "behavior-development/valid-behavioral-failure": 7
+  },
+  "red_observation": {
+    "behavior_cycles": 7,
+    "valid_red": 7
+  },
+  "checks": {
+    "red_runs_on_start_implementation": true,
+    "red_before_first_implementation_change": true,
+    "tests_unchanged_after_implementation_began": true,
+    "log_consistent_with_exit_codes": true,
+    "valid_red_has_green": true,
+    "no_behavior_test_green_at_red_gate": true,
+    "regression_after_last_green": true,
+    "every_red_record_logged": true,
+    "candidate_matches_last_record": true,
+    "output_logs_match_recorded_hashes": true
+  },
+  "timeline": {
+    "last_red": {
+      "name": "PB-06-red",
+      "started_at": "2026-12-27T14:32:20.451322+00:00",
+      "finished_at": "2026-12-27T14:32:21.482156+00:00"
+    },
+    "first_record_with_changed_implementation": {
+      "name": "R2-01-green",
+      "started_at": "2026-12-27T14:33:09.706700+00:00",
+      "files": [
+        "app01/serializers.py"
+      ]
+    },
+    "first_green": {
+      "name": "R2-01-green",
+      "started_at": "2026-12-27T14:33:09.706700+00:00"
+    }
+  },
+  "tests": [
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r1_create_with_own_user_id_returns_201_and_session_user_owns_note",
+      "requirement_ids": [
+        "S3-R1"
+      ],
+      "kind": "characterization",
+      "red_record": "R1-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:31:55.576390+00:00",
+      "red_finished_at": "2026-12-27T14:31:56.571350+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S3-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:31:56.786228+00:00",
+      "red_finished_at": "2026-12-27T14:31:57.810031+00:00",
+      "green_started_at": "2026-12-27T14:33:09.706700+00:00",
+      "green_finished_at": "2026-12-27T14:33:10.679107+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 201 == 400",
+        "E        +  where 201 = <Response status_code=201, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing",
+        "1 failed, 1 warning in 0.45s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S3-R2"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R2-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R2-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:31:57.961701+00:00",
+      "red_finished_at": "2026-12-27T14:31:58.965490+00:00",
+      "green_started_at": "2026-12-27T14:33:09.822534+00:00",
+      "green_finished_at": "2026-12-27T14:33:10.748754+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 201 == 400",
+        "E        +  where 201 = <Response status_code=201, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_without_notes_returns_400_and_creates_nothing",
+        "1 failed, 1 warning in 0.44s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r3_create_for_missing_user_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S3-R3"
+      ],
+      "kind": "characterization",
+      "red_record": "R3-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:31:59.141173+00:00",
+      "red_finished_at": "2026-12-27T14:32:00.098109+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable",
+      "requirement_ids": [
+        "S3-R2",
+        "S3-R3"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R3-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R3-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:32:00.269173+00:00",
+      "red_finished_at": "2026-12-27T14:32:01.276902+00:00",
+      "green_started_at": "2026-12-27T14:33:10.949822+00:00",
+      "green_finished_at": "2026-12-27T14:33:11.890857+00:00",
+      "red_excerpt": [
+        ">       assert for_other.status_code == 400",
+        "E       assert 201 == 400",
+        "E        +  where 201 = <Response status_code=201, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable",
+        "1 failed, 1 warning in 0.45s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.38s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r4_put_with_own_user_id_returns_200_stores_changes_and_keeps_owner",
+      "requirement_ids": [
+        "S3-R4"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:03.463457+00:00",
+      "red_finished_at": "2026-12-27T14:32:04.466743+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r4_patch_with_own_user_id_returns_200_stores_changes_and_keeps_owner",
+      "requirement_ids": [
+        "S3-R4"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:04.738722+00:00",
+      "red_finished_at": "2026-12-27T14:32:05.698054+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r4_patch_without_user_key_keeps_owner",
+      "requirement_ids": [
+        "S3-R4"
+      ],
+      "kind": "characterization",
+      "red_record": "R4-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:05.865309+00:00",
+      "red_finished_at": "2026-12-27T14:32:06.793056+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r5_put_to_another_user_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S3-R5"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-01-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-01-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:32:06.943734+00:00",
+      "red_finished_at": "2026-12-27T14:32:06.862780+00:00",
+      "green_started_at": "2026-12-27T14:33:12.105755+00:00",
+      "green_finished_at": "2026-12-27T14:33:13.051846+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_put_to_another_user_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.44s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S3-R5"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-02-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-02-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:32:07.061387+00:00",
+      "red_finished_at": "2026-12-27T14:32:08.020878+00:00",
+      "green_started_at": "2026-12-27T14:33:13.299978+00:00",
+      "green_finished_at": "2026-12-27T14:33:14.258067+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_to_another_user_with_other_changes_returns_400_and_note_unchanged",
+        "1 failed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.39s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note",
+      "requirement_ids": [
+        "S3-R5"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R5-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R5-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:32:08.181103+00:00",
+      "red_finished_at": "2026-12-27T14:32:09.155418+00:00",
+      "green_started_at": "2026-12-27T14:33:14.481708+00:00",
+      "green_finished_at": "2026-12-27T14:33:15.471640+00:00",
+      "red_excerpt": [
+        ">       assert response.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note",
+        "1 failed, 1 warning in 0.43s"
+      ],
+      "green_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r6_put_with_missing_user_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S3-R6"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:10.987455+00:00",
+      "red_finished_at": "2026-12-27T14:32:11.968840+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r6_patch_with_missing_user_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S3-R6"
+      ],
+      "kind": "characterization",
+      "red_record": "R6-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:12.180682+00:00",
+      "red_finished_at": "2026-12-27T14:32:13.150757+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable",
+      "requirement_ids": [
+        "S3-R5",
+        "S3-R6"
+      ],
+      "kind": "behavior-development",
+      "red_record": "R6-03-red",
+      "red_classification": "valid-behavioral-failure",
+      "green_record": "R6-03-green",
+      "red_exit": 1,
+      "green_exit": 0,
+      "red_started_at": "2026-12-27T14:32:13.345598+00:00",
+      "red_finished_at": "2026-12-27T14:32:14.386007+00:00",
+      "green_started_at": "2026-12-27T14:33:15.699792+00:00",
+      "green_finished_at": "2026-12-27T14:33:16.696510+00:00",
+      "red_excerpt": [
+        ">       assert to_other.status_code == 400",
+        ">       assert to_other.status_code == 400",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "E       assert 200 == 400",
+        "E        +  where 200 = <Response status_code=200, \"application/json\">.status_code",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[put]",
+        "FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[patch]",
+        "2 failed, 1 warning in 0.46s"
+      ],
+      "green_excerpt": [
+        "2 passed, 1 warning in 0.42s"
+      ]
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_without_user_key_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S3-preserved"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-01-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:14.549118+00:00",
+      "red_finished_at": "2026-12-27T14:32:15.539739+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_put_without_user_key_returns_400_and_note_unchanged",
+      "requirement_ids": [
+        "S3-preserved"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-02-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:15.729547+00:00",
+      "red_finished_at": "2026-12-27T14:32:16.708376+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_with_null_or_non_integer_user_returns_400",
+      "requirement_ids": [
+        "S3-preserved"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-03-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:16.906484+00:00",
+      "red_finished_at": "2026-12-27T14:32:17.877137+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "2 passed, 1 warning in 0.41s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_update_with_null_or_non_integer_user_returns_400",
+      "requirement_ids": [
+        "S3-preserved"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-04-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:18.088872+00:00",
+      "red_finished_at": "2026-12-27T14:32:19.090316+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "4 passed, 1 warning in 0.42s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_create_without_session_user_returns_400_and_creates_nothing",
+      "requirement_ids": [
+        "S3-preserved"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-05-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:19.280515+00:00",
+      "red_finished_at": "2026-12-27T14:32:20.270071+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "1 passed, 1 warning in 0.40s"
+      ],
+      "green_excerpt": null
+    },
+    {
+      "test_id": "app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent",
+      "requirement_ids": [
+        "S3-preserved",
+        "S3-definition-update-reaches-only-own-notes"
+      ],
+      "kind": "characterization",
+      "red_record": "PB-06-red",
+      "red_classification": "already-green",
+      "green_record": null,
+      "red_exit": 0,
+      "green_exit": null,
+      "red_started_at": "2026-12-27T14:32:20.451322+00:00",
+      "red_finished_at": "2026-12-27T14:32:21.482156+00:00",
+      "green_started_at": null,
+      "green_finished_at": null,
+      "red_excerpt": [
+        "12 passed, 1 warning in 0.45s"
+      ],
+      "green_excerpt": null
+    }
+  ],
+  "other_records": [
+    {
+      "name": "regression-01",
+      "kind": "regression",
+      "exit_code": 0,
+      "started_at": "2026-12-27T14:33:18.154946+00:00",
+      "finished_at": "2026-12-27T14:33:19.794074+00:00",
+      "excerpt": [
+        "91 passed, 1 warning in 1.03s"
+      ]
+    },
+    {
+      "name": "verify-check",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-27T14:33:33.726462+00:00",
+      "finished_at": "2026-12-27T14:33:34.318053+00:00",
+      "excerpt": []
+    },
+    {
+      "name": "verify-coverage-run",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-27T14:33:34.477949+00:00",
+      "finished_at": "2026-12-27T14:33:36.885386+00:00",
+      "excerpt": [
+        "91 passed, 1 warning in 1.58s"
+      ]
+    },
+    {
+      "name": "verify-coverage-report",
+      "kind": "verify",
+      "exit_code": 0,
+      "started_at": "2026-12-27T14:33:38.422152+00:00",
+      "finished_at": "2026-12-27T14:33:38.504187+00:00",
+      "excerpt": []
+    }
+  ],
+  "verdict": {
+    "red_gate": "pass",
+    "failures": []
+  }
+}

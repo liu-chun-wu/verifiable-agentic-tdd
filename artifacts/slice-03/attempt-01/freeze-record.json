@@ -1,0 +1,37 @@
+{
+  "attempt_id": "slice-03/attempt-01",
+  "agent_records_copy_verified_files": 2172,
+  "packed_snapshot_files": 2108,
+  "baseline_commit": "65fc21c479642b97802b7f83bd2116880964e34f",
+  "start_sha": "65fc21c479642b97802b7f83bd2116880964e34f",
+  "candidate_sha": "a97350e215fa92962846cbe855477eb9642b8335",
+  "agent_commits": [
+    "a97350e215fa92962846cbe855477eb9642b8335 feat(notes): keep the session user as the note owner (S3)"
+  ],
+  "uncommitted_changes": false,
+  "untracked_files_outside_candidate": [],
+  "post_run_config_check": {
+    "files_checked": [
+      ".claude/ECC-LICENSE",
+      ".claude/settings.json",
+      ".claude/skills/tdd-workflow/SKILL.md",
+      ".claude/skills/verification-loop/SKILL.md",
+      "tools/record_command.py"
+    ],
+    "matches_installed": true
+  },
+  "snapshot_index": {
+    "records": 31,
+    "snapshot_files_verified": 2108,
+    "stored_versions": 3,
+    "change_rows": 32,
+    "edits": 15,
+    "archive_removed": "agent-records-snapshots.tar.gz"
+  },
+  "frozen_hashes": {
+    "candidate-backend.tar": "fc1669276c2338ff74c3632038b6a965246fd496c301bc3c96293743eb3c18ec",
+    "candidate-tracked.diff": "ebb46b8d4862fbce4e03d12b27d5b87488a1b075e4876e51ee597f4f447cd711",
+    "transcript.jsonl": "7657094b82f08decfc1207a7087563e27bc3a71ff248d164ed531c463329af45",
+    "agent-records/file-versions/MANIFEST.json": "5fef6bb25e303859103d2a5bfa64793cdf7f1c0ec8fd3fff27cfe4c7d652f2d2"
+  }
+}

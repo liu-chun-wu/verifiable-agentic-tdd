@@ -1,0 +1,60 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_r5_r6_update_rejections_are_indistinguishable[put] ____________
+
+method = 'put', owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x7553b1415bd0>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("method", ["put", "patch"])
+    def test_r5_r6_update_rejections_are_indistinguishable(method, owner, other, owner_client, owned_note):
+        before = snapshot(owned_note)
+        missing = missing_user_id()
+        send = getattr(owner_client, method)
+    
+        to_other = send(detail_url(owned_note), change_payload(owner, user=other.pk), format="json")
+        to_missing = send(detail_url(owned_note), change_payload(owner, user=missing), format="json")
+    
+>       assert to_other.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:362: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/33/
+__________ test_r5_r6_update_rejections_are_indistinguishable[patch] ___________
+
+method = 'patch', owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x7553ae72b910>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("method", ["put", "patch"])
+    def test_r5_r6_update_rejections_are_indistinguishable(method, owner, other, owner_client, owned_note):
+        before = snapshot(owned_note)
+        missing = missing_user_id()
+        send = getattr(owner_client, method)
+    
+        to_other = send(detail_url(owned_note), change_payload(owner, user=other.pk), format="json")
+        to_missing = send(detail_url(owned_note), change_payload(owner, user=missing), format="json")
+    
+>       assert to_other.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:362: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Not Found: /api/notes/33/
+=============================== warnings summary ===============================
+app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[put]
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[put]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_r6_update_rejections_are_indistinguishable[patch]
+2 failed, 1 warning in 0.46s

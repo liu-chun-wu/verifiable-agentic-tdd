@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_r2_create_for_another_user_returns_400_and_creates_nothing ________
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x7dde40790fd0>
+
+    @pytest.mark.django_db
+    def test_r2_create_for_another_user_returns_400_and_creates_nothing(owner, other, owner_client):
+        make_note(other, "s3 other's note", tag_names=["s3-others-tag"])
+        before = counts()
+    
+        response = owner_client.post(
+            NOTES_URL, create_payload(other.pk, tag_names=["s3-fresh-tag", "s3-others-tag"]), format="json"
+        )
+    
+>       assert response.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:162: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+=============================== warnings summary ===============================
+app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_create_for_another_user_returns_400_and_creates_nothing
+1 failed, 1 warning in 0.45s

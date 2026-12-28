@@ -1,0 +1,16 @@
+{
+  "base": "65fc21c479642b97802b7f83bd2116880964e34f",
+  "base_kind": "git commit",
+  "base_prefix": "backend/",
+  "versions": {
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855": [
+      "app01/tests/agent/slice_03/__init__.py"
+    ],
+    "88ab45f784a4db00482d2b7cc3e62cec4fecb50e0f5240df91be723fab1cd726": [
+      "app01/tests/agent/slice_03/test_note_owner.py"
+    ],
+    "92be580c18352945decdfe59590ea10e9af09c1b6ae34ba8d18a927b6eec20df": [
+      "app01/serializers.py"
+    ]
+  }
+}

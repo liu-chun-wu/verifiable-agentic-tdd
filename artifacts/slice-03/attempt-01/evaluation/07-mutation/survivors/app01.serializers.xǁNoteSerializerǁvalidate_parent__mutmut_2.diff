@@ -1,0 +1,12 @@
+# app01.serializers.xǁNoteSerializerǁvalidate_parent__mutmut_2: survived
+--- app01/serializers.py
++++ app01/serializers.py
+@@ -2,7 +2,7 @@
+     # S1-R5/S1-R6: on update, the new parent must not be the note itself
+     # or one of its descendants. Walk up from the requested parent; the
+     # visited set stops on loops stored before this rule existed.
+-    if parent is None or self.instance is None:
++    if parent is not None or self.instance is None:
+         return parent
+     node, visited = parent, set()
+     while node is not None and node.pk not in visited:

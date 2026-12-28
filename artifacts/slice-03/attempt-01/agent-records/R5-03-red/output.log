@@ -1,0 +1,32 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note _
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x753e7493a710>
+owned_note = <Note: s3 owned>
+
+    @pytest.mark.django_db
+    def test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note(
+        owner, other, owner_client, owned_note
+    ):
+        before = snapshot(owned_note)
+    
+        response = owner_client.patch(detail_url(owned_note), {"user": other.pk}, format="json")
+    
+>       assert response.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:315: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+=============================== warnings summary ===============================
+app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r5_patch_only_user_to_another_user_returns_400_and_owner_can_still_read_note
+1 failed, 1 warning in 0.43s

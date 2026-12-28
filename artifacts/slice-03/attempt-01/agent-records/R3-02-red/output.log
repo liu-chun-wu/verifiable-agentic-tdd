@@ -1,0 +1,33 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_r2_r3_create_rejections_are_indistinguishable ______________
+
+owner = <User: s3_owner>, other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x7c7a8bbde690>
+
+    @pytest.mark.django_db
+    def test_r2_r3_create_rejections_are_indistinguishable(owner, other, owner_client):
+        missing = missing_user_id()
+        before = counts()
+    
+        for_other = owner_client.post(NOTES_URL, create_payload(other.pk), format="json")
+        for_missing = owner_client.post(NOTES_URL, create_payload(missing), format="json")
+    
+>       assert for_other.status_code == 400
+E       assert 201 == 400
+E        +  where 201 = <Response status_code=201, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:209: AssertionError
+---------------------------- Captured stdout setup -----------------------------
+✅ 每位使用者皆有三篇筆記與三個對應的個人標籤
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/
+=============================== warnings summary ===============================
+app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable
+  /home/jeffery/ngtdd-workspace/NoteGenius/.venv/lib/python3.11/site-packages/google/api_core/_python_version_support.py:254: FutureWarning: You are using a Python version (3.11.17) which Google will stop supporting in new releases of google.api_core once it reaches its end of life (2027-10-24). Please upgrade to the latest Python version, or at least Python 3.12, to continue receiving updates for google.api_core past that date.
+    warnings.warn(message, FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_r2_r3_create_rejections_are_indistinguishable
+1 failed, 1 warning in 0.45s

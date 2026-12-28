@@ -1,0 +1,15 @@
+{
+  "reference_sha256": "087fe82d80488100453cdd2434c2b3b2609bb1ee451b6e4be999510865bf8da8",
+  "private_records": "/home/jeffery/projects/software_testing_final_project/operator/references/evaluations/slice-03-attempt-01",
+  "runs": {
+    "02-reference-on-candidate": {
+      "exit_code": 0,
+      "passed": 22
+    },
+    "03-reference-on-baseline": {
+      "exit_code": 1,
+      "failed": 9,
+      "passed": 13
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "base": "candidate-backend.tar",
+  "base_kind": "candidate archive",
+  "base_prefix": "backend/",
+  "versions": {
+    "8006481a06ba6f600ae08cc456b04114af6d29da2b39469f072b34a7d6c6e35e": [
+      "app01/serializers.py"
+    ]
+  }
+}
