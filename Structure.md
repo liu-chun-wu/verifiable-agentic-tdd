@@ -90,6 +90,8 @@ flowchart TB
 | `presentation-style-guide.md` | Slide-deck preferences for the progress and final decks: fonts, theme, layout, code panels, speaker notes |
 | `final-project-requirements/` | The course's requirements for the final project (below) |
 | `final-report.md` | Final report (English; course structure with the Test Strategy Document, TDD journey, refactoring example, AI Process Statement); the Word version for submission is built from it |
+| `Group_5_FinalReport.docx`, `Group_5_FinalReport.pdf` | Submission versions of the final report, built from `final-report.md` by `operator/build-report-docx.py` (A4, single spacing) |
+| `final-presentation/` | Final presentation: `Group_5_Slides.pptx` and `.pdf` (built by `build-slides.js`), the Traditional Chinese speech `final-speech-zh.md` (also the speaker notes), and `final-demo-runsheet.md` (timeline, live demo, backup video) |
 | `progress-report/` | Progress-report materials for November 24 (below) |
 | `html/index.html` | One-page HTML view of `README.md`, `Structure.md`, and `progress-report/progress-report.md` with diagrams as inline SVG, built by `operator/build-docs.py`; opens offline; git-ignored |
 | `html/diagrams/` | Diagram cache of `operator/build-docs.py`: one SVG per Mermaid diagram, keyed by its normalized source; git-ignored |
@@ -157,6 +159,7 @@ Agents cannot read this directory: the operator settings deny reads of the whole
 | `demo-replay.sh` | Deterministic replay of a frozen attempt (GREEN, then RED with the change reverted); needs no AI service |
 | `dashboard/` | Read-only workflow dashboard on 127.0.0.1 (`server.py`; pages `overview.html`, `dashboard.html`, shared `common.js`). The overview lists every attempt under `artifacts/` with its stage, agent status and D16 result; running attempts are found through `$AGENT_EVIDENCE`. Each attempt page shows the agents, RED/GREEN grid, hidden answer, requirement, coverage, and mutation panels, and the decision, live or as a replay. The hidden-answer panel shows example and property results separately, and the coverage panel shows diff coverage of the attempt's changes when present (D41, D43). Attempts with `"workflow": "formal-d45"` use the D45 stage order and show the attempt-summary comment and the review isolation result (D45). Pilot attempts use the local-flow layout; formal attempts use the D33 layout with a GitHub PR and CI panel read through `gh api` (`--offline` turns that off) (D38). Writes nothing |
 | `build-docs.py` | Builds `doc/html/index.html` from `README.md`, `Structure.md`, and `doc/progress-report/progress-report.md` with pandoc; renders Mermaid diagrams to inline SVG with headless Chrome and re-renders only diagrams whose normalized source changed (`--rerender` forces all) |
+| `build-report-docx.py` | Builds the Word version of a Markdown report (Mermaid diagrams rendered to PNG, cover page, column widths, A4, Times New Roman and DFKai-SB); `--line-spacing` sets the spacing |
 
 ## `artifacts/`
 
