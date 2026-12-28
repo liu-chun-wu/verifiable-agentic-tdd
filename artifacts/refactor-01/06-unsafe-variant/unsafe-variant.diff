@@ -1,0 +1,17 @@
+diff --git a/backend/app01/views.py b/backend/app01/views.py
+index c4a34c1..fd12c37 100644
+--- a/backend/app01/views.py
++++ b/backend/app01/views.py
+@@ -138,12 +138,6 @@ class NoteViewSet(viewsets.ModelViewSet):
+     # - NoteSerializer accepts only the session user as `user` and only the
+     #   session user's notes as `parent` (S1, S3), so a create without a
+     #   session user, or naming anyone else, fails validation with 400.
+-    def get_queryset(self):
+-        user_id = self.request.session.get('user_id')
+-        if user_id:
+-            return Note.objects.filter(user_id=user_id).order_by('-created_at')
+-        return Note.objects.none()
+-
+ 
+ class TagViewSet(viewsets.ModelViewSet):
+     queryset = Tag.objects.all()  # ✅ 加上這行

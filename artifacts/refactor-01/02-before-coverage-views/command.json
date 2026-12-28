@@ -1,0 +1,25 @@
+{
+  "cwd": "/tmp/ngref/backend",
+  "argv": [
+    "/home/jeffery/ngtdd-workspace/NoteGenius/.venv/bin/python",
+    "-m",
+    "coverage",
+    "report",
+    "--show-missing",
+    "--include=app01/views.py"
+  ],
+  "started_at": "2026-12-28T10:54:07.440464+00:00",
+  "finished_at": "2026-12-28T10:54:07.506201+00:00",
+  "exit_code": 0,
+  "git_head": "3905a292fe80ad1a456398971d9b90bc8b8397a3",
+  "files_sha256": {
+    "app01/views.py": "156c6e64f314b3179dc54499a2b5f69c90ed9f2c32ca9fa40b59ea010fb504bc",
+    "app01/serializers.py": "92be580c18352945decdfe59590ea10e9af09c1b6ae34ba8d18a927b6eec20df"
+  },
+  "reference_tests_sha256": {
+    "test_reference_slice_01.py": "ef8ddf4a9dfcbb5c4540d1562df030dd1be730df0d39947accc317d328685458",
+    "test_reference_slice_02.py": "e7b55cac428e61dcbc7fcfdaa8092ce166ea6272dd3080f644bddcba3d1a95b5",
+    "test_reference_slice_03.py": "087fe82d80488100453cdd2434c2b3b2609bb1ee451b6e4be999510865bf8da8"
+  },
+  "output_log_sha256": "4cda952424c46fa4fbf75d116bd8f391e9d73923d276c252cb34ab4a98dd4ac8"
+}

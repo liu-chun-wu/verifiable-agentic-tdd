@@ -59,7 +59,7 @@ flowchart TD
 
 ## What is expected
 
-Deliverables by December 22, 2026 (course deadline December 29):
+Deliverables by the course deadline, December 29, 2026 08:00:
 
 | Expected result | Evidence |
 | --- | --- |
@@ -72,27 +72,85 @@ Deliverables by December 22, 2026 (course deadline December 29):
 | TDD claims backed by raw evidence | Recorder output and source snapshots for every RED and GREEN |
 | GitHub Issues and PRs, final report with a Test Strategy Document, presentation and demo | Repository, `doc/`, slides |
 
-## Current status (November 23, 2026)
+## Current status (December 28, 2026)
 
-| Phase | Dates | Status |
-| --- | --- | --- |
-| Setup and ECC pilot | Nov 17–24 | Done: environment, isolation, four ECC components installed and executed, four pilot runs evaluated; the formal workflow verified end to end (pilot-04) |
-| Progress report | Nov 24 | Report, slides, and run sheet drafted |
-| S1: note validation | Nov 25 – Dec 1 | Next |
-| S2: ownership | Dec 2–8 | Planned |
-| S3 and mutation analysis | Dec 9–15 | Planned |
-| Final report and package | Dec 16–22 | Planned |
+| Phase | Status |
+| --- | --- |
+| Setup, ECC adaptation, isolation, six pilots | Done (November 17–26); pilots 04–06 verified the formal workflow on GitHub |
+| Progress report | Delivered November 24 |
+| S1: parent-note validation | Accepted and merged (PR #12, D50) |
+| S2: note-image access | Accepted and merged (PR #14, D52) |
+| S3: the note `user` field | Accepted and merged (PR #16, D54) |
+| Refactoring example (`NoteViewSet`) | Merged (PR #17, D55) |
+| Final report | Draft in [doc/final-report.md](doc/final-report.md); Word version after acceptance |
+| Slides | In preparation |
 
-Results of pilot-01 and pilot-02 (one specification: reject duplicate tag names):
+Results of the three formal slices (one attempt each, all accepted):
 
-- With the RED gate, 6 of 6 new-behavior tests failed before any code changed (1 of 4 without it).
-- The hidden reference passes 10 of 10 on the fix and fails 5 on the original code.
-- Mutation analysis: the agent's tests kill 40 of 41 non-equivalent mutants of the changed module.
-- The ECC reviewers found no product defects.
+| Measure | S1 | S2 | S3 |
+| --- | --- | --- | --- |
+| Valid RED before any code change / behavior tests | 10 / 10 | 10 / 10 | 7 / 7 |
+| Hidden reference on the candidate | 27 / 27 | 28 / 28 | 22 / 22 |
+| Mandatory reference rows matched by an agent test | 18 / 19 | 19 / 19 | 13 / 13 |
+| Mutation score, changed functions, after triage | 24 / 25 | 5 / 5 | 19 / 19 |
+| Diff coverage (statements) | 16 / 16 | 3 / 3 | 1 / 1 |
+| Agent session | 5 min 14 s, $1.91 | 5 min 31 s, $2.07 | 4 min 33 s, $1.60 |
 
-Pilot-03 tested the workflow dashboard live (D21, D24). Pilot-04 ran the formal workflow on `NoteGenius-refactored`: local TDD with green-state commits, the TDD-evidence check, a PR, CI with tests, coverage, mutation, and both reviews, then the local hidden-reference check. The student accepted it as verification of the formal workflow (D39, D40). Results: RED gate passed, hidden reference 12 of 12, mutation 18 of 18 after triage. The PR was closed without merging, so `main` stays the baseline for S1.
+The suite on `main` of `NoteGenius-refactored` grew from 0 to 91 tests. Found and not fixed: the users endpoint lets a logged-out caller read plain-text passwords, change them, and delete users (D51). Every known limitation is listed in the slice's `human-review.md` and in the final report.
 
-Details are in [doc/progress-report/progress-report.md](doc/progress-report/progress-report.md).
+## How to run
+
+### 1. Run the NoteGenius test suite
+
+Needs Python 3.11 and Git. The test settings use SQLite in memory and no external services.
+
+```bash
+git clone https://github.com/liu-chun-wu/NoteGenius-refactored.git
+cd NoteGenius-refactored
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements-test.lock.txt
+cd backend
+../.venv/bin/python manage.py check --settings=Test.settings_test
+../.venv/bin/python -m pytest -q
+```
+
+Expected: `91 passed`. Coverage of the fixed scope, as in CI:
+
+```bash
+../.venv/bin/python -m coverage run --branch --source=app01 -m pytest -q
+../.venv/bin/python -m coverage report --show-missing --include='app01/models.py,app01/serializers.py,app01/views.py,app01/permissions.py'
+```
+
+### 2. Run the released hidden references against `main`
+
+From `NoteGenius-refactored/backend`, with this repository cloned next to it as `software_testing_final_project`:
+
+```bash
+mkdir -p reference_tests && touch reference_tests/__init__.py
+cp ../../software_testing_final_project/operator/released-references/slice-0{1,2,3}/test_reference_slice_0*.py reference_tests/
+../.venv/bin/python -m pytest app01 reference_tests -q
+```
+
+Expected: `168 passed` (91 tests plus 27, 28, and 22 reference tests). `pytest.ini` collects only `app01`, so name both paths.
+
+### 3. Replay a slice: GREEN, then RED
+
+From this repository's root; needs no AI service. The script extracts the frozen candidate, runs the full suite, then reverts only the implementation change and reruns the agent's tests:
+
+```bash
+NOTEGENIUS_PY=/path/to/NoteGenius-refactored/.venv/bin/python \
+  operator/demo-replay.sh artifacts/slice-03/attempt-01 app01/tests/agent/slice_03
+```
+
+Expected: `91 passed`, then `8 failed, 28 passed` with the failing test names. Other attempts: `artifacts/slice-01/attempt-01 app01/tests/agent/slice_01` (10 failed), `artifacts/slice-02/attempt-01 app01/tests/agent/slice_02` (10 failed), `artifacts/pilot/pilot-02 app01/tests/agent/pilot_02` (6 failed). Without `NOTEGENIUS_PY`, the script uses `~/ngtdd-workspace/NoteGenius/.venv/bin/python`.
+
+### 4. Browse the evidence
+
+Run `operator/dashboard/server.py --offline` (Python 3 standard library only) and open `http://127.0.0.1:8765/` to replay each attempt's stages, RED/GREEN grid, hidden-reference result, coverage, and mutation. Each attempt folder under `artifacts/` is listed in [Structure.md](Structure.md).
+
+### 5. Run a new agent attempt
+
+A new attempt needs Claude Code with a Claude subscription, the isolated workspace, and the operator procedures in [doc/detailed-execution-guide.md](doc/detailed-execution-guide.md) (Procedures A–K; launch command in each attempt's `launch-command.sh`, post-run pipeline `operator/run-pipeline.py`).
 
 ## Quick start
 
@@ -101,16 +159,8 @@ Details are in [doc/progress-report/progress-report.md](doc/progress-report/prog
 | Understand the design | [doc/project-design.md](doc/project-design.md) |
 | See the schedule and success criteria | [doc/project-execution-plan.md](doc/project-execution-plan.md) |
 | Follow the procedures | [doc/detailed-execution-guide.md](doc/detailed-execution-guide.md) |
-| Read the current results | [doc/progress-report/progress-report.md](doc/progress-report/progress-report.md) |
+| Read the results | [doc/final-report.md](doc/final-report.md) (final report draft); [doc/progress-report/progress-report.md](doc/progress-report/progress-report.md) (pilots) |
 | Find a file or folder | [Structure.md](Structure.md) |
 | Track attempts and agent status | Run `operator/dashboard/server.py` (add `--offline` for a demo without network), then open `http://127.0.0.1:8765/`: running attempts first, finished ones with Open and Replay; formal attempts also show their GitHub PR and CI |
 | Read these documents as one HTML page | Run `operator/build-docs.py` (needs pandoc and Chrome), then open `doc/html/index.html` |
 | Check a decision | [operator/decisions.md](operator/decisions.md) |
-
-Replay the pilot-02 result offline (needs the local NoteGenius workspace from the guide, no AI service):
-
-```bash
-operator/demo-replay.sh artifacts/pilot/pilot-02 app01/tests/agent/pilot_02
-```
-
-Expected: `13 passed` on the fixed code, then six `assert 500 == 400` failures with the change reverted.

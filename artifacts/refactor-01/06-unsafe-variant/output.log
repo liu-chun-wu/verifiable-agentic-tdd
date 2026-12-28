@@ -1,0 +1,472 @@
+........................................................................ [ 42%]
+....FFFFFFFFFFFFF.F..................................................... [ 85%]
+.............F.........F                                                 [100%]
+=================================== FAILURES ===================================
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-session] _
+
+method = 'get', user_choice = 'session', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52df9cd0>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-note_owner] _
+
+method = 'get', user_choice = 'note_owner', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52dfdd90>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-missing] _
+
+method = 'get', user_choice = 'missing', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52e49d10>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-session] _
+
+method = 'put', user_choice = 'session', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52d6cb10>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-note_owner] _
+
+method = 'put', user_choice = 'note_owner', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52d6c450>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 400 == 404
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/32/
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-missing] _
+
+method = 'put', user_choice = 'missing', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52d8ca90>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 400 == 404
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/32/
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-session] _
+
+method = 'patch', user_choice = 'session', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52d8d450>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-note_owner] _
+
+method = 'patch', user_choice = 'note_owner', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52e62790>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 400 == 404
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/32/
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-missing] _
+
+method = 'patch', user_choice = 'missing', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52fbe090>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 400 == 404
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/32/
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-session] _
+
+method = 'delete', user_choice = 'session', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52da1fd0>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-note_owner] _
+
+method = 'delete', user_choice = 'note_owner', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52dbd290>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_ test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-missing] _
+
+method = 'delete', user_choice = 'missing', owner = <User: s3_owner>
+other = <User: s3_other>
+owner_client = <rest_framework.test.APIClient object at 0x734a52fe8990>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("user_choice", ["session", "note_owner", "missing"])
+    @pytest.mark.parametrize("method", ["get", "put", "patch", "delete"])
+    def test_preserved_other_users_note_returns_404_whatever_user_is_sent(
+        method, user_choice, owner, other, owner_client
+    ):
+        # Definition: an update reaches only notes the session user owns.
+        others_parent = make_note(other, "s3 other's parent")
+        others_note = make_note(other, "s3 other's note", parent=others_parent, tag_names=["s3-ot"])
+        before = snapshot(others_note)
+        user_id = {"session": owner.pk, "note_owner": other.pk, "missing": missing_user_id()}[user_choice]
+        payload = {
+            "user": user_id,
+            "title": "s3 hijacked",
+            "content": "s3 hijacked",
+            "tag_names": ["s3-hijack"],
+        }
+    
+        response = getattr(owner_client, method)(detail_url(others_note), payload, format="json")
+    
+>       assert response.status_code == 404
+E       assert 204 == 404
+E        +  where 204 = <Response status_code=204>.status_code
+
+app01/tests/agent/slice_03/test_note_owner.py:459: AssertionError
+_______________________ test_owner_lists_only_own_notes ________________________
+
+    @pytest.mark.django_db
+    def test_owner_lists_only_own_notes():
+        owner = make_user("char_owner")
+        other = make_user("char_other")
+        own = Note.objects.create(user=owner, title="own note", content="a")
+        Note.objects.create(user=other, title="other note", content="b")
+    
+        response = client_for(owner).get("/api/notes/")
+    
+        assert response.status_code == 200
+        ids = [item["id"] for item in response.json()]
+>       assert ids == [own.pk]
+E       assert [32, 31, 30, 29, 28, 27, ...] == [31]
+E         
+E         At index 0 diff: 32 != 31
+E         Left contains 31 more items, first extra item: 31
+E         Use -v to get more diff
+
+app01/tests/characterization/test_note_endpoints.py:37: AssertionError
+______________________ test_anonymous_note_list_is_empty _______________________
+
+    @pytest.mark.django_db
+    def test_anonymous_note_list_is_empty():
+        owner = make_user("char_hidden")
+        Note.objects.create(user=owner, title="hidden", content="c")
+    
+        response = APIClient().get("/api/notes/")
+    
+        assert response.status_code == 200
+>       assert response.json() == []
+E       AssertionError: assert [{'content': ...[], ...}, ...] == []
+E         
+E         Left contains 31 more items, first extra item: {'content': 'c', 'created_at': '2026-12-28T10:54:45.204001Z', 'id': 31, 'images': [], ...}
+E         Use -v to get more diff
+
+app01/tests/characterization/test_note_endpoints.py:74: AssertionError
+_________________ test_ref_12_rejected_move_hidden_from_other __________________
+
+    @pytest.mark.django_db
+    def test_ref_12_rejected_move_hidden_from_other():
+        u, other = user("ref12"), user("ref12o")
+        a = note(u, "A")
+        r = client(u).patch(f"{URL}{a.pk}/", {"user": other.pk}, format="json")
+        assert r.status_code == 400
+        listed = client(other).get(URL)
+        assert listed.status_code == 200
+>       assert listed.json() == []
+E       AssertionError: assert [{'content': ...[], ...}, ...] == []
+E         
+E         Left contains 31 more items, first extra item: {'content': 'A body', 'created_at': '2026-12-28T10:54:45.504382Z', 'id': 31, 'images': [], ...}
+E         Use -v to get more diff
+
+reference_tests/test_reference_slice_03.py:225: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:248 Bad Request: /api/notes/31/
+___________________ test_ref_22_cannot_take_other_users_note ___________________
+
+    @pytest.mark.django_db
+    def test_ref_22_cannot_take_other_users_note():
+        u, other = user("ref22"), user("ref22o")
+        x = note(other, "X")
+        x_before = state(x)
+        r = client(u).patch(f"{URL}{x.pk}/", {"user": u.pk}, format="json")
+>       assert r.status_code == 404
+E       assert 200 == 404
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+reference_tests/test_reference_slice_03.py:341: AssertionError
+=========================== short test summary info ============================
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-session]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-note_owner]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[get-missing]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-session]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-note_owner]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[put-missing]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-session]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-note_owner]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[patch-missing]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-session]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-note_owner]
+FAILED app01/tests/agent/slice_03/test_note_owner.py::test_preserved_other_users_note_returns_404_whatever_user_is_sent[delete-missing]
+FAILED app01/tests/characterization/test_note_endpoints.py::test_owner_lists_only_own_notes
+FAILED app01/tests/characterization/test_note_endpoints.py::test_anonymous_note_list_is_empty
+FAILED reference_tests/test_reference_slice_03.py::test_ref_12_rejected_move_hidden_from_other
+FAILED reference_tests/test_reference_slice_03.py::test_ref_22_cannot_take_other_users_note
+16 failed, 152 passed in 1.48s

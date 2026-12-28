@@ -89,6 +89,7 @@ flowchart TB
 | `ecc-component-analysis.md` | Selected ECC components, adaptations, hashes, and execution status. It stays at this path because the installed ECC skill and agent files name it |
 | `presentation-style-guide.md` | Slide-deck preferences for the progress and final decks: fonts, theme, layout, code panels, speaker notes |
 | `final-project-requirements/` | The course's requirements for the final project (below) |
+| `final-report.md` | Final report (English; course structure with the Test Strategy Document, TDD journey, refactoring example, AI Process Statement); the Word version for submission is built from it |
 | `progress-report/` | Progress-report materials for November 24 (below) |
 | `html/index.html` | One-page HTML view of `README.md`, `Structure.md`, and `progress-report/progress-report.md` with diagrams as inline SVG, built by `operator/build-docs.py`; opens offline; git-ignored |
 | `html/diagrams/` | Diagram cache of `operator/build-docs.py`: one SVG per Mermaid diagram, keyed by its normalized source; git-ignored |
@@ -133,6 +134,9 @@ Agents cannot read this directory: the operator settings deny reads of the whole
 | `released-references/pilot-01/` | PILOT-01 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D20), with `RELEASE.md` |
 | `released-references/pilot-03/` | PILOT-03 hidden reference and executable reference tests, released unchanged on 2026-11-21 (D26), with `RELEASE.md` |
 | `released-references/pilot-05/` | PILOT-05 property reference (Hypothesis properties PROP-01 to PROP-03 for specification PILOT-03), used by pilot-05 and pilot-06, released unchanged on 2026-11-26 (D47), with `RELEASE.md` |
+| `released-references/slice-01/` | S1-REF v1 case table and executable reference tests (27 rows), released unchanged on 2026-12-26 (D50), with `RELEASE.md` |
+| `released-references/slice-02/` | S2-REF v1 case table and executable reference tests (28 rows), released unchanged on 2026-12-26 (D52), with `RELEASE.md` |
+| `released-references/slice-03/` | S3-REF v1 case table and executable reference tests (22 rows), released unchanged on 2026-12-28 (D54), with `RELEASE.md` |
 | `agent-input/` | Agent-facing command sheets per attempt (`pilot-01/` to `pilot-04/`), copied into the workspace before each attempt |
 | `prompts/` | Exact prompts given to implementation, review, and canary sessions |
 | `claude-impl-settings.json` | Claude Code settings for implementation sessions: read-deny rules, sandbox, allowed and denied commands |
@@ -170,6 +174,10 @@ Command records come from `tools/record_command.py`. Each record folder holds `o
 | `pilot/pilot-04/` | Fourth pilot attempt, specification PILOT-03 reused: end-to-end run of the formal workflow (D30–D38) with PR #5 and CI in `NoteGenius-refactored`; accepted as its verification, PR closed without merging (D39, D40) |
 | `pilot/pilot-05/` | Fifth pilot attempt, specification PILOT-03 reused: formal workflow with the D41 additions (Hypothesis properties in the hidden reference, diff coverage, reference mutation check) and PR #7; accepted, PR closed without merging (D43, D44); the D45 summary tools were tried on its PR |
 | `pilot/pilot-06/` | Sixth pilot attempt, specification PILOT-03 reused: the formal workflow in the D45 order run by `operator/run-pipeline.py` (evaluation before the push, attempt-summary comment, review isolation check) with PR #9; accepted as verification of D45, PR closed without merging (D46, D47) |
+| `slice-01/attempt-01/` | S1 (parent-note validation), formal attempt-01: Issue #11, PR #12; accepted with four known limitations and merged (D49, D50) |
+| `slice-02/attempt-01/` | S2 (note-image access), formal attempt-01: Issue #13, PR #14; accepted with two known limitations and merged (D51, D52) |
+| `slice-03/attempt-01/` | S3 (the note `user` field), formal attempt-01: Issue #15, PR #16; accepted with two known limitations and merged (D53, D54) |
+| `refactor-01/` | Operator refactoring of `NoteViewSet` (PR #17): before and after runs of the tests plus the released references, coverage of `views.py`, an unsafe control variant, CI record; `README.md` explains each run (D55) |
 
 ### Files in each pilot folder
 
